@@ -528,11 +528,55 @@ export type EnumUnitStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumUnitStatusFilter<$PrismaModel>
 }
 
+export type EnumWarrantyTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.WarrantyType | Prisma.EnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.WarrantyType[] | Prisma.ListEnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.WarrantyType[] | Prisma.ListEnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumWarrantyTypeNullableFilter<$PrismaModel> | $Enums.WarrantyType | null
+}
+
+export type IntNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
+}
+
 export type EnumProductStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ProductStatus | Prisma.EnumProductStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ProductStatus[] | Prisma.ListEnumProductStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.ProductStatus[] | Prisma.ListEnumProductStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
+}
+
+export type EnumWarrantyTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WarrantyType | Prisma.EnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.WarrantyType[] | Prisma.ListEnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.WarrantyType[] | Prisma.ListEnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumWarrantyTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.WarrantyType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWarrantyTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWarrantyTypeNullableFilter<$PrismaModel>
+}
+
+export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
 export type EnumProductStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -1595,11 +1639,55 @@ export type NestedEnumUnitStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumUnitStatusFilter<$PrismaModel>
 }
 
+export type NestedEnumWarrantyTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.WarrantyType | Prisma.EnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.WarrantyType[] | Prisma.ListEnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.WarrantyType[] | Prisma.ListEnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumWarrantyTypeNullableFilter<$PrismaModel> | $Enums.WarrantyType | null
+}
+
 export type NestedEnumProductStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ProductStatus | Prisma.EnumProductStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ProductStatus[] | Prisma.ListEnumProductStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.ProductStatus[] | Prisma.ListEnumProductStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
+}
+
+export type NestedEnumWarrantyTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WarrantyType | Prisma.EnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.WarrantyType[] | Prisma.ListEnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.WarrantyType[] | Prisma.ListEnumWarrantyTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumWarrantyTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.WarrantyType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWarrantyTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWarrantyTypeNullableFilter<$PrismaModel>
+}
+
+export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
+}
+
+export type NestedFloatNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
 export type NestedEnumProductStatusWithAggregatesFilter<$PrismaModel = never> = {

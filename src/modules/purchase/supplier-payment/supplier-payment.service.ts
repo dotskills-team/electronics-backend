@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 
 import { Prisma } from 'src/generated/phase-1-prisma/client';
 import { SupplierLedgerEntryType } from 'src/generated/phase-1-prisma/enums';
@@ -34,11 +38,29 @@ export class SupplierPaymentService {
         tenantId: context.tenantId,
         companyId: context.companyId,
       },
-      select: { id: true },
+      select: { id: true, payableBalance: true },
     });
     if (!supplier) throw new NotFoundException('Supplier was not found');
 
     const entry = await this.prisma.$transaction(async (tx) => {
+      // A payment can only settle what is actually owed. The
+      // `payableBalance >= amount` condition is part of the UPDATE itself, so
+      // two simultaneous payments can't both pass and drive it negative.
+      const settled = await tx.supplier.updateMany({
+        where: {
+          id: dto.supplierId,
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+          payableBalance: { gte: dto.amount },
+        },
+        data: { payableBalance: { decrement: dto.amount } },
+      });
+      if (settled.count === 0) {
+        throw new BadRequestException(
+          `PAYMENT_EXCEEDS_PAYABLE: payment ${dto.amount} is more than the amount owed to this supplier (${supplier.payableBalance.toString()})`,
+        );
+      }
+
       const created = await tx.supplierPayableLedger.create({
         data: {
           tenantId: context.tenantId,
@@ -49,11 +71,6 @@ export class SupplierPaymentService {
           note: dto.note?.trim(),
           actorUserId: actor.userId,
         },
-      });
-
-      await tx.supplier.update({
-        where: { id: dto.supplierId },
-        data: { payableBalance: { decrement: dto.amount } },
       });
 
       await tx.auditLog.create({

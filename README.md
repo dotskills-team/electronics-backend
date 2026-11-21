@@ -99,3 +99,43 @@ Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
 ## Dotskills . com
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+## Electronics demo company (database seed)
+
+`npx prisma db seed` also creates a complete **Electronics company** — owner login, roles, a complimentary
+subscription and a full set of business data (15 units, 3 locations, 13 products with warranty, 7 purchase orders,
+28 stock transfers, 16 sales, returns, payments, ledgers, a cash-drawer session). It is safe to run repeatedly:
+if the company already exists the seed does nothing.
+
+| | |
+|---|---|
+| Company | ElectroHub Electronics Ltd (`ELECTROHUB-01`) |
+| Owner email | `electronics@dotskills.com` |
+| Owner password (dev default) | `Electro@2026` |
+
+Environment variables
+
+| Variable | Meaning |
+|---|---|
+| `SEED_ELECTRONICS_COMPANY` | `true` / `false`. Default: **true** outside production, **false** in production (must be opted into). |
+| `ELECTRONICS_OWNER_EMAIL` | Owner login. Default `electronics@dotskills.com`. |
+| `ELECTRONICS_OWNER_PASSWORD` | Owner password. **Required in production**; min 12 chars with upper, lower, digit and symbol. |
+| `ELECTRONICS_COMPANY_NAME` | Default `ElectroHub Electronics Ltd`. |
+
+Commands
+
+```bash
+npx prisma db seed                    # everything (super admin, roles, plans, ... + Electronics company)
+npm run db:seed-electronics           # only the Electronics company (needs the main seed to have run once)
+npm run db:export-electronics-seed    # re-create the data file from a company in the database
+```
+
+How it stays safe
+- The whole company is written in **one transaction** and finishes with an integrity check (stock = sum of its
+  movements, customer/supplier balances = their ledgers, every sale's payments = its total, nothing negative).
+  If anything is off, nothing is committed.
+- Every date is moved so the newest record lands just before the moment of seeding (the dashboard is never empty).
+- Ids are derived deterministically, so the same seed always produces the same ids.
+- The data lives in `prisma/seeds/data/electronics-company.json`; it is a cleaned export of a real company
+  (developer test entries removed). Run `npm run db:export-electronics-seed` to refresh it
+  (`SOURCE_COMPANY_CODE=...` picks the company to export).

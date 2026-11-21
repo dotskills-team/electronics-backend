@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 
 import { Prisma } from 'src/generated/phase-1-prisma/client';
+import { WarrantyType } from 'src/generated/phase-1-prisma/enums';
 import { PrismaService } from '../../../prisma/prisma.service';
 import type { CompanyContext } from '../../../common/types/company-context.type';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
@@ -27,10 +28,25 @@ const PRODUCT_SELECT = {
   reorderLevel: true,
   sellByWeight: true,
   hasVariants: true,
+  warrantyType: true,
+  warrantyMonths: true,
   status: true,
   createdAt: true,
   updatedAt: true,
 } satisfies Prisma.ProductSelect;
+
+/**
+ * Warranty is "on" only when months > 0; otherwise both columns are stored
+ * null so there is exactly one representation of "no warranty". Months > 0
+ * with no type defaults to WARRANTY.
+ */
+function normalizeWarranty(
+  months: number | null | undefined,
+  type: WarrantyType | null | undefined,
+): { warrantyMonths: number | null; warrantyType: WarrantyType | null } {
+  if (!months || months <= 0) return { warrantyMonths: null, warrantyType: null };
+  return { warrantyMonths: months, warrantyType: type ?? WarrantyType.WARRANTY };
+}
 
 /** Mirrors `ProductVariantService`'s own `VARIANT_SELECT` exactly — kept as a separate local copy rather than a cross-service import, since this is the only variant read `ProductService` ever does. */
 const VARIANT_SELECT = {
@@ -184,6 +200,7 @@ export class ProductService {
             salePrice: dto.salePrice,
             reorderLevel: dto.reorderLevel,
             sellByWeight: dto.sellByWeight ?? false,
+            ...normalizeWarranty(dto.warrantyMonths, dto.warrantyType),
           },
           select: PRODUCT_SELECT,
         });
@@ -246,6 +263,19 @@ export class ProductService {
               : {}),
             ...(dto.sellByWeight !== undefined
               ? { sellByWeight: dto.sellByWeight }
+              : {}),
+            // Warranty is only touched when the request mentions either
+            // field; omitting both leaves the product's warranty as-is.
+            ...(dto.warrantyMonths !== undefined ||
+            dto.warrantyType !== undefined
+              ? normalizeWarranty(
+                  dto.warrantyMonths !== undefined
+                    ? dto.warrantyMonths
+                    : before.warrantyMonths,
+                  dto.warrantyType !== undefined
+                    ? dto.warrantyType
+                    : before.warrantyType,
+                )
               : {}),
             ...(dto.status !== undefined ? { status: dto.status } : {}),
           },

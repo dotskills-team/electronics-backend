@@ -605,6 +605,12 @@ enum ProductStatus {
   INACTIVE
 }
 
+/** Whether a product's after-sale cover is called a Warranty (manufacturer/service) or a Guarantee (replacement/refund promise) on the receipt. Behaviorally identical — only the label differs. */
+enum WarrantyType {
+  WARRANTY
+  GUARANTEE
+}
+
 model Product {
   id           String        @id @default(uuid()) @db.Uuid
   tenantId     String        @db.Uuid
@@ -619,6 +625,9 @@ model Product {
   reorderLevel Decimal       @default(0) @db.Decimal(14, 4)
   sellByWeight Boolean       @default(false)
   hasVariants  Boolean       @default(false)
+  /** Default after-sale cover for this product, copied onto each SaleItem at sale time. Both null = no warranty. `warrantyMonths` > 0 is what actually enables it. */
+  warrantyType   WarrantyType?
+  warrantyMonths Int?
   status       ProductStatus @default(ACTIVE)
   createdAt    DateTime      @default(now()) @db.Timestamptz(6)
   updatedAt    DateTime      @updatedAt @db.Timestamptz(6)
@@ -1116,6 +1125,10 @@ model SaleItem {
   subtotal       Decimal         @db.Decimal(20, 4)
   /** Free-text serial/IMEI captured at sale time (electronics resale, etc.) — a manual note, not a validated/unique identifier or a link to any stock record. */
   serialNote     String?         @db.VarChar(500)
+  /** Snapshot of the warranty/guarantee that applied to this line when it was sold (defaulted from the Product, overridable per line). Stored on the line, never recomputed, so editing the Product later cannot change a past sale's cover. `warrantyExpiresAt` = sale time + warrantyMonths. All null = no warranty. */
+  warrantyType      WarrantyType?
+  warrantyMonths    Int?
+  warrantyExpiresAt DateTime?       @db.Timestamptz(6)
   sale           Sale            @relation(fields: [saleId], references: [id], onDelete: Cascade)
   product        Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
   variant        ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Restrict)

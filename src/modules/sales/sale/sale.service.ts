@@ -14,6 +14,7 @@ import {
   StockMovementType,
   NotificationType,
   NotificationRelatedEntityType,
+  WarrantyType,
 } from 'src/generated/phase-1-prisma/enums';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { LocationAccessService } from '../../../common/services/location-access.service';
@@ -60,6 +61,9 @@ const SALE_SELECT = {
       discountAmount: true,
       subtotal: true,
       serialNote: true,
+      warrantyType: true,
+      warrantyMonths: true,
+      warrantyExpiresAt: true,
     },
   },
   payments: {
@@ -69,6 +73,41 @@ const SALE_SELECT = {
 
 function roundToNearestUnit(value: Prisma.Decimal): Prisma.Decimal {
   return value.toDecimalPlaces(0);
+}
+
+/**
+ * Snapshot of the warranty/guarantee that applies to one sale line: the
+ * line's own override wins, otherwise the Product's default. Months <= 0
+ * (or none) means no warranty — all three columns stay null. The expiry is
+ * computed once here from the sale time and stored, never recomputed, so a
+ * later Product edit cannot change a past sale's cover.
+ */
+export function resolveLineWarranty(
+  item: { warrantyMonths?: number; warrantyType?: WarrantyType },
+  product: {
+    warrantyMonths: number | null;
+    warrantyType: WarrantyType | null;
+  },
+  soldAt: Date,
+): {
+  warrantyMonths: number | null;
+  warrantyType: WarrantyType | null;
+  warrantyExpiresAt: Date | null;
+} {
+  const months =
+    item.warrantyMonths !== undefined
+      ? item.warrantyMonths
+      : product.warrantyMonths;
+  if (!months || months <= 0) {
+    return { warrantyMonths: null, warrantyType: null, warrantyExpiresAt: null };
+  }
+  const expiresAt = new Date(soldAt);
+  expiresAt.setMonth(expiresAt.getMonth() + months);
+  return {
+    warrantyMonths: months,
+    warrantyType: item.warrantyType ?? product.warrantyType ?? WarrantyType.WARRANTY,
+    warrantyExpiresAt: expiresAt,
+  };
 }
 
 @Injectable()
@@ -176,6 +215,8 @@ export class SaleService {
         costPrice: true,
         hasVariants: true,
         baseUnitId: true,
+        warrantyType: true,
+        warrantyMonths: true,
       },
     });
     const productsById = new Map(products.map((p) => [p.id, p]));
@@ -391,6 +432,10 @@ export class SaleService {
       warnings.push('NEEDS_REVIEW_INSUFFICIENT_STOCK');
     }
 
+    // One timestamp for the whole sale, used as the warranty start for
+    // every line so all lines of one receipt share the same start date.
+    const soldAt = new Date();
+
     let sale;
     try {
       sale = await this.prisma.$transaction(async (tx) => {
@@ -441,6 +486,7 @@ export class SaleService {
                 discountAmount: l.discountAmount,
                 subtotal: l.lineSubtotal,
                 serialNote: l.item.serialNote?.trim() || undefined,
+                ...resolveLineWarranty(l.item, l.product, soldAt),
               })),
             },
             payments: {
@@ -860,7 +906,36 @@ export class SaleService {
 
     const refundAmount = new Prisma.Decimal(dto.refundAmount ?? 0);
 
+    // Factor of every ORIGINAL sale line, so sold/returned quantities can be
+    // compared in the Product's base unit (2 "Dozen" sold = 24 base units).
+    const factorBySaleItemId = new Map<string, Prisma.Decimal>();
+    for (const item of sale.items) {
+      factorBySaleItemId.set(
+        item.id,
+        await this.unitConversionService.resolveFactor(
+          context,
+          productsById.get(item.productId)!.baseUnitId,
+          item.unitId,
+        ),
+      );
+    }
+
     const result = await this.prisma.$transaction(async (tx) => {
+      // Serialize concurrent returns of the SAME sale: without this two
+      // requests could both read "nothing returned yet" and both pass the
+      // limits below. The lock is released when this transaction ends.
+      await tx.$queryRaw`SELECT id FROM sales WHERE id = ${id}::uuid FOR UPDATE`;
+
+      await this.assertReturnWithinSale(
+        tx,
+        context,
+        sale,
+        dto,
+        refundAmount,
+        itemsByKey,
+        factorBySaleItemId,
+      );
+
       const saleReturn = await tx.saleReturn.create({
         data: {
           tenantId: context.tenantId,
@@ -904,22 +979,38 @@ export class SaleService {
       }
 
       if (refundAmount.greaterThan(0) && sale.customerId) {
-        await tx.customerDueLedger.create({
-          data: {
-            tenantId: context.tenantId,
-            companyId: context.companyId,
-            customerId: sale.customerId,
-            entryType: CustomerLedgerEntryType.PAYMENT,
-            amount: refundAmount,
-            referenceId: saleReturn.id,
-            note: 'Sale return refund',
-            actorUserId: actor.userId,
-          },
-        });
-        await tx.customer.update({
+        // The refund settles what the customer still owes; it can never
+        // push the balance below zero. Any part of the refund beyond the
+        // outstanding due is handed back as cash and not tracked on the
+        // customer's account. Row is locked so a concurrent sale/payment
+        // can't change the balance between this read and the update.
+        await tx.$queryRaw`SELECT id FROM customers WHERE id = ${sale.customerId}::uuid FOR UPDATE`;
+        const customer = await tx.customer.findUniqueOrThrow({
           where: { id: sale.customerId },
-          data: { dueBalance: { decrement: refundAmount } },
+          select: { dueBalance: true },
         });
+        const appliedToDue = Prisma.Decimal.min(
+          refundAmount,
+          customer.dueBalance,
+        );
+        if (appliedToDue.greaterThan(0)) {
+          await tx.customerDueLedger.create({
+            data: {
+              tenantId: context.tenantId,
+              companyId: context.companyId,
+              customerId: sale.customerId,
+              entryType: CustomerLedgerEntryType.PAYMENT,
+              amount: appliedToDue,
+              referenceId: saleReturn.id,
+              note: 'Sale return refund',
+              actorUserId: actor.userId,
+            },
+          });
+          await tx.customer.update({
+            where: { id: sale.customerId },
+            data: { dueBalance: { decrement: appliedToDue } },
+          });
+        }
       }
 
       await this.createAudit(
@@ -935,6 +1026,132 @@ export class SaleService {
     });
 
     return { success: true, data: result };
+  }
+
+  /**
+   * A return may never take back more than the sale actually contained, or
+   * refund more than the returned items were worth. Runs inside the
+   * transaction, after the sale row is locked.
+   *
+   * - Quantity: (already returned, rebuilt from this sale's SALE_RETURN_IN
+   *   stock movements) + (this request) must not exceed what was sold, per
+   *   product/variant, compared in the Product's base unit.
+   * - Refund value: at most the net value of the returned lines (after the
+   *   line discount) scaled by what the customer really paid for the sale
+   *   (sale discount and tax share), rounded UP to a whole taka because sale
+   *   totals themselves are rounded to a whole taka.
+   * - Cumulative refunds across all returns never exceed the sale total.
+   */
+  private async assertReturnWithinSale(
+    tx: Prisma.TransactionClient,
+    context: CompanyContext,
+    sale: {
+      id: string;
+      subtotal: Prisma.Decimal;
+      itemDiscountTotal: Prisma.Decimal;
+      totalAmount: Prisma.Decimal;
+      items: {
+        id: string;
+        productId: string;
+        variantId: string | null;
+        quantity: Prisma.Decimal;
+        subtotal: Prisma.Decimal;
+      }[];
+    },
+    dto: CreateSaleReturnDto,
+    refundAmount: Prisma.Decimal,
+    itemsByKey: Map<
+      string,
+      { id: string; quantity: Prisma.Decimal; subtotal: Prisma.Decimal }
+    >,
+    factorBySaleItemId: Map<string, Prisma.Decimal>,
+  ) {
+    const zero = new Prisma.Decimal(0);
+    const keyOf = (productId: string, variantId?: string | null) =>
+      `${productId}:${variantId ?? ''}`;
+    const add = (
+      map: Map<string, Prisma.Decimal>,
+      key: string,
+      value: Prisma.Decimal,
+    ) => map.set(key, (map.get(key) ?? zero).plus(value));
+
+    const soldBase = new Map<string, Prisma.Decimal>();
+    for (const item of sale.items) {
+      add(
+        soldBase,
+        keyOf(item.productId, item.variantId),
+        item.quantity.times(factorBySaleItemId.get(item.id)!),
+      );
+    }
+
+    const priorReturns = await tx.saleReturn.findMany({
+      where: {
+        tenantId: context.tenantId,
+        companyId: context.companyId,
+        saleId: sale.id,
+      },
+      select: { id: true, refundAmount: true },
+    });
+    const returnedBase = new Map<string, Prisma.Decimal>();
+    const priorRefunds = priorReturns.reduce(
+      (sum, r) => sum.plus(r.refundAmount),
+      zero,
+    );
+    if (priorReturns.length > 0) {
+      const movements = await tx.stockMovement.findMany({
+        where: {
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+          movementType: StockMovementType.SALE_RETURN_IN,
+          referenceId: { in: priorReturns.map((r) => r.id) },
+        },
+        select: { productId: true, variantId: true, changeQty: true },
+      });
+      for (const m of movements) {
+        add(returnedBase, keyOf(m.productId, m.variantId), m.changeQty);
+      }
+    }
+
+    const requestedBase = new Map<string, Prisma.Decimal>();
+    let returnedValue = zero;
+    for (const line of dto.items) {
+      const key = keyOf(line.productId, line.variantId);
+      const saleItem = itemsByKey.get(key);
+      if (!saleItem) continue; // "not part of this sale" is reported by the caller's own check
+      const qty = new Prisma.Decimal(line.quantity);
+      add(requestedBase, key, qty.times(factorBySaleItemId.get(saleItem.id)!));
+      returnedValue = returnedValue.plus(
+        qty.times(saleItem.subtotal.dividedBy(saleItem.quantity)),
+      );
+    }
+
+    for (const [key, requested] of requestedBase) {
+      const sold = soldBase.get(key) ?? zero;
+      const already = returnedBase.get(key) ?? zero;
+      if (requested.plus(already).greaterThan(sold)) {
+        throw new BadRequestException(
+          `RETURN_EXCEEDS_SOLD: product ${key.split(':')[0]} — sold ${sold.toString()}, already returned ${already.toString()}, requested ${requested.toString()} (base units)`,
+        );
+      }
+    }
+
+    const afterItemDiscounts = sale.subtotal.minus(sale.itemDiscountTotal);
+    const paidRatio = afterItemDiscounts.greaterThan(0)
+      ? sale.totalAmount.dividedBy(afterItemDiscounts)
+      : zero;
+    const maxRefund = returnedValue
+      .times(paidRatio)
+      .toDecimalPlaces(0, Prisma.Decimal.ROUND_UP);
+    if (refundAmount.greaterThan(maxRefund)) {
+      throw new BadRequestException(
+        `REFUND_EXCEEDS_VALUE: refund ${refundAmount.toString()} is more than the value of the items being returned (${maxRefund.toString()})`,
+      );
+    }
+    if (priorRefunds.plus(refundAmount).greaterThan(sale.totalAmount)) {
+      throw new BadRequestException(
+        `REFUND_EXCEEDS_SALE_TOTAL: total refunds (${priorRefunds.plus(refundAmount).toString()}) would exceed the sale total (${sale.totalAmount.toString()})`,
+      );
+    }
   }
 
   async listReturns(context: CompanyContext, saleId?: string) {

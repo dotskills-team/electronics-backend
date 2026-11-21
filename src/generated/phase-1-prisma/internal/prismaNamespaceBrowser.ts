@@ -409,6 +409,8 @@ export const ProductScalarFieldEnum = {
   reorderLevel: 'reorderLevel',
   sellByWeight: 'sellByWeight',
   hasVariants: 'hasVariants',
+  warrantyType: 'warrantyType',
+  warrantyMonths: 'warrantyMonths',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -701,7 +703,10 @@ export const SaleItemScalarFieldEnum = {
   unitCost: 'unitCost',
   discountAmount: 'discountAmount',
   subtotal: 'subtotal',
-  serialNote: 'serialNote'
+  serialNote: 'serialNote',
+  warrantyType: 'warrantyType',
+  warrantyMonths: 'warrantyMonths',
+  warrantyExpiresAt: 'warrantyExpiresAt'
 } as const
 
 export type SaleItemScalarFieldEnum = (typeof SaleItemScalarFieldEnum)[keyof typeof SaleItemScalarFieldEnum]

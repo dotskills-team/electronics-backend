@@ -12,7 +12,10 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
-import { ProductStatus } from 'src/generated/phase-1-prisma/enums';
+import {
+  ProductStatus,
+  WarrantyType,
+} from 'src/generated/phase-1-prisma/enums';
 
 /**
  * A shop can realistically have hundreds of Products — the only Master
@@ -100,6 +103,18 @@ export class CreateProductDto {
   @IsOptional()
   @IsBoolean()
   sellByWeight?: boolean;
+
+  /** Default warranty/guarantee length in months, copied onto each sale line. Omit or 0 = no warranty. */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(240)
+  warrantyMonths?: number | null;
+
+  /** Label used on the receipt. Defaults to WARRANTY when `warrantyMonths` > 0 and this is omitted. */
+  @IsOptional()
+  @IsEnum(WarrantyType)
+  warrantyType?: WarrantyType | null;
 }
 
 export class UpdateProductDto {
@@ -149,6 +164,17 @@ export class UpdateProductDto {
   @IsOptional()
   @IsBoolean()
   sellByWeight?: boolean;
+
+  /** Send `null` or 0 to remove the product's warranty. */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(240)
+  warrantyMonths?: number | null;
+
+  @IsOptional()
+  @IsEnum(WarrantyType)
+  warrantyType?: WarrantyType | null;
 
   @IsOptional()
   @IsEnum(ProductStatus)

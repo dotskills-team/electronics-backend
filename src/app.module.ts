@@ -74,6 +74,7 @@ import { SupplierPaymentModule } from './modules/purchase/supplier-payment/suppl
 import { SaleModule } from './modules/sales/sale/sale.module';
 import { CustomerPaymentModule } from './modules/sales/customer-payment/customer-payment.module';
 import { CashDrawerSessionModule } from './modules/sales/cash-drawer/cash-drawer.module';
+import { PosInsightsModule } from './modules/sales/pos-insights/pos-insights.module';
 import { ReportingModule } from './modules/reporting/reporting.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { PlatformDashboardModule } from './modules/platform-dashboard/platform-dashboard.module';
@@ -140,6 +141,7 @@ import { SetupStatusModule } from './modules/setup-status/setup-status.module';
     SaleModule,
     CustomerPaymentModule,
     CashDrawerSessionModule,
+    PosInsightsModule,
     ReportingModule,
     DashboardModule,
     PlatformDashboardModule,

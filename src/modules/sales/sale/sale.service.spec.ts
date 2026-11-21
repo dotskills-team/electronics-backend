@@ -868,20 +868,59 @@ describe('SaleService', () => {
   });
 
   describe('createReturn', () => {
+    // 5 x Rice @ 100 = 500, no discount, no tax -> total 500.
     const completedSale = {
       id: 'sale-1',
       locationId: 'loc-1',
       customerId: null,
       status: SaleStatus.COMPLETED,
+      subtotal: new Prisma.Decimal(500),
+      itemDiscountTotal: new Prisma.Decimal(0),
+      saleDiscountAmount: new Prisma.Decimal(0),
+      taxAmount: new Prisma.Decimal(0),
+      totalAmount: new Prisma.Decimal(500),
       items: [
         {
+          id: 'item-1',
           productId: 'product-1',
+          variantId: null,
+          unitId: null,
           quantity: new Prisma.Decimal(5),
           unitCost: new Prisma.Decimal(60),
+          subtotal: new Prisma.Decimal(500),
         },
       ],
       payments: [],
     };
+
+    /** The transaction-side models the return limits read from. */
+    function mockReturnTx(opts: {
+      priorReturns?: { id: string; refundAmount: Prisma.Decimal }[];
+      priorMovements?: { productId: string; variantId: string | null; changeQty: Prisma.Decimal }[];
+      customerDue?: Prisma.Decimal;
+    } = {}) {
+      (mockTx as any).saleReturn = {
+        create: jest.fn().mockResolvedValue({ id: 'return-1' }),
+        findMany: jest.fn().mockResolvedValue(opts.priorReturns ?? []),
+      };
+      (mockTx as any).stockMovement = {
+        findMany: jest.fn().mockResolvedValue(opts.priorMovements ?? []),
+      };
+      (mockTx as any).customer = {
+        update: jest.fn(),
+        findUniqueOrThrow: jest.fn().mockResolvedValue({
+          dueBalance: opts.customerDue ?? new Prisma.Decimal(0),
+        }),
+      };
+      (mockTx as any).customerDueLedger = { create: jest.fn() };
+    }
+
+    const returnOf = (quantity: number, refundAmount?: number) =>
+      ({
+        reason: 'damaged',
+        refundAmount,
+        items: [{ productId: 'product-1', quantity }],
+      }) as any;
 
     it('rejects returning items against a sale that is not COMPLETED', async () => {
       mockPrisma.sale.findFirst.mockResolvedValue({
@@ -904,10 +943,7 @@ describe('SaleService', () => {
 
     it('restores stock via SALE_RETURN_IN', async () => {
       mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
-      mockTx.sale.create = mockTx.sale.create; // no-op, saleReturn uses a separate model
-      (mockTx as any).saleReturn = {
-        create: jest.fn().mockResolvedValue({ id: 'return-1' }),
-      };
+      mockReturnTx();
 
       await service.createReturn(
         context,
@@ -927,6 +963,173 @@ describe('SaleService', () => {
           movementType: StockMovementType.SALE_RETURN_IN,
         }),
       );
+    });
+
+    describe('limits', () => {
+      it('rejects returning more than was sold, and writes nothing', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
+        mockReturnTx();
+
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(6), actor),
+        ).rejects.toThrow(/RETURN_EXCEEDS_SOLD/);
+        expect((mockTx as any).saleReturn.create).not.toHaveBeenCalled();
+        expect(mockInventoryService.increaseStock).not.toHaveBeenCalled();
+      });
+
+      it('allows returning exactly what was sold', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
+        mockReturnTx();
+
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(5, 500), actor),
+        ).resolves.toMatchObject({ success: true });
+      });
+
+      it('counts earlier returns of the same sale (3 already back + 3 more > 5 sold)', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
+        mockReturnTx({
+          priorReturns: [{ id: 'return-0', refundAmount: new Prisma.Decimal(0) }],
+          priorMovements: [
+            { productId: 'product-1', variantId: null, changeQty: new Prisma.Decimal(3) },
+          ],
+        });
+
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(3), actor),
+        ).rejects.toThrow(/RETURN_EXCEEDS_SOLD.*already returned 3/);
+      });
+
+      it('still allows the remaining quantity after an earlier partial return', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
+        mockReturnTx({
+          priorReturns: [{ id: 'return-0', refundAmount: new Prisma.Decimal(0) }],
+          priorMovements: [
+            { productId: 'product-1', variantId: null, changeQty: new Prisma.Decimal(3) },
+          ],
+        });
+
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(2), actor),
+        ).resolves.toMatchObject({ success: true });
+      });
+
+      it('compares in base units: a line sold as 2 dozen (24 base) cannot return 25 base-unit-equivalents', async () => {
+        const dozenSale = {
+          ...completedSale,
+          items: [
+            { ...completedSale.items[0], unitId: 'dozen', quantity: new Prisma.Decimal(2), subtotal: new Prisma.Decimal(500) },
+          ],
+        };
+        mockPrisma.sale.findFirst.mockResolvedValue(dozenSale);
+        mockPrisma.unit.findFirst.mockResolvedValue({
+          id: 'dozen',
+          baseUnitId: 'base-unit-1',
+          conversionFactor: new Prisma.Decimal(12),
+        });
+        mockReturnTx();
+
+        // quantity is in the LINE's unit (dozens): 2 dozen sold -> 3 dozen is too many
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(3), actor),
+        ).rejects.toThrow(/RETURN_EXCEEDS_SOLD/);
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(2, 500), actor),
+        ).resolves.toMatchObject({ success: true });
+      });
+
+      it('rejects a refund above the value of the items returned (1 x 100 returned, refund 99999)', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
+        mockReturnTx();
+
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(1, 99999), actor),
+        ).rejects.toThrow(/REFUND_EXCEEDS_VALUE/);
+        expect((mockTx as any).saleReturn.create).not.toHaveBeenCalled();
+      });
+
+      it('allows a refund equal to the returned value', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
+        mockReturnTx();
+
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(2, 200), actor),
+        ).resolves.toMatchObject({ success: true });
+      });
+
+      it('scales the refund limit by what was really paid (sale discount + tax): 5x100, 50 sale discount, 5% tax -> total 472.5 -> 1 item worth ~95', async () => {
+        const discounted = {
+          ...completedSale,
+          subtotal: new Prisma.Decimal(500),
+          saleDiscountAmount: new Prisma.Decimal(50),
+          taxAmount: new Prisma.Decimal(22.5),
+          totalAmount: new Prisma.Decimal(473), // 450 + 22.5 rounded to a whole taka
+        };
+        mockPrisma.sale.findFirst.mockResolvedValue(discounted);
+        mockReturnTx();
+
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(1, 100), actor),
+        ).rejects.toThrow(/REFUND_EXCEEDS_VALUE/); // full price 100 > what was paid for 1 item (94.6 -> 95)
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(1, 95), actor),
+        ).resolves.toMatchObject({ success: true });
+      });
+
+      it('rejects when cumulative refunds would exceed the sale total', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
+        mockReturnTx({
+          priorReturns: [{ id: 'return-0', refundAmount: new Prisma.Decimal(450) }],
+          priorMovements: [
+            { productId: 'product-1', variantId: null, changeQty: new Prisma.Decimal(1) },
+          ],
+        });
+
+        await expect(
+          service.createReturn(context, 'sale-1', returnOf(1, 100), actor),
+        ).rejects.toThrow(/REFUND_EXCEEDS_SALE_TOTAL/);
+      });
+    });
+
+    describe('customer due on refund', () => {
+      const customerSale = { ...completedSale, customerId: 'customer-1' };
+
+      it('applies only what the customer still owes — never drives the due negative', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(customerSale);
+        mockReturnTx({ customerDue: new Prisma.Decimal(30) });
+
+        await service.createReturn(context, 'sale-1', returnOf(1, 100), actor);
+
+        expect((mockTx as any).customer.update).toHaveBeenCalledWith({
+          where: { id: 'customer-1' },
+          data: { dueBalance: { decrement: decimalMatch('30') } },
+        });
+        expect((mockTx as any).customerDueLedger.create).toHaveBeenCalledWith({
+          data: expect.objectContaining({ amount: decimalMatch('30') }),
+        });
+      });
+
+      it('touches neither the due balance nor the ledger when the customer owes nothing', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(customerSale);
+        mockReturnTx({ customerDue: new Prisma.Decimal(0) });
+
+        await service.createReturn(context, 'sale-1', returnOf(1, 100), actor);
+
+        expect((mockTx as any).customer.update).not.toHaveBeenCalled();
+        expect((mockTx as any).customerDueLedger.create).not.toHaveBeenCalled();
+      });
+
+      it('reduces the due by the full refund when the customer owes more than the refund', async () => {
+        mockPrisma.sale.findFirst.mockResolvedValue(customerSale);
+        mockReturnTx({ customerDue: new Prisma.Decimal(1000) });
+
+        await service.createReturn(context, 'sale-1', returnOf(1, 100), actor);
+
+        expect((mockTx as any).customer.update).toHaveBeenCalledWith({
+          where: { id: 'customer-1' },
+          data: { dueBalance: { decrement: decimalMatch('100') } },
+        });
+      });
     });
   });
 });

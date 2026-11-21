@@ -25,7 +25,9 @@
     "prisma:migrate:deploy": "prisma migrate deploy --config prisma.phase-1.config.ts",
     "prisma:seed": "prisma db seed --config prisma.phase-1.config.ts",
     "prisma:studio": "prisma studio --config prisma.phase-1.config.ts",
-    "db:production-bootstrap": "tsx prisma/production-bootstrap.ts"
+    "db:production-bootstrap": "tsx prisma/production-bootstrap.ts",
+    "db:export-electronics-seed": "tsx prisma/scripts/export-electronics-seed.ts",
+    "db:seed-electronics": "tsx prisma/seeds/run-seed-electronics.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

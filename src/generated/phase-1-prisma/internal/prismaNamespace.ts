@@ -5383,6 +5383,8 @@ export const ProductScalarFieldEnum = {
   reorderLevel: 'reorderLevel',
   sellByWeight: 'sellByWeight',
   hasVariants: 'hasVariants',
+  warrantyType: 'warrantyType',
+  warrantyMonths: 'warrantyMonths',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -5675,7 +5677,10 @@ export const SaleItemScalarFieldEnum = {
   unitCost: 'unitCost',
   discountAmount: 'discountAmount',
   subtotal: 'subtotal',
-  serialNote: 'serialNote'
+  serialNote: 'serialNote',
+  warrantyType: 'warrantyType',
+  warrantyMonths: 'warrantyMonths',
+  warrantyExpiresAt: 'warrantyExpiresAt'
 } as const
 
 export type SaleItemScalarFieldEnum = (typeof SaleItemScalarFieldEnum)[keyof typeof SaleItemScalarFieldEnum]
@@ -6423,6 +6428,20 @@ export type EnumUnitStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
  * Reference to a field of type 'UnitStatus[]'
  */
 export type ListEnumUnitStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UnitStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'WarrantyType'
+ */
+export type EnumWarrantyTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WarrantyType'>
+    
+
+
+/**
+ * Reference to a field of type 'WarrantyType[]'
+ */
+export type ListEnumWarrantyTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WarrantyType[]'>
     
 
 

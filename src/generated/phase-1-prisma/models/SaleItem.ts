@@ -32,6 +32,7 @@ export type SaleItemAvgAggregateOutputType = {
   unitCost: runtime.Decimal | null
   discountAmount: runtime.Decimal | null
   subtotal: runtime.Decimal | null
+  warrantyMonths: number | null
 }
 
 export type SaleItemSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type SaleItemSumAggregateOutputType = {
   unitCost: runtime.Decimal | null
   discountAmount: runtime.Decimal | null
   subtotal: runtime.Decimal | null
+  warrantyMonths: number | null
 }
 
 export type SaleItemMinAggregateOutputType = {
@@ -55,6 +57,9 @@ export type SaleItemMinAggregateOutputType = {
   discountAmount: runtime.Decimal | null
   subtotal: runtime.Decimal | null
   serialNote: string | null
+  warrantyType: $Enums.WarrantyType | null
+  warrantyMonths: number | null
+  warrantyExpiresAt: Date | null
 }
 
 export type SaleItemMaxAggregateOutputType = {
@@ -70,6 +75,9 @@ export type SaleItemMaxAggregateOutputType = {
   discountAmount: runtime.Decimal | null
   subtotal: runtime.Decimal | null
   serialNote: string | null
+  warrantyType: $Enums.WarrantyType | null
+  warrantyMonths: number | null
+  warrantyExpiresAt: Date | null
 }
 
 export type SaleItemCountAggregateOutputType = {
@@ -85,6 +93,9 @@ export type SaleItemCountAggregateOutputType = {
   discountAmount: number
   subtotal: number
   serialNote: number
+  warrantyType: number
+  warrantyMonths: number
+  warrantyExpiresAt: number
   _all: number
 }
 
@@ -95,6 +106,7 @@ export type SaleItemAvgAggregateInputType = {
   unitCost?: true
   discountAmount?: true
   subtotal?: true
+  warrantyMonths?: true
 }
 
 export type SaleItemSumAggregateInputType = {
@@ -103,6 +115,7 @@ export type SaleItemSumAggregateInputType = {
   unitCost?: true
   discountAmount?: true
   subtotal?: true
+  warrantyMonths?: true
 }
 
 export type SaleItemMinAggregateInputType = {
@@ -118,6 +131,9 @@ export type SaleItemMinAggregateInputType = {
   discountAmount?: true
   subtotal?: true
   serialNote?: true
+  warrantyType?: true
+  warrantyMonths?: true
+  warrantyExpiresAt?: true
 }
 
 export type SaleItemMaxAggregateInputType = {
@@ -133,6 +149,9 @@ export type SaleItemMaxAggregateInputType = {
   discountAmount?: true
   subtotal?: true
   serialNote?: true
+  warrantyType?: true
+  warrantyMonths?: true
+  warrantyExpiresAt?: true
 }
 
 export type SaleItemCountAggregateInputType = {
@@ -148,6 +167,9 @@ export type SaleItemCountAggregateInputType = {
   discountAmount?: true
   subtotal?: true
   serialNote?: true
+  warrantyType?: true
+  warrantyMonths?: true
+  warrantyExpiresAt?: true
   _all?: true
 }
 
@@ -250,6 +272,9 @@ export type SaleItemGroupByOutputType = {
   discountAmount: runtime.Decimal
   subtotal: runtime.Decimal
   serialNote: string | null
+  warrantyType: $Enums.WarrantyType | null
+  warrantyMonths: number | null
+  warrantyExpiresAt: Date | null
   _count: SaleItemCountAggregateOutputType | null
   _avg: SaleItemAvgAggregateOutputType | null
   _sum: SaleItemSumAggregateOutputType | null
@@ -288,6 +313,9 @@ export type SaleItemWhereInput = {
   discountAmount?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.StringNullableFilter<"SaleItem"> | string | null
+  warrantyType?: Prisma.EnumWarrantyTypeNullableFilter<"SaleItem"> | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.IntNullableFilter<"SaleItem"> | number | null
+  warrantyExpiresAt?: Prisma.DateTimeNullableFilter<"SaleItem"> | Date | string | null
   sale?: Prisma.XOR<Prisma.SaleScalarRelationFilter, Prisma.SaleWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   variant?: Prisma.XOR<Prisma.ProductVariantNullableScalarRelationFilter, Prisma.ProductVariantWhereInput> | null
@@ -307,6 +335,9 @@ export type SaleItemOrderByWithRelationInput = {
   discountAmount?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   serialNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyType?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   sale?: Prisma.SaleOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
   variant?: Prisma.ProductVariantOrderByWithRelationInput
@@ -329,6 +360,9 @@ export type SaleItemWhereUniqueInput = Prisma.AtLeast<{
   discountAmount?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.StringNullableFilter<"SaleItem"> | string | null
+  warrantyType?: Prisma.EnumWarrantyTypeNullableFilter<"SaleItem"> | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.IntNullableFilter<"SaleItem"> | number | null
+  warrantyExpiresAt?: Prisma.DateTimeNullableFilter<"SaleItem"> | Date | string | null
   sale?: Prisma.XOR<Prisma.SaleScalarRelationFilter, Prisma.SaleWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   variant?: Prisma.XOR<Prisma.ProductVariantNullableScalarRelationFilter, Prisma.ProductVariantWhereInput> | null
@@ -348,6 +382,9 @@ export type SaleItemOrderByWithAggregationInput = {
   discountAmount?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   serialNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyType?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SaleItemCountOrderByAggregateInput
   _avg?: Prisma.SaleItemAvgOrderByAggregateInput
   _max?: Prisma.SaleItemMaxOrderByAggregateInput
@@ -371,6 +408,9 @@ export type SaleItemScalarWhereWithAggregatesInput = {
   discountAmount?: Prisma.DecimalWithAggregatesFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalWithAggregatesFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.StringNullableWithAggregatesFilter<"SaleItem"> | string | null
+  warrantyType?: Prisma.EnumWarrantyTypeNullableWithAggregatesFilter<"SaleItem"> | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.IntNullableWithAggregatesFilter<"SaleItem"> | number | null
+  warrantyExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SaleItem"> | Date | string | null
 }
 
 export type SaleItemCreateInput = {
@@ -382,6 +422,9 @@ export type SaleItemCreateInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
   sale: Prisma.SaleCreateNestedOneWithoutItemsInput
   product: Prisma.ProductCreateNestedOneWithoutSaleItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutSaleItemsInput
@@ -401,6 +444,9 @@ export type SaleItemUncheckedCreateInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemUpdateInput = {
@@ -412,6 +458,9 @@ export type SaleItemUpdateInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sale?: Prisma.SaleUpdateOneRequiredWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutSaleItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutSaleItemsNestedInput
@@ -431,6 +480,9 @@ export type SaleItemUncheckedUpdateInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemCreateManyInput = {
@@ -446,6 +498,9 @@ export type SaleItemCreateManyInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemUpdateManyMutationInput = {
@@ -457,6 +512,9 @@ export type SaleItemUpdateManyMutationInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemUncheckedUpdateManyInput = {
@@ -472,6 +530,9 @@ export type SaleItemUncheckedUpdateManyInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemListRelationFilter = {
@@ -497,6 +558,9 @@ export type SaleItemCountOrderByAggregateInput = {
   discountAmount?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   serialNote?: Prisma.SortOrder
+  warrantyType?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
+  warrantyExpiresAt?: Prisma.SortOrder
 }
 
 export type SaleItemAvgOrderByAggregateInput = {
@@ -505,6 +569,7 @@ export type SaleItemAvgOrderByAggregateInput = {
   unitCost?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
 }
 
 export type SaleItemMaxOrderByAggregateInput = {
@@ -520,6 +585,9 @@ export type SaleItemMaxOrderByAggregateInput = {
   discountAmount?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   serialNote?: Prisma.SortOrder
+  warrantyType?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
+  warrantyExpiresAt?: Prisma.SortOrder
 }
 
 export type SaleItemMinOrderByAggregateInput = {
@@ -535,6 +603,9 @@ export type SaleItemMinOrderByAggregateInput = {
   discountAmount?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   serialNote?: Prisma.SortOrder
+  warrantyType?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
+  warrantyExpiresAt?: Prisma.SortOrder
 }
 
 export type SaleItemSumOrderByAggregateInput = {
@@ -543,6 +614,7 @@ export type SaleItemSumOrderByAggregateInput = {
   unitCost?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
 }
 
 export type SaleItemCreateNestedManyWithoutUnitInput = {
@@ -722,6 +794,9 @@ export type SaleItemCreateWithoutUnitInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
   sale: Prisma.SaleCreateNestedOneWithoutItemsInput
   product: Prisma.ProductCreateNestedOneWithoutSaleItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutSaleItemsInput
@@ -739,6 +814,9 @@ export type SaleItemUncheckedCreateWithoutUnitInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemCreateOrConnectWithoutUnitInput = {
@@ -783,6 +861,9 @@ export type SaleItemScalarWhereInput = {
   discountAmount?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.StringNullableFilter<"SaleItem"> | string | null
+  warrantyType?: Prisma.EnumWarrantyTypeNullableFilter<"SaleItem"> | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.IntNullableFilter<"SaleItem"> | number | null
+  warrantyExpiresAt?: Prisma.DateTimeNullableFilter<"SaleItem"> | Date | string | null
 }
 
 export type SaleItemCreateWithoutProductInput = {
@@ -794,6 +875,9 @@ export type SaleItemCreateWithoutProductInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
   sale: Prisma.SaleCreateNestedOneWithoutItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutSaleItemsInput
   unit?: Prisma.UnitCreateNestedOneWithoutSaleItemsInput
@@ -811,6 +895,9 @@ export type SaleItemUncheckedCreateWithoutProductInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemCreateOrConnectWithoutProductInput = {
@@ -848,6 +935,9 @@ export type SaleItemCreateWithoutVariantInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
   sale: Prisma.SaleCreateNestedOneWithoutItemsInput
   product: Prisma.ProductCreateNestedOneWithoutSaleItemsInput
   unit?: Prisma.UnitCreateNestedOneWithoutSaleItemsInput
@@ -865,6 +955,9 @@ export type SaleItemUncheckedCreateWithoutVariantInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemCreateOrConnectWithoutVariantInput = {
@@ -902,6 +995,9 @@ export type SaleItemCreateWithoutSaleInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
   product: Prisma.ProductCreateNestedOneWithoutSaleItemsInput
   variant?: Prisma.ProductVariantCreateNestedOneWithoutSaleItemsInput
   unit?: Prisma.UnitCreateNestedOneWithoutSaleItemsInput
@@ -919,6 +1015,9 @@ export type SaleItemUncheckedCreateWithoutSaleInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemCreateOrConnectWithoutSaleInput = {
@@ -959,6 +1058,9 @@ export type SaleItemCreateManyUnitInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemUpdateWithoutUnitInput = {
@@ -970,6 +1072,9 @@ export type SaleItemUpdateWithoutUnitInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sale?: Prisma.SaleUpdateOneRequiredWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutSaleItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutSaleItemsNestedInput
@@ -987,6 +1092,9 @@ export type SaleItemUncheckedUpdateWithoutUnitInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemUncheckedUpdateManyWithoutUnitInput = {
@@ -1001,6 +1109,9 @@ export type SaleItemUncheckedUpdateManyWithoutUnitInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemCreateManyProductInput = {
@@ -1015,6 +1126,9 @@ export type SaleItemCreateManyProductInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemUpdateWithoutProductInput = {
@@ -1026,6 +1140,9 @@ export type SaleItemUpdateWithoutProductInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sale?: Prisma.SaleUpdateOneRequiredWithoutItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutSaleItemsNestedInput
   unit?: Prisma.UnitUpdateOneWithoutSaleItemsNestedInput
@@ -1043,6 +1160,9 @@ export type SaleItemUncheckedUpdateWithoutProductInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemUncheckedUpdateManyWithoutProductInput = {
@@ -1057,6 +1177,9 @@ export type SaleItemUncheckedUpdateManyWithoutProductInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemCreateManyVariantInput = {
@@ -1071,6 +1194,9 @@ export type SaleItemCreateManyVariantInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemUpdateWithoutVariantInput = {
@@ -1082,6 +1208,9 @@ export type SaleItemUpdateWithoutVariantInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sale?: Prisma.SaleUpdateOneRequiredWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutSaleItemsNestedInput
   unit?: Prisma.UnitUpdateOneWithoutSaleItemsNestedInput
@@ -1099,6 +1228,9 @@ export type SaleItemUncheckedUpdateWithoutVariantInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemUncheckedUpdateManyWithoutVariantInput = {
@@ -1113,6 +1245,9 @@ export type SaleItemUncheckedUpdateManyWithoutVariantInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemCreateManySaleInput = {
@@ -1127,6 +1262,9 @@ export type SaleItemCreateManySaleInput = {
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: string | null
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
+  warrantyExpiresAt?: Date | string | null
 }
 
 export type SaleItemUpdateWithoutSaleInput = {
@@ -1138,6 +1276,9 @@ export type SaleItemUpdateWithoutSaleInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   product?: Prisma.ProductUpdateOneRequiredWithoutSaleItemsNestedInput
   variant?: Prisma.ProductVariantUpdateOneWithoutSaleItemsNestedInput
   unit?: Prisma.UnitUpdateOneWithoutSaleItemsNestedInput
@@ -1155,6 +1296,9 @@ export type SaleItemUncheckedUpdateWithoutSaleInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleItemUncheckedUpdateManyWithoutSaleInput = {
@@ -1169,6 +1313,9 @@ export type SaleItemUncheckedUpdateManyWithoutSaleInput = {
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   serialNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  warrantyExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1186,6 +1333,9 @@ export type SaleItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   discountAmount?: boolean
   subtotal?: boolean
   serialNote?: boolean
+  warrantyType?: boolean
+  warrantyMonths?: boolean
+  warrantyExpiresAt?: boolean
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   variant?: boolean | Prisma.SaleItem$variantArgs<ExtArgs>
@@ -1205,6 +1355,9 @@ export type SaleItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   discountAmount?: boolean
   subtotal?: boolean
   serialNote?: boolean
+  warrantyType?: boolean
+  warrantyMonths?: boolean
+  warrantyExpiresAt?: boolean
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   variant?: boolean | Prisma.SaleItem$variantArgs<ExtArgs>
@@ -1224,6 +1377,9 @@ export type SaleItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   discountAmount?: boolean
   subtotal?: boolean
   serialNote?: boolean
+  warrantyType?: boolean
+  warrantyMonths?: boolean
+  warrantyExpiresAt?: boolean
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   variant?: boolean | Prisma.SaleItem$variantArgs<ExtArgs>
@@ -1243,9 +1399,12 @@ export type SaleItemSelectScalar = {
   discountAmount?: boolean
   subtotal?: boolean
   serialNote?: boolean
+  warrantyType?: boolean
+  warrantyMonths?: boolean
+  warrantyExpiresAt?: boolean
 }
 
-export type SaleItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "saleId" | "productId" | "variantId" | "unitId" | "productName" | "quantity" | "unitPrice" | "unitCost" | "discountAmount" | "subtotal" | "serialNote", ExtArgs["result"]["saleItem"]>
+export type SaleItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "saleId" | "productId" | "variantId" | "unitId" | "productName" | "quantity" | "unitPrice" | "unitCost" | "discountAmount" | "subtotal" | "serialNote" | "warrantyType" | "warrantyMonths" | "warrantyExpiresAt", ExtArgs["result"]["saleItem"]>
 export type SaleItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -1292,6 +1451,12 @@ export type $SaleItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
      * * Free-text serial/IMEI captured at sale time (electronics resale, etc.) — a manual note, not a validated/unique identifier or a link to any stock record.
      */
     serialNote: string | null
+    /**
+     * * Snapshot of the warranty/guarantee that applied to this line when it was sold (defaulted from the Product, overridable per line). Stored on the line, never recomputed, so editing the Product later cannot change a past sale's cover. `warrantyExpiresAt` = sale time + warrantyMonths. All null = no warranty.
+     */
+    warrantyType: $Enums.WarrantyType | null
+    warrantyMonths: number | null
+    warrantyExpiresAt: Date | null
   }, ExtArgs["result"]["saleItem"]>
   composites: {}
 }
@@ -1731,6 +1896,9 @@ export interface SaleItemFieldRefs {
   readonly discountAmount: Prisma.FieldRef<"SaleItem", 'Decimal'>
   readonly subtotal: Prisma.FieldRef<"SaleItem", 'Decimal'>
   readonly serialNote: Prisma.FieldRef<"SaleItem", 'String'>
+  readonly warrantyType: Prisma.FieldRef<"SaleItem", 'WarrantyType'>
+  readonly warrantyMonths: Prisma.FieldRef<"SaleItem", 'Int'>
+  readonly warrantyExpiresAt: Prisma.FieldRef<"SaleItem", 'DateTime'>
 }
     
 

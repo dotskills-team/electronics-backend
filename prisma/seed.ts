@@ -448,6 +448,10 @@ import {
 import { hashPassword } from '../src/common/utils/password.util';
 import { seedPermissions } from './seeds/seed-permissions';
 import { seedPlatformRoles } from './seeds/seed-platform-roles';
+import {
+  readElectronicsSeedConfig,
+  seedElectronicsCompany,
+} from './seeds/seed-electronics-company';
 
 // import { seedPermissions } from './seeds/seed-permissions';
 // import { seedPlatformRoles } from './seeds/seed-platform-roles';
@@ -925,6 +929,20 @@ async function main(): Promise<void> {
   const featureIds = await seedFeatures();
 
   await seedPlans(featureIds);
+
+  // Electronics demo company (owner login + sample business data). On by default outside
+  // production; in production it must be enabled explicitly. See seeds/seed-electronics-company.ts.
+  const electronics = readElectronicsSeedConfig();
+  if (electronics.enabled) {
+    const result = await seedElectronicsCompany(prisma, {
+      config: electronics,
+      actorUserId: superAdmin.id,
+    });
+    console.log(result.summary);
+    if (result.created) console.log(`Electronics owner login: ${result.ownerEmail}`);
+  } else {
+    console.log('Electronics demo company seed skipped (SEED_ELECTRONICS_COMPANY is not "true").');
+  }
 
   console.log('Phase-1 database seed completed successfully.');
   console.log(`Super Admin: ${superAdmin.email}`);

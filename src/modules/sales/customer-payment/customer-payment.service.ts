@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 
 import { Prisma } from 'src/generated/phase-1-prisma/client';
 import { CustomerLedgerEntryType } from 'src/generated/phase-1-prisma/enums';
@@ -35,11 +39,29 @@ export class CustomerPaymentService {
         tenantId: context.tenantId,
         companyId: context.companyId,
       },
-      select: { id: true },
+      select: { id: true, dueBalance: true },
     });
     if (!customer) throw new NotFoundException('Customer was not found');
 
     const entry = await this.prisma.$transaction(async (tx) => {
+      // A payment can only settle what the customer actually owes. The
+      // `dueBalance >= amount` condition is part of the UPDATE itself, so two
+      // simultaneous payments can't both pass and drive the balance negative.
+      const settled = await tx.customer.updateMany({
+        where: {
+          id: dto.customerId,
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+          dueBalance: { gte: dto.amount },
+        },
+        data: { dueBalance: { decrement: dto.amount } },
+      });
+      if (settled.count === 0) {
+        throw new BadRequestException(
+          `PAYMENT_EXCEEDS_DUE: payment ${dto.amount} is more than the customer's outstanding due (${customer.dueBalance.toString()})`,
+        );
+      }
+
       const created = await tx.customerDueLedger.create({
         data: {
           tenantId: context.tenantId,
@@ -50,11 +72,6 @@ export class CustomerPaymentService {
           note: dto.note?.trim(),
           actorUserId: actor.userId,
         },
-      });
-
-      await tx.customer.update({
-        where: { id: dto.customerId },
-        data: { dueBalance: { decrement: dto.amount } },
       });
 
       await tx.auditLog.create({

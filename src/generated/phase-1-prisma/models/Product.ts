@@ -30,12 +30,14 @@ export type ProductAvgAggregateOutputType = {
   costPrice: runtime.Decimal | null
   salePrice: runtime.Decimal | null
   reorderLevel: runtime.Decimal | null
+  warrantyMonths: number | null
 }
 
 export type ProductSumAggregateOutputType = {
   costPrice: runtime.Decimal | null
   salePrice: runtime.Decimal | null
   reorderLevel: runtime.Decimal | null
+  warrantyMonths: number | null
 }
 
 export type ProductMinAggregateOutputType = {
@@ -52,6 +54,8 @@ export type ProductMinAggregateOutputType = {
   reorderLevel: runtime.Decimal | null
   sellByWeight: boolean | null
   hasVariants: boolean | null
+  warrantyType: $Enums.WarrantyType | null
+  warrantyMonths: number | null
   status: $Enums.ProductStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -71,6 +75,8 @@ export type ProductMaxAggregateOutputType = {
   reorderLevel: runtime.Decimal | null
   sellByWeight: boolean | null
   hasVariants: boolean | null
+  warrantyType: $Enums.WarrantyType | null
+  warrantyMonths: number | null
   status: $Enums.ProductStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -90,6 +96,8 @@ export type ProductCountAggregateOutputType = {
   reorderLevel: number
   sellByWeight: number
   hasVariants: number
+  warrantyType: number
+  warrantyMonths: number
   status: number
   createdAt: number
   updatedAt: number
@@ -101,12 +109,14 @@ export type ProductAvgAggregateInputType = {
   costPrice?: true
   salePrice?: true
   reorderLevel?: true
+  warrantyMonths?: true
 }
 
 export type ProductSumAggregateInputType = {
   costPrice?: true
   salePrice?: true
   reorderLevel?: true
+  warrantyMonths?: true
 }
 
 export type ProductMinAggregateInputType = {
@@ -123,6 +133,8 @@ export type ProductMinAggregateInputType = {
   reorderLevel?: true
   sellByWeight?: true
   hasVariants?: true
+  warrantyType?: true
+  warrantyMonths?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -142,6 +154,8 @@ export type ProductMaxAggregateInputType = {
   reorderLevel?: true
   sellByWeight?: true
   hasVariants?: true
+  warrantyType?: true
+  warrantyMonths?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -161,6 +175,8 @@ export type ProductCountAggregateInputType = {
   reorderLevel?: true
   sellByWeight?: true
   hasVariants?: true
+  warrantyType?: true
+  warrantyMonths?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -267,6 +283,8 @@ export type ProductGroupByOutputType = {
   reorderLevel: runtime.Decimal
   sellByWeight: boolean
   hasVariants: boolean
+  warrantyType: $Enums.WarrantyType | null
+  warrantyMonths: number | null
   status: $Enums.ProductStatus
   createdAt: Date
   updatedAt: Date
@@ -309,6 +327,8 @@ export type ProductWhereInput = {
   reorderLevel?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFilter<"Product"> | boolean
   hasVariants?: Prisma.BoolFilter<"Product"> | boolean
+  warrantyType?: Prisma.EnumWarrantyTypeNullableFilter<"Product"> | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.IntNullableFilter<"Product"> | number | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -338,6 +358,8 @@ export type ProductOrderByWithRelationInput = {
   reorderLevel?: Prisma.SortOrder
   sellByWeight?: Prisma.SortOrder
   hasVariants?: Prisma.SortOrder
+  warrantyType?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -372,6 +394,8 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   reorderLevel?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFilter<"Product"> | boolean
   hasVariants?: Prisma.BoolFilter<"Product"> | boolean
+  warrantyType?: Prisma.EnumWarrantyTypeNullableFilter<"Product"> | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.IntNullableFilter<"Product"> | number | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -401,6 +425,8 @@ export type ProductOrderByWithAggregationInput = {
   reorderLevel?: Prisma.SortOrder
   sellByWeight?: Prisma.SortOrder
   hasVariants?: Prisma.SortOrder
+  warrantyType?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -428,6 +454,8 @@ export type ProductScalarWhereWithAggregatesInput = {
   reorderLevel?: Prisma.DecimalWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   hasVariants?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
+  warrantyType?: Prisma.EnumWarrantyTypeNullableWithAggregatesFilter<"Product"> | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
   status?: Prisma.EnumProductStatusWithAggregatesFilter<"Product"> | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -443,6 +471,8 @@ export type ProductCreateInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -472,6 +502,8 @@ export type ProductUncheckedCreateInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -493,6 +525,8 @@ export type ProductUpdateInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -522,6 +556,8 @@ export type ProductUncheckedUpdateInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -547,6 +583,8 @@ export type ProductCreateManyInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -562,6 +600,8 @@ export type ProductUpdateManyMutationInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -581,6 +621,8 @@ export type ProductUncheckedUpdateManyInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -622,6 +664,8 @@ export type ProductCountOrderByAggregateInput = {
   reorderLevel?: Prisma.SortOrder
   sellByWeight?: Prisma.SortOrder
   hasVariants?: Prisma.SortOrder
+  warrantyType?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -631,6 +675,7 @@ export type ProductAvgOrderByAggregateInput = {
   costPrice?: Prisma.SortOrder
   salePrice?: Prisma.SortOrder
   reorderLevel?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
 }
 
 export type ProductMaxOrderByAggregateInput = {
@@ -647,6 +692,8 @@ export type ProductMaxOrderByAggregateInput = {
   reorderLevel?: Prisma.SortOrder
   sellByWeight?: Prisma.SortOrder
   hasVariants?: Prisma.SortOrder
+  warrantyType?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -666,6 +713,8 @@ export type ProductMinOrderByAggregateInput = {
   reorderLevel?: Prisma.SortOrder
   sellByWeight?: Prisma.SortOrder
   hasVariants?: Prisma.SortOrder
+  warrantyType?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -675,6 +724,7 @@ export type ProductSumOrderByAggregateInput = {
   costPrice?: Prisma.SortOrder
   salePrice?: Prisma.SortOrder
   reorderLevel?: Prisma.SortOrder
+  warrantyMonths?: Prisma.SortOrder
 }
 
 export type ProductScalarRelationFilter = {
@@ -850,6 +900,18 @@ export type ProductUncheckedUpdateManyWithoutBaseUnitNestedInput = {
   deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
+export type NullableEnumWarrantyTypeFieldUpdateOperationsInput = {
+  set?: $Enums.WarrantyType | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type EnumProductStatusFieldUpdateOperationsInput = {
   set?: $Enums.ProductStatus
 }
@@ -948,6 +1010,8 @@ export type ProductCreateWithoutTenantInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -975,6 +1039,8 @@ export type ProductUncheckedCreateWithoutTenantInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1029,6 +1095,8 @@ export type ProductScalarWhereInput = {
   reorderLevel?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFilter<"Product"> | boolean
   hasVariants?: Prisma.BoolFilter<"Product"> | boolean
+  warrantyType?: Prisma.EnumWarrantyTypeNullableFilter<"Product"> | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.IntNullableFilter<"Product"> | number | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -1044,6 +1112,8 @@ export type ProductCreateWithoutCompanyInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1071,6 +1141,8 @@ export type ProductUncheckedCreateWithoutCompanyInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1118,6 +1190,8 @@ export type ProductCreateWithoutCategoryInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1145,6 +1219,8 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1192,6 +1268,8 @@ export type ProductCreateWithoutBaseUnitInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1219,6 +1297,8 @@ export type ProductUncheckedCreateWithoutBaseUnitInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1266,6 +1346,8 @@ export type ProductCreateWithoutVariantsInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1294,6 +1376,8 @@ export type ProductUncheckedCreateWithoutVariantsInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1330,6 +1414,8 @@ export type ProductUpdateWithoutVariantsInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1358,6 +1444,8 @@ export type ProductUncheckedUpdateWithoutVariantsInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1378,6 +1466,8 @@ export type ProductCreateWithoutInventoryBalancesInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1406,6 +1496,8 @@ export type ProductUncheckedCreateWithoutInventoryBalancesInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1442,6 +1534,8 @@ export type ProductUpdateWithoutInventoryBalancesInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1470,6 +1564,8 @@ export type ProductUncheckedUpdateWithoutInventoryBalancesInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1490,6 +1586,8 @@ export type ProductCreateWithoutStockMovementsInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1518,6 +1616,8 @@ export type ProductUncheckedCreateWithoutStockMovementsInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1554,6 +1654,8 @@ export type ProductUpdateWithoutStockMovementsInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1582,6 +1684,8 @@ export type ProductUncheckedUpdateWithoutStockMovementsInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1602,6 +1706,8 @@ export type ProductCreateWithoutPurchaseOrderItemsInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1630,6 +1736,8 @@ export type ProductUncheckedCreateWithoutPurchaseOrderItemsInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1666,6 +1774,8 @@ export type ProductUpdateWithoutPurchaseOrderItemsInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1694,6 +1804,8 @@ export type ProductUncheckedUpdateWithoutPurchaseOrderItemsInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1714,6 +1826,8 @@ export type ProductCreateWithoutStockTransfersInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1742,6 +1856,8 @@ export type ProductUncheckedCreateWithoutStockTransfersInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1778,6 +1894,8 @@ export type ProductUpdateWithoutStockTransfersInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1806,6 +1924,8 @@ export type ProductUncheckedUpdateWithoutStockTransfersInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1826,6 +1946,8 @@ export type ProductCreateWithoutSaleItemsInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1854,6 +1976,8 @@ export type ProductUncheckedCreateWithoutSaleItemsInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1890,6 +2014,8 @@ export type ProductUpdateWithoutSaleItemsInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1918,6 +2044,8 @@ export type ProductUncheckedUpdateWithoutSaleItemsInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1941,6 +2069,8 @@ export type ProductCreateManyTenantInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1956,6 +2086,8 @@ export type ProductUpdateWithoutTenantInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1983,6 +2115,8 @@ export type ProductUncheckedUpdateWithoutTenantInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2007,6 +2141,8 @@ export type ProductUncheckedUpdateManyWithoutTenantInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2025,6 +2161,8 @@ export type ProductCreateManyCompanyInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2040,6 +2178,8 @@ export type ProductUpdateWithoutCompanyInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2067,6 +2207,8 @@ export type ProductUncheckedUpdateWithoutCompanyInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2091,6 +2233,8 @@ export type ProductUncheckedUpdateManyWithoutCompanyInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2109,6 +2253,8 @@ export type ProductCreateManyCategoryInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2124,6 +2270,8 @@ export type ProductUpdateWithoutCategoryInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2151,6 +2299,8 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2175,6 +2325,8 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2193,6 +2345,8 @@ export type ProductCreateManyBaseUnitInput = {
   reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: $Enums.WarrantyType | null
+  warrantyMonths?: number | null
   status?: $Enums.ProductStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2208,6 +2362,8 @@ export type ProductUpdateWithoutBaseUnitInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2235,6 +2391,8 @@ export type ProductUncheckedUpdateWithoutBaseUnitInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2259,6 +2417,8 @@ export type ProductUncheckedUpdateManyWithoutBaseUnitInput = {
   reorderLevel?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sellByWeight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warrantyType?: Prisma.NullableEnumWarrantyTypeFieldUpdateOperationsInput | $Enums.WarrantyType | null
+  warrantyMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2354,6 +2514,8 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   reorderLevel?: boolean
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: boolean
+  warrantyMonths?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2384,6 +2546,8 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   reorderLevel?: boolean
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: boolean
+  warrantyMonths?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2407,6 +2571,8 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   reorderLevel?: boolean
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: boolean
+  warrantyMonths?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2430,12 +2596,14 @@ export type ProductSelectScalar = {
   reorderLevel?: boolean
   sellByWeight?: boolean
   hasVariants?: boolean
+  warrantyType?: boolean
+  warrantyMonths?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "categoryId" | "baseUnitId" | "sku" | "barcode" | "name" | "costPrice" | "salePrice" | "reorderLevel" | "sellByWeight" | "hasVariants" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "categoryId" | "baseUnitId" | "sku" | "barcode" | "name" | "costPrice" | "salePrice" | "reorderLevel" | "sellByWeight" | "hasVariants" | "warrantyType" | "warrantyMonths" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -2490,6 +2658,11 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     reorderLevel: runtime.Decimal
     sellByWeight: boolean
     hasVariants: boolean
+    /**
+     * * Default after-sale cover for this product, copied onto each SaleItem at sale time. Both null = no warranty. `warrantyMonths` > 0 is what actually enables it.
+     */
+    warrantyType: $Enums.WarrantyType | null
+    warrantyMonths: number | null
     status: $Enums.ProductStatus
     createdAt: Date
     updatedAt: Date
@@ -2939,6 +3112,8 @@ export interface ProductFieldRefs {
   readonly reorderLevel: Prisma.FieldRef<"Product", 'Decimal'>
   readonly sellByWeight: Prisma.FieldRef<"Product", 'Boolean'>
   readonly hasVariants: Prisma.FieldRef<"Product", 'Boolean'>
+  readonly warrantyType: Prisma.FieldRef<"Product", 'WarrantyType'>
+  readonly warrantyMonths: Prisma.FieldRef<"Product", 'Int'>
   readonly status: Prisma.FieldRef<"Product", 'ProductStatus'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>

@@ -261,6 +261,14 @@ export const ProductStatus = {
 export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]
 
 
+export const WarrantyType = {
+  WARRANTY: 'WARRANTY',
+  GUARANTEE: 'GUARANTEE'
+} as const
+
+export type WarrantyType = (typeof WarrantyType)[keyof typeof WarrantyType]
+
+
 export const CustomerType = {
   RETAIL: 'RETAIL',
   WHOLESALE: 'WHOLESALE'

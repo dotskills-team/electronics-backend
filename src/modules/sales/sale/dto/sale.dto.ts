@@ -3,10 +3,12 @@ import {
   ArrayMinSize,
   IsArray,
   IsEnum,
+  IsInt,
   IsNumber,
   IsOptional,
   IsString,
   IsUUID,
+  Max,
   MaxLength,
   Min,
   ValidateNested,
@@ -14,6 +16,7 @@ import {
 import {
   SalePaymentMethod,
   SaleStatus,
+  WarrantyType,
 } from 'src/generated/phase-1-prisma/enums';
 import { PaginationQueryDto } from '../../../../common/dto/pagination-query.dto';
 
@@ -72,6 +75,18 @@ export class SaleItemInputDto {
   @IsString()
   @MaxLength(500)
   serialNote?: string;
+
+  /** Per-line override of the Product's default warranty length (months). Omit to use the Product's default; send 0 to sell this line with no warranty. */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(240)
+  warrantyMonths?: number;
+
+  /** Per-line override of the label (WARRANTY/GUARANTEE). Only meaningful when the line ends up with a warranty. */
+  @IsOptional()
+  @IsEnum(WarrantyType)
+  warrantyType?: WarrantyType;
 }
 
 export class SalePaymentInputDto {
