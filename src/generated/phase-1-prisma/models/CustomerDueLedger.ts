@@ -246,15 +246,15 @@ export type CustomerDueLedgerWhereInput = {
   AND?: Prisma.CustomerDueLedgerWhereInput | Prisma.CustomerDueLedgerWhereInput[]
   OR?: Prisma.CustomerDueLedgerWhereInput[]
   NOT?: Prisma.CustomerDueLedgerWhereInput | Prisma.CustomerDueLedgerWhereInput[]
-  id?: Prisma.UuidFilter<"CustomerDueLedger"> | string
-  tenantId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
-  companyId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
-  customerId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
+  id?: Prisma.StringFilter<"CustomerDueLedger"> | string
+  tenantId?: Prisma.StringFilter<"CustomerDueLedger"> | string
+  companyId?: Prisma.StringFilter<"CustomerDueLedger"> | string
+  customerId?: Prisma.StringFilter<"CustomerDueLedger"> | string
   entryType?: Prisma.EnumCustomerLedgerEntryTypeFilter<"CustomerDueLedger"> | $Enums.CustomerLedgerEntryType
   amount?: Prisma.DecimalFilter<"CustomerDueLedger"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  referenceId?: Prisma.UuidNullableFilter<"CustomerDueLedger"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
   note?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"CustomerDueLedger"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerDueLedger"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -275,6 +275,7 @@ export type CustomerDueLedgerOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   company?: Prisma.CompanyOrderByWithRelationInput
   customer?: Prisma.CustomerOrderByWithRelationInput
+  _relevance?: Prisma.CustomerDueLedgerOrderByRelevanceInput
 }
 
 export type CustomerDueLedgerWhereUniqueInput = Prisma.AtLeast<{
@@ -282,14 +283,14 @@ export type CustomerDueLedgerWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CustomerDueLedgerWhereInput | Prisma.CustomerDueLedgerWhereInput[]
   OR?: Prisma.CustomerDueLedgerWhereInput[]
   NOT?: Prisma.CustomerDueLedgerWhereInput | Prisma.CustomerDueLedgerWhereInput[]
-  tenantId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
-  companyId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
-  customerId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
+  tenantId?: Prisma.StringFilter<"CustomerDueLedger"> | string
+  companyId?: Prisma.StringFilter<"CustomerDueLedger"> | string
+  customerId?: Prisma.StringFilter<"CustomerDueLedger"> | string
   entryType?: Prisma.EnumCustomerLedgerEntryTypeFilter<"CustomerDueLedger"> | $Enums.CustomerLedgerEntryType
   amount?: Prisma.DecimalFilter<"CustomerDueLedger"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  referenceId?: Prisma.UuidNullableFilter<"CustomerDueLedger"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
   note?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"CustomerDueLedger"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerDueLedger"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -318,15 +319,15 @@ export type CustomerDueLedgerScalarWhereWithAggregatesInput = {
   AND?: Prisma.CustomerDueLedgerScalarWhereWithAggregatesInput | Prisma.CustomerDueLedgerScalarWhereWithAggregatesInput[]
   OR?: Prisma.CustomerDueLedgerScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CustomerDueLedgerScalarWhereWithAggregatesInput | Prisma.CustomerDueLedgerScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"CustomerDueLedger"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"CustomerDueLedger"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"CustomerDueLedger"> | string
-  customerId?: Prisma.UuidWithAggregatesFilter<"CustomerDueLedger"> | string
+  id?: Prisma.StringWithAggregatesFilter<"CustomerDueLedger"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"CustomerDueLedger"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"CustomerDueLedger"> | string
+  customerId?: Prisma.StringWithAggregatesFilter<"CustomerDueLedger"> | string
   entryType?: Prisma.EnumCustomerLedgerEntryTypeWithAggregatesFilter<"CustomerDueLedger"> | $Enums.CustomerLedgerEntryType
   amount?: Prisma.DecimalWithAggregatesFilter<"CustomerDueLedger"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  referenceId?: Prisma.UuidNullableWithAggregatesFilter<"CustomerDueLedger"> | string | null
+  referenceId?: Prisma.StringNullableWithAggregatesFilter<"CustomerDueLedger"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"CustomerDueLedger"> | string | null
-  actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"CustomerDueLedger"> | string | null
+  actorUserId?: Prisma.StringNullableWithAggregatesFilter<"CustomerDueLedger"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CustomerDueLedger"> | Date | string
 }
 
@@ -426,6 +427,12 @@ export type CustomerDueLedgerListRelationFilter = {
 
 export type CustomerDueLedgerOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CustomerDueLedgerOrderByRelevanceInput = {
+  fields: Prisma.CustomerDueLedgerOrderByRelevanceFieldEnum | Prisma.CustomerDueLedgerOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CustomerDueLedgerCountOrderByAggregateInput = {
@@ -659,15 +666,15 @@ export type CustomerDueLedgerScalarWhereInput = {
   AND?: Prisma.CustomerDueLedgerScalarWhereInput | Prisma.CustomerDueLedgerScalarWhereInput[]
   OR?: Prisma.CustomerDueLedgerScalarWhereInput[]
   NOT?: Prisma.CustomerDueLedgerScalarWhereInput | Prisma.CustomerDueLedgerScalarWhereInput[]
-  id?: Prisma.UuidFilter<"CustomerDueLedger"> | string
-  tenantId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
-  companyId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
-  customerId?: Prisma.UuidFilter<"CustomerDueLedger"> | string
+  id?: Prisma.StringFilter<"CustomerDueLedger"> | string
+  tenantId?: Prisma.StringFilter<"CustomerDueLedger"> | string
+  companyId?: Prisma.StringFilter<"CustomerDueLedger"> | string
+  customerId?: Prisma.StringFilter<"CustomerDueLedger"> | string
   entryType?: Prisma.EnumCustomerLedgerEntryTypeFilter<"CustomerDueLedger"> | $Enums.CustomerLedgerEntryType
   amount?: Prisma.DecimalFilter<"CustomerDueLedger"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  referenceId?: Prisma.UuidNullableFilter<"CustomerDueLedger"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
   note?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"CustomerDueLedger"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"CustomerDueLedger"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomerDueLedger"> | Date | string
 }
 
@@ -933,37 +940,7 @@ export type CustomerDueLedgerSelect<ExtArgs extends runtime.Types.Extensions.Int
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customerDueLedger"]>
 
-export type CustomerDueLedgerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  customerId?: boolean
-  entryType?: boolean
-  amount?: boolean
-  referenceId?: boolean
-  note?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["customerDueLedger"]>
 
-export type CustomerDueLedgerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  customerId?: boolean
-  entryType?: boolean
-  amount?: boolean
-  referenceId?: boolean
-  note?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["customerDueLedger"]>
 
 export type CustomerDueLedgerSelectScalar = {
   id?: boolean
@@ -980,16 +957,6 @@ export type CustomerDueLedgerSelectScalar = {
 
 export type CustomerDueLedgerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "customerId" | "entryType" | "amount" | "referenceId" | "note" | "actorUserId" | "createdAt", ExtArgs["result"]["customerDueLedger"]>
 export type CustomerDueLedgerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-}
-export type CustomerDueLedgerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-}
-export type CustomerDueLedgerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -1131,30 +1098,6 @@ export interface CustomerDueLedgerDelegate<ExtArgs extends runtime.Types.Extensi
   createMany<T extends CustomerDueLedgerCreateManyArgs>(args?: Prisma.SelectSubset<T, CustomerDueLedgerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many CustomerDueLedgers and returns the data saved in the database.
-   * @param {CustomerDueLedgerCreateManyAndReturnArgs} args - Arguments to create many CustomerDueLedgers.
-   * @example
-   * // Create many CustomerDueLedgers
-   * const customerDueLedger = await prisma.customerDueLedger.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many CustomerDueLedgers and only return the `id`
-   * const customerDueLedgerWithIdOnly = await prisma.customerDueLedger.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CustomerDueLedgerCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CustomerDueLedgerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerDueLedgerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a CustomerDueLedger.
    * @param {CustomerDueLedgerDeleteArgs} args - Arguments to delete one CustomerDueLedger.
    * @example
@@ -1217,36 +1160,6 @@ export interface CustomerDueLedgerDelegate<ExtArgs extends runtime.Types.Extensi
    * 
    */
   updateMany<T extends CustomerDueLedgerUpdateManyArgs>(args: Prisma.SelectSubset<T, CustomerDueLedgerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more CustomerDueLedgers and returns the data updated in the database.
-   * @param {CustomerDueLedgerUpdateManyAndReturnArgs} args - Arguments to update many CustomerDueLedgers.
-   * @example
-   * // Update many CustomerDueLedgers
-   * const customerDueLedger = await prisma.customerDueLedger.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more CustomerDueLedgers and only return the `id`
-   * const customerDueLedgerWithIdOnly = await prisma.customerDueLedger.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CustomerDueLedgerUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CustomerDueLedgerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerDueLedgerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CustomerDueLedger.
@@ -1687,29 +1600,6 @@ export type CustomerDueLedgerCreateManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * CustomerDueLedger createManyAndReturn
- */
-export type CustomerDueLedgerCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CustomerDueLedger
-   */
-  select?: Prisma.CustomerDueLedgerSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CustomerDueLedger
-   */
-  omit?: Prisma.CustomerDueLedgerOmit<ExtArgs> | null
-  /**
-   * The data used to create many CustomerDueLedgers.
-   */
-  data: Prisma.CustomerDueLedgerCreateManyInput | Prisma.CustomerDueLedgerCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CustomerDueLedgerIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * CustomerDueLedger update
  */
 export type CustomerDueLedgerUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1751,36 +1641,6 @@ export type CustomerDueLedgerUpdateManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many CustomerDueLedgers to update.
    */
   limit?: number
-}
-
-/**
- * CustomerDueLedger updateManyAndReturn
- */
-export type CustomerDueLedgerUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CustomerDueLedger
-   */
-  select?: Prisma.CustomerDueLedgerSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CustomerDueLedger
-   */
-  omit?: Prisma.CustomerDueLedgerOmit<ExtArgs> | null
-  /**
-   * The data used to update CustomerDueLedgers.
-   */
-  data: Prisma.XOR<Prisma.CustomerDueLedgerUpdateManyMutationInput, Prisma.CustomerDueLedgerUncheckedUpdateManyInput>
-  /**
-   * Filter which CustomerDueLedgers to update
-   */
-  where?: Prisma.CustomerDueLedgerWhereInput
-  /**
-   * Limit how many CustomerDueLedgers to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CustomerDueLedgerIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

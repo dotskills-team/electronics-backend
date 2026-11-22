@@ -33,6 +33,7 @@ import { ThrottlerModule, ThrottlerGuard, seconds } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { PrismaModule } from './prisma/prisma.module';
 import { HealthModule } from './health/health.module';
+import { AppConfigModule } from './modules/app-config/app-config.module';
 import { LocationAccessModule } from './common/services/location-access.module';
 import { NotificationModule } from './modules/notification/notification.module';
 import { StorageModule } from './modules/storage/storage.module';
@@ -142,6 +143,7 @@ import { SetupStatusModule } from './modules/setup-status/setup-status.module';
     CustomerPaymentModule,
     CashDrawerSessionModule,
     PosInsightsModule,
+    AppConfigModule,
     ReportingModule,
     DashboardModule,
     PlatformDashboardModule,

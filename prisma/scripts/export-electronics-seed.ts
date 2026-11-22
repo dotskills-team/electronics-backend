@@ -20,7 +20,7 @@ import 'dotenv/config';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-import { PrismaPg } from '@prisma/adapter-pg';
+import { createMySqlAdapter } from '../../src/prisma/mysql-adapter';
 
 import { PrismaClient } from '../../src/generated/phase-1-prisma/client';
 import {
@@ -41,7 +41,7 @@ const SOURCE_COMPANY_CODE = process.env.SOURCE_COMPANY_CODE ?? 'PHARMALINE-01';
 const OUT_FILE = resolve(__dirname, '../seeds/data/electronics-company.json');
 
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: databaseUrl }),
+  adapter: createMySqlAdapter(databaseUrl),
 });
 
 /** Plain-wording replacements for notes typed while testing. Anything not listed only loses a "(test)" suffix. */
@@ -73,7 +73,10 @@ const TEXT_REWRITES: Record<string, string> = {
 /** Free-text columns that may carry test wording. (`stock_movements.reason` is an enum — deliberately not listed.) */
 function isFreeTextColumn(table: string, column: string): boolean {
   if (column === 'note' || column === 'voidReason') return true;
-  return column === 'reason' && (table === 'sale_returns' || table === 'purchase_returns');
+  return (
+    column === 'reason' &&
+    (table === 'sale_returns' || table === 'purchase_returns')
+  );
 }
 
 function cleanText(value: string): string {
@@ -82,12 +85,33 @@ function cleanText(value: string): string {
   return value.replace(/\s*\(test\)\s*/gi, '').trim();
 }
 
+/**
+ * MySQL stores booleans as TINYINT(1), and a raw `SELECT *` hands them back
+ * as 0/1. Turn them back into true/false so the snapshot stays the same shape
+ * as before (and as Prisma's own queries return).
+ */
+async function booleanColumns(table: string): Promise<Set<string>> {
+  const rows = await prisma.$queryRawUnsafe<{ name: string }[]>(
+    `SELECT column_name AS name FROM information_schema.columns
+     WHERE table_schema = DATABASE() AND table_name = ? AND column_type = 'tinyint(1)'`,
+    table,
+  );
+  return new Set(rows.map((r) => r.name));
+}
+
+function withBooleans(row: Row, columns: Set<string>): Row {
+  for (const c of columns)
+    if (row[c] !== null && row[c] !== undefined) row[c] = Number(row[c]) === 1;
+  return row;
+}
+
 async function main() {
   const company = await prisma.company.findFirst({
     where: { code: SOURCE_COMPANY_CODE },
     select: { id: true, tenantId: true, code: true },
   });
-  if (!company) throw new Error(`Source company ${SOURCE_COMPANY_CODE} was not found.`);
+  if (!company)
+    throw new Error(`Source company ${SOURCE_COMPANY_CODE} was not found.`);
   console.log(`Exporting ${company.code} …`);
 
   // ---- 1. read every table ---------------------------------------------------------------
@@ -95,21 +119,30 @@ async function main() {
   for (const spec of SNAPSHOT_TABLES) {
     const sql =
       spec.scope.kind === 'company'
-        ? `SELECT * FROM "${spec.table}" WHERE "companyId" = $1::uuid`
-        : `SELECT c.* FROM "${spec.table}" c WHERE c."${spec.scope.fk}" IN (SELECT id FROM "${spec.scope.parentTable}" WHERE "companyId" = $1::uuid)`;
+        ? `SELECT * FROM "${spec.table}" WHERE "companyId" = ?`
+        : `SELECT c.* FROM "${spec.table}" c WHERE c."${spec.scope.fk}" IN (SELECT id FROM "${spec.scope.parentTable}" WHERE "companyId" = ?)`;
     const raw = await prisma.$queryRawUnsafe<Row[]>(sql, company.id);
     // JSON round-trip turns Decimal -> string and Date -> ISO string, exactly what the seed re-reads.
-    tables[spec.table] = (JSON.parse(JSON.stringify(raw)) as Row[]).sort(compareRows);
+    const bools = await booleanColumns(spec.table);
+    tables[spec.table] = (JSON.parse(JSON.stringify(raw)) as Row[])
+      .map((r) => withBooleans(r, bools))
+      .sort(compareRows);
   }
 
   // ---- 2. drop developer test artifacts ----------------------------------------------------
   const probeReturnIds = new Set(
-    tables.sale_returns.filter((r) => /^probe:/i.test(String(r.reason))).map((r) => String(r.id)),
+    tables.sale_returns
+      .filter((r) => /^probe:/i.test(String(r.reason)))
+      .map((r) => String(r.id)),
   );
   const correctionMovements = tables.stock_movements.filter(
-    (m) => m.movementType === 'ADJUSTMENT' && /^correction of test/i.test(String(m.note ?? '')),
+    (m) =>
+      m.movementType === 'ADJUSTMENT' &&
+      /^correction of test/i.test(String(m.note ?? '')),
   );
-  const correctionAdjustmentIds = new Set(correctionMovements.map((m) => String(m.referenceId)));
+  const correctionAdjustmentIds = new Set(
+    correctionMovements.map((m) => String(m.referenceId)),
+  );
   const droppedMovementIds = new Set<string>([
     ...correctionMovements.map((m) => String(m.id)),
     ...tables.stock_movements
@@ -117,11 +150,15 @@ async function main() {
       .map((m) => String(m.id)),
   ]);
 
-  tables.sale_returns = tables.sale_returns.filter((r) => !probeReturnIds.has(String(r.id)));
+  tables.sale_returns = tables.sale_returns.filter(
+    (r) => !probeReturnIds.has(String(r.id)),
+  );
   tables.stock_adjustments = tables.stock_adjustments.filter(
     (a) => !correctionAdjustmentIds.has(String(a.id)),
   );
-  tables.stock_movements = tables.stock_movements.filter((m) => !droppedMovementIds.has(String(m.id)));
+  tables.stock_movements = tables.stock_movements.filter(
+    (m) => !droppedMovementIds.has(String(m.id)),
+  );
   console.log(
     `Left out test artifacts: ${probeReturnIds.size} probe returns, ${correctionAdjustmentIds.size} correction adjustments, ${droppedMovementIds.size} stock movements.`,
   );
@@ -130,17 +167,20 @@ async function main() {
   for (const [table, rows] of Object.entries(tables)) {
     for (const row of rows) {
       for (const [column, value] of Object.entries(row)) {
-        if (typeof value === 'string' && isFreeTextColumn(table, column)) row[column] = cleanText(value);
+        if (typeof value === 'string' && isFreeTextColumn(table, column))
+          row[column] = cleanText(value);
       }
     }
   }
 
   // ---- 4. ids: source tenant/company/users -> placeholders; everything else must be inside the snapshot
-  const users = await prisma.$queryRawUnsafe<{ id: string }[]>(`SELECT id FROM users`);
+  const users =
+    await prisma.$queryRawUnsafe<{ id: string }[]>(`SELECT id FROM users`);
   const userIds = new Set(users.map((u) => u.id.toLowerCase()));
   const snapshotIds = new Set<string>();
   for (const rows of Object.values(tables)) {
-    for (const row of rows) if (typeof row.id === 'string') snapshotIds.add(row.id.toLowerCase());
+    for (const row of rows)
+      if (typeof row.id === 'string') snapshotIds.add(row.id.toLowerCase());
   }
 
   let maxTimestamp = 0;
@@ -152,14 +192,18 @@ async function main() {
         if (ISO_RE.test(value)) {
           // Only "when it was recorded" counts. Forward-looking dates (warranty expiry = sale date + N months)
           // must not set the baseline, or the seed would date everything a year in the past.
-          if (column === 'createdAt') maxTimestamp = Math.max(maxTimestamp, Date.parse(value));
+          if (column === 'createdAt')
+            maxTimestamp = Math.max(maxTimestamp, Date.parse(value));
         } else if (UUID_RE.test(value)) {
           const v = value.toLowerCase();
           if (column === 'id') continue;
-          if (v === company.tenantId.toLowerCase()) row[column] = PLACEHOLDER.tenant;
-          else if (v === company.id.toLowerCase()) row[column] = PLACEHOLDER.company;
+          if (v === company.tenantId.toLowerCase())
+            row[column] = PLACEHOLDER.tenant;
+          else if (v === company.id.toLowerCase())
+            row[column] = PLACEHOLDER.company;
           else if (userIds.has(v)) row[column] = PLACEHOLDER.owner;
-          else if (!snapshotIds.has(v)) problems.push(`${table}.${column} -> ${value}`);
+          else if (!snapshotIds.has(v))
+            problems.push(`${table}.${column} -> ${value}`);
         }
       }
     }
@@ -175,25 +219,34 @@ async function main() {
   for (const [table, rows] of Object.entries(tables)) {
     for (const row of rows) {
       for (const [column, value] of Object.entries(row)) {
-        if (typeof value === 'string' && /\btest\b|probe/i.test(value)) leaks.push(`${table}.${column}: "${value}"`);
+        if (typeof value === 'string' && /\btest\b|probe/i.test(value))
+          leaks.push(`${table}.${column}: "${value}"`);
       }
     }
   }
   if (leaks.length > 0) {
-    throw new Error(`Test wording is still present:\n  ${[...new Set(leaks)].join('\n  ')}`);
+    throw new Error(
+      `Test wording is still present:\n  ${[...new Set(leaks)].join('\n  ')}`,
+    );
   }
 
   // ---- 6. settings + write ------------------------------------------------------------------------
   const [settingsRow] = await prisma.$queryRawUnsafe<Row[]>(
-    `SELECT * FROM company_settings WHERE "companyId" = $1::uuid`,
+    `SELECT * FROM company_settings WHERE "companyId" = ?`,
     company.id,
   );
-  if (!settingsRow) throw new Error('Source company has no company_settings row.');
-  const settings = JSON.parse(JSON.stringify(settingsRow)) as Row;
-  for (const key of ['id', 'tenantId', 'companyId', 'createdAt', 'updatedAt']) delete settings[key];
+  if (!settingsRow)
+    throw new Error('Source company has no company_settings row.');
+  const settings = withBooleans(
+    JSON.parse(JSON.stringify(settingsRow)) as Row,
+    await booleanColumns('company_settings'),
+  );
+  for (const key of ['id', 'tenantId', 'companyId', 'createdAt', 'updatedAt'])
+    delete settings[key];
 
   const counts: Record<string, number> = {};
-  for (const [table, rows] of Object.entries(tables)) counts[table] = rows.length;
+  for (const [table, rows] of Object.entries(tables))
+    counts[table] = rows.length;
 
   const snapshot: Snapshot = {
     version: SNAPSHOT_VERSION,

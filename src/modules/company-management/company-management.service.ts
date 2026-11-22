@@ -1,9 +1,14 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import {
+  isSingleCompanyMode,
+  SINGLE_COMPANY_LIMIT_MESSAGE,
+} from '../../config/single-company-mode';
 import {
   CompanyStatus,
   IndustryStatus,
@@ -20,6 +25,11 @@ export class CompanyManagementService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(dto: CreateCompanyDto, createdByUserId: string) {
+    // One-company installation: the first company may be created, a second may not.
+    if (isSingleCompanyMode() && (await this.prisma.company.count()) > 0) {
+      throw new ForbiddenException(SINGLE_COMPANY_LIMIT_MESSAGE);
+    }
+
     const creator = await this.prisma.user.findUnique({
       where: {
         id: createdByUserId,
@@ -108,6 +118,10 @@ export class CompanyManagementService {
           registrationNo: dto.registrationNo,
           baseCurrencyCode: dto.baseCurrencyCode,
           timezone: dto.timezone,
+          // One-company installation: no payment will ever take the company LIVE, so it starts LIVE.
+          ...(isSingleCompanyMode()
+            ? { status: CompanyStatus.LIVE, goLiveAt: new Date() }
+            : {}),
         },
       });
 
@@ -155,25 +169,21 @@ export class CompanyManagementService {
               {
                 code: {
                   contains: search,
-                  mode: 'insensitive',
                 },
               },
               {
                 legalName: {
                   contains: search,
-                  mode: 'insensitive',
                 },
               },
               {
                 tradeName: {
                   contains: search,
-                  mode: 'insensitive',
                 },
               },
               {
                 email: {
                   contains: search,
-                  mode: 'insensitive',
                 },
               },
             ],
@@ -442,7 +452,7 @@ export class CompanyManagementService {
       select: { id: true },
     });
 
-    if (!activeSubscription) {
+    if (!activeSubscription && !isSingleCompanyMode()) {
       throw new BadRequestException(
         'Company cannot go LIVE until its first subscription payment succeeds (or a complimentary subscription is granted).',
       );

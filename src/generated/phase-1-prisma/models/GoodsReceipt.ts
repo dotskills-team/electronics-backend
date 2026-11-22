@@ -198,13 +198,13 @@ export type GoodsReceiptWhereInput = {
   AND?: Prisma.GoodsReceiptWhereInput | Prisma.GoodsReceiptWhereInput[]
   OR?: Prisma.GoodsReceiptWhereInput[]
   NOT?: Prisma.GoodsReceiptWhereInput | Prisma.GoodsReceiptWhereInput[]
-  id?: Prisma.UuidFilter<"GoodsReceipt"> | string
-  tenantId?: Prisma.UuidFilter<"GoodsReceipt"> | string
-  companyId?: Prisma.UuidFilter<"GoodsReceipt"> | string
-  purchaseOrderId?: Prisma.UuidFilter<"GoodsReceipt"> | string
+  id?: Prisma.StringFilter<"GoodsReceipt"> | string
+  tenantId?: Prisma.StringFilter<"GoodsReceipt"> | string
+  companyId?: Prisma.StringFilter<"GoodsReceipt"> | string
+  purchaseOrderId?: Prisma.StringFilter<"GoodsReceipt"> | string
   receivedDate?: Prisma.DateTimeFilter<"GoodsReceipt"> | Date | string
   billImageUrl?: Prisma.StringNullableFilter<"GoodsReceipt"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"GoodsReceipt"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"GoodsReceipt"> | string | null
   createdAt?: Prisma.DateTimeFilter<"GoodsReceipt"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -223,6 +223,7 @@ export type GoodsReceiptOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   company?: Prisma.CompanyOrderByWithRelationInput
   purchaseOrder?: Prisma.PurchaseOrderOrderByWithRelationInput
+  _relevance?: Prisma.GoodsReceiptOrderByRelevanceInput
 }
 
 export type GoodsReceiptWhereUniqueInput = Prisma.AtLeast<{
@@ -230,12 +231,12 @@ export type GoodsReceiptWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.GoodsReceiptWhereInput | Prisma.GoodsReceiptWhereInput[]
   OR?: Prisma.GoodsReceiptWhereInput[]
   NOT?: Prisma.GoodsReceiptWhereInput | Prisma.GoodsReceiptWhereInput[]
-  tenantId?: Prisma.UuidFilter<"GoodsReceipt"> | string
-  companyId?: Prisma.UuidFilter<"GoodsReceipt"> | string
-  purchaseOrderId?: Prisma.UuidFilter<"GoodsReceipt"> | string
+  tenantId?: Prisma.StringFilter<"GoodsReceipt"> | string
+  companyId?: Prisma.StringFilter<"GoodsReceipt"> | string
+  purchaseOrderId?: Prisma.StringFilter<"GoodsReceipt"> | string
   receivedDate?: Prisma.DateTimeFilter<"GoodsReceipt"> | Date | string
   billImageUrl?: Prisma.StringNullableFilter<"GoodsReceipt"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"GoodsReceipt"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"GoodsReceipt"> | string | null
   createdAt?: Prisma.DateTimeFilter<"GoodsReceipt"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -260,13 +261,13 @@ export type GoodsReceiptScalarWhereWithAggregatesInput = {
   AND?: Prisma.GoodsReceiptScalarWhereWithAggregatesInput | Prisma.GoodsReceiptScalarWhereWithAggregatesInput[]
   OR?: Prisma.GoodsReceiptScalarWhereWithAggregatesInput[]
   NOT?: Prisma.GoodsReceiptScalarWhereWithAggregatesInput | Prisma.GoodsReceiptScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"GoodsReceipt"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"GoodsReceipt"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"GoodsReceipt"> | string
-  purchaseOrderId?: Prisma.UuidWithAggregatesFilter<"GoodsReceipt"> | string
+  id?: Prisma.StringWithAggregatesFilter<"GoodsReceipt"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"GoodsReceipt"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"GoodsReceipt"> | string
+  purchaseOrderId?: Prisma.StringWithAggregatesFilter<"GoodsReceipt"> | string
   receivedDate?: Prisma.DateTimeWithAggregatesFilter<"GoodsReceipt"> | Date | string
   billImageUrl?: Prisma.StringNullableWithAggregatesFilter<"GoodsReceipt"> | string | null
-  actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"GoodsReceipt"> | string | null
+  actorUserId?: Prisma.StringNullableWithAggregatesFilter<"GoodsReceipt"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"GoodsReceipt"> | Date | string
 }
 
@@ -352,6 +353,12 @@ export type GoodsReceiptListRelationFilter = {
 
 export type GoodsReceiptOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type GoodsReceiptOrderByRelevanceInput = {
+  fields: Prisma.GoodsReceiptOrderByRelevanceFieldEnum | Prisma.GoodsReceiptOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type GoodsReceiptCountOrderByAggregateInput = {
@@ -563,13 +570,13 @@ export type GoodsReceiptScalarWhereInput = {
   AND?: Prisma.GoodsReceiptScalarWhereInput | Prisma.GoodsReceiptScalarWhereInput[]
   OR?: Prisma.GoodsReceiptScalarWhereInput[]
   NOT?: Prisma.GoodsReceiptScalarWhereInput | Prisma.GoodsReceiptScalarWhereInput[]
-  id?: Prisma.UuidFilter<"GoodsReceipt"> | string
-  tenantId?: Prisma.UuidFilter<"GoodsReceipt"> | string
-  companyId?: Prisma.UuidFilter<"GoodsReceipt"> | string
-  purchaseOrderId?: Prisma.UuidFilter<"GoodsReceipt"> | string
+  id?: Prisma.StringFilter<"GoodsReceipt"> | string
+  tenantId?: Prisma.StringFilter<"GoodsReceipt"> | string
+  companyId?: Prisma.StringFilter<"GoodsReceipt"> | string
+  purchaseOrderId?: Prisma.StringFilter<"GoodsReceipt"> | string
   receivedDate?: Prisma.DateTimeFilter<"GoodsReceipt"> | Date | string
   billImageUrl?: Prisma.StringNullableFilter<"GoodsReceipt"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"GoodsReceipt"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"GoodsReceipt"> | string | null
   createdAt?: Prisma.DateTimeFilter<"GoodsReceipt"> | Date | string
 }
 
@@ -801,33 +808,7 @@ export type GoodsReceiptSelect<ExtArgs extends runtime.Types.Extensions.Internal
   purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["goodsReceipt"]>
 
-export type GoodsReceiptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  purchaseOrderId?: boolean
-  receivedDate?: boolean
-  billImageUrl?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["goodsReceipt"]>
 
-export type GoodsReceiptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  purchaseOrderId?: boolean
-  receivedDate?: boolean
-  billImageUrl?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["goodsReceipt"]>
 
 export type GoodsReceiptSelectScalar = {
   id?: boolean
@@ -842,16 +823,6 @@ export type GoodsReceiptSelectScalar = {
 
 export type GoodsReceiptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "purchaseOrderId" | "receivedDate" | "billImageUrl" | "actorUserId" | "createdAt", ExtArgs["result"]["goodsReceipt"]>
 export type GoodsReceiptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
-}
-export type GoodsReceiptIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
-}
-export type GoodsReceiptIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
@@ -991,30 +962,6 @@ export interface GoodsReceiptDelegate<ExtArgs extends runtime.Types.Extensions.I
   createMany<T extends GoodsReceiptCreateManyArgs>(args?: Prisma.SelectSubset<T, GoodsReceiptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many GoodsReceipts and returns the data saved in the database.
-   * @param {GoodsReceiptCreateManyAndReturnArgs} args - Arguments to create many GoodsReceipts.
-   * @example
-   * // Create many GoodsReceipts
-   * const goodsReceipt = await prisma.goodsReceipt.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many GoodsReceipts and only return the `id`
-   * const goodsReceiptWithIdOnly = await prisma.goodsReceipt.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends GoodsReceiptCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, GoodsReceiptCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a GoodsReceipt.
    * @param {GoodsReceiptDeleteArgs} args - Arguments to delete one GoodsReceipt.
    * @example
@@ -1077,36 +1024,6 @@ export interface GoodsReceiptDelegate<ExtArgs extends runtime.Types.Extensions.I
    * 
    */
   updateMany<T extends GoodsReceiptUpdateManyArgs>(args: Prisma.SelectSubset<T, GoodsReceiptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more GoodsReceipts and returns the data updated in the database.
-   * @param {GoodsReceiptUpdateManyAndReturnArgs} args - Arguments to update many GoodsReceipts.
-   * @example
-   * // Update many GoodsReceipts
-   * const goodsReceipt = await prisma.goodsReceipt.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more GoodsReceipts and only return the `id`
-   * const goodsReceiptWithIdOnly = await prisma.goodsReceipt.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends GoodsReceiptUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, GoodsReceiptUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one GoodsReceipt.
@@ -1545,29 +1462,6 @@ export type GoodsReceiptCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * GoodsReceipt createManyAndReturn
- */
-export type GoodsReceiptCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the GoodsReceipt
-   */
-  select?: Prisma.GoodsReceiptSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the GoodsReceipt
-   */
-  omit?: Prisma.GoodsReceiptOmit<ExtArgs> | null
-  /**
-   * The data used to create many GoodsReceipts.
-   */
-  data: Prisma.GoodsReceiptCreateManyInput | Prisma.GoodsReceiptCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.GoodsReceiptIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * GoodsReceipt update
  */
 export type GoodsReceiptUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1609,36 +1503,6 @@ export type GoodsReceiptUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many GoodsReceipts to update.
    */
   limit?: number
-}
-
-/**
- * GoodsReceipt updateManyAndReturn
- */
-export type GoodsReceiptUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the GoodsReceipt
-   */
-  select?: Prisma.GoodsReceiptSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the GoodsReceipt
-   */
-  omit?: Prisma.GoodsReceiptOmit<ExtArgs> | null
-  /**
-   * The data used to update GoodsReceipts.
-   */
-  data: Prisma.XOR<Prisma.GoodsReceiptUpdateManyMutationInput, Prisma.GoodsReceiptUncheckedUpdateManyInput>
-  /**
-   * Filter which GoodsReceipts to update
-   */
-  where?: Prisma.GoodsReceiptWhereInput
-  /**
-   * Limit how many GoodsReceipts to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.GoodsReceiptIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

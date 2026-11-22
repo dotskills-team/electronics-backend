@@ -26,7 +26,6 @@ export class ListSalesQueryDto extends PaginationQueryDto {
   @IsUUID()
   locationId?: string;
 
-  /** Lets the Owner's Needs-Review inbox reuse this same list endpoint (`?status=NEEDS_REVIEW`) instead of a bespoke one. */
   @IsOptional()
   @IsEnum(SaleStatus)
   status?: SaleStatus;
@@ -133,12 +132,6 @@ export class CreateSaleDto {
   @IsString()
   @MaxLength(2000)
   note?: string;
-
-  /** Sent only by an offline sale replayed on reconnect — a client-generated key (e.g. a UUID minted at checkout time while offline). Omit for a normal, real-time sale. A replay with an already-seen key returns the existing Sale instead of creating a duplicate. */
-  @IsOptional()
-  @IsString()
-  @MaxLength(200)
-  idempotencyKey?: string;
 }
 
 export class VoidSaleDto {

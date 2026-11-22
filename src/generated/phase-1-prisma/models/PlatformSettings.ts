@@ -212,7 +212,7 @@ export type PlatformSettingsWhereInput = {
   id?: Prisma.IntFilter<"PlatformSettings"> | number
   logoUrl?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"PlatformSettings"> | Date | string
-  updatedByUserId?: Prisma.UuidNullableFilter<"PlatformSettings"> | string | null
+  updatedByUserId?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
@@ -222,6 +222,7 @@ export type PlatformSettingsOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   updatedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedBy?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.PlatformSettingsOrderByRelevanceInput
 }
 
 export type PlatformSettingsWhereUniqueInput = Prisma.AtLeast<{
@@ -231,7 +232,7 @@ export type PlatformSettingsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PlatformSettingsWhereInput | Prisma.PlatformSettingsWhereInput[]
   logoUrl?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"PlatformSettings"> | Date | string
-  updatedByUserId?: Prisma.UuidNullableFilter<"PlatformSettings"> | string | null
+  updatedByUserId?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
@@ -254,7 +255,7 @@ export type PlatformSettingsScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"PlatformSettings"> | number
   logoUrl?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PlatformSettings"> | Date | string
-  updatedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"PlatformSettings"> | string | null
+  updatedByUserId?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
 }
 
 export type PlatformSettingsCreateInput = {
@@ -313,6 +314,12 @@ export type PlatformSettingsListRelationFilter = {
 
 export type PlatformSettingsOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PlatformSettingsOrderByRelevanceInput = {
+  fields: Prisma.PlatformSettingsOrderByRelevanceFieldEnum | Prisma.PlatformSettingsOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PlatformSettingsCountOrderByAggregateInput = {
@@ -431,7 +438,7 @@ export type PlatformSettingsScalarWhereInput = {
   id?: Prisma.IntFilter<"PlatformSettings"> | number
   logoUrl?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"PlatformSettings"> | Date | string
-  updatedByUserId?: Prisma.UuidNullableFilter<"PlatformSettings"> | string | null
+  updatedByUserId?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
 }
 
 export type PlatformSettingsCreateManyUpdatedByInput = {
@@ -468,21 +475,7 @@ export type PlatformSettingsSelect<ExtArgs extends runtime.Types.Extensions.Inte
   updatedBy?: boolean | Prisma.PlatformSettings$updatedByArgs<ExtArgs>
 }, ExtArgs["result"]["platformSettings"]>
 
-export type PlatformSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  logoUrl?: boolean
-  updatedAt?: boolean
-  updatedByUserId?: boolean
-  updatedBy?: boolean | Prisma.PlatformSettings$updatedByArgs<ExtArgs>
-}, ExtArgs["result"]["platformSettings"]>
 
-export type PlatformSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  logoUrl?: boolean
-  updatedAt?: boolean
-  updatedByUserId?: boolean
-  updatedBy?: boolean | Prisma.PlatformSettings$updatedByArgs<ExtArgs>
-}, ExtArgs["result"]["platformSettings"]>
 
 export type PlatformSettingsSelectScalar = {
   id?: boolean
@@ -493,12 +486,6 @@ export type PlatformSettingsSelectScalar = {
 
 export type PlatformSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "logoUrl" | "updatedAt" | "updatedByUserId", ExtArgs["result"]["platformSettings"]>
 export type PlatformSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  updatedBy?: boolean | Prisma.PlatformSettings$updatedByArgs<ExtArgs>
-}
-export type PlatformSettingsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  updatedBy?: boolean | Prisma.PlatformSettings$updatedByArgs<ExtArgs>
-}
-export type PlatformSettingsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   updatedBy?: boolean | Prisma.PlatformSettings$updatedByArgs<ExtArgs>
 }
 
@@ -630,30 +617,6 @@ export interface PlatformSettingsDelegate<ExtArgs extends runtime.Types.Extensio
   createMany<T extends PlatformSettingsCreateManyArgs>(args?: Prisma.SelectSubset<T, PlatformSettingsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PlatformSettings and returns the data saved in the database.
-   * @param {PlatformSettingsCreateManyAndReturnArgs} args - Arguments to create many PlatformSettings.
-   * @example
-   * // Create many PlatformSettings
-   * const platformSettings = await prisma.platformSettings.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PlatformSettings and only return the `id`
-   * const platformSettingsWithIdOnly = await prisma.platformSettings.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PlatformSettingsCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PlatformSettingsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformSettingsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PlatformSettings.
    * @param {PlatformSettingsDeleteArgs} args - Arguments to delete one PlatformSettings.
    * @example
@@ -716,36 +679,6 @@ export interface PlatformSettingsDelegate<ExtArgs extends runtime.Types.Extensio
    * 
    */
   updateMany<T extends PlatformSettingsUpdateManyArgs>(args: Prisma.SelectSubset<T, PlatformSettingsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PlatformSettings and returns the data updated in the database.
-   * @param {PlatformSettingsUpdateManyAndReturnArgs} args - Arguments to update many PlatformSettings.
-   * @example
-   * // Update many PlatformSettings
-   * const platformSettings = await prisma.platformSettings.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PlatformSettings and only return the `id`
-   * const platformSettingsWithIdOnly = await prisma.platformSettings.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PlatformSettingsUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PlatformSettingsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformSettingsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PlatformSettings.
@@ -1178,29 +1111,6 @@ export type PlatformSettingsCreateManyArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
- * PlatformSettings createManyAndReturn
- */
-export type PlatformSettingsCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformSettings
-   */
-  select?: Prisma.PlatformSettingsSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformSettings
-   */
-  omit?: Prisma.PlatformSettingsOmit<ExtArgs> | null
-  /**
-   * The data used to create many PlatformSettings.
-   */
-  data: Prisma.PlatformSettingsCreateManyInput | Prisma.PlatformSettingsCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformSettingsIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PlatformSettings update
  */
 export type PlatformSettingsUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1242,36 +1152,6 @@ export type PlatformSettingsUpdateManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many PlatformSettings to update.
    */
   limit?: number
-}
-
-/**
- * PlatformSettings updateManyAndReturn
- */
-export type PlatformSettingsUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformSettings
-   */
-  select?: Prisma.PlatformSettingsSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformSettings
-   */
-  omit?: Prisma.PlatformSettingsOmit<ExtArgs> | null
-  /**
-   * The data used to update PlatformSettings.
-   */
-  data: Prisma.XOR<Prisma.PlatformSettingsUpdateManyMutationInput, Prisma.PlatformSettingsUncheckedUpdateManyInput>
-  /**
-   * Filter which PlatformSettings to update
-   */
-  where?: Prisma.PlatformSettingsWhereInput
-  /**
-   * Limit how many PlatformSettings to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformSettingsIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

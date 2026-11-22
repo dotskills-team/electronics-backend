@@ -231,7 +231,8 @@ export type StockTransfer = Prisma.StockTransferModel
 export type SupplierPayableLedger = Prisma.SupplierPayableLedgerModel
 /**
  * Model SaleSequence
- * * Company-scoped, mirrors PurchaseOrderSequence exactly (see its own comment for why this is per-company, not global like InvoiceSequence).
+ * *
+ *  * Company-scoped, mirrors PurchaseOrderSequence exactly (see its own comment for why this is per-company, not global like InvoiceSequence).
  */
 export type SaleSequence = Prisma.SaleSequenceModel
 /**

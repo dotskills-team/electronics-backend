@@ -239,12 +239,12 @@ export type InventoryWhereInput = {
   AND?: Prisma.InventoryWhereInput | Prisma.InventoryWhereInput[]
   OR?: Prisma.InventoryWhereInput[]
   NOT?: Prisma.InventoryWhereInput | Prisma.InventoryWhereInput[]
-  id?: Prisma.UuidFilter<"Inventory"> | string
-  tenantId?: Prisma.UuidFilter<"Inventory"> | string
-  companyId?: Prisma.UuidFilter<"Inventory"> | string
-  productId?: Prisma.UuidFilter<"Inventory"> | string
-  variantId?: Prisma.UuidNullableFilter<"Inventory"> | string | null
-  locationId?: Prisma.UuidFilter<"Inventory"> | string
+  id?: Prisma.StringFilter<"Inventory"> | string
+  tenantId?: Prisma.StringFilter<"Inventory"> | string
+  companyId?: Prisma.StringFilter<"Inventory"> | string
+  productId?: Prisma.StringFilter<"Inventory"> | string
+  variantId?: Prisma.StringNullableFilter<"Inventory"> | string | null
+  locationId?: Prisma.StringFilter<"Inventory"> | string
   quantity?: Prisma.DecimalFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
@@ -270,6 +270,7 @@ export type InventoryOrderByWithRelationInput = {
   product?: Prisma.ProductOrderByWithRelationInput
   variant?: Prisma.ProductVariantOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
+  _relevance?: Prisma.InventoryOrderByRelevanceInput
 }
 
 export type InventoryWhereUniqueInput = Prisma.AtLeast<{
@@ -277,11 +278,11 @@ export type InventoryWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.InventoryWhereInput | Prisma.InventoryWhereInput[]
   OR?: Prisma.InventoryWhereInput[]
   NOT?: Prisma.InventoryWhereInput | Prisma.InventoryWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Inventory"> | string
-  companyId?: Prisma.UuidFilter<"Inventory"> | string
-  productId?: Prisma.UuidFilter<"Inventory"> | string
-  variantId?: Prisma.UuidNullableFilter<"Inventory"> | string | null
-  locationId?: Prisma.UuidFilter<"Inventory"> | string
+  tenantId?: Prisma.StringFilter<"Inventory"> | string
+  companyId?: Prisma.StringFilter<"Inventory"> | string
+  productId?: Prisma.StringFilter<"Inventory"> | string
+  variantId?: Prisma.StringNullableFilter<"Inventory"> | string | null
+  locationId?: Prisma.StringFilter<"Inventory"> | string
   quantity?: Prisma.DecimalFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
@@ -313,12 +314,12 @@ export type InventoryScalarWhereWithAggregatesInput = {
   AND?: Prisma.InventoryScalarWhereWithAggregatesInput | Prisma.InventoryScalarWhereWithAggregatesInput[]
   OR?: Prisma.InventoryScalarWhereWithAggregatesInput[]
   NOT?: Prisma.InventoryScalarWhereWithAggregatesInput | Prisma.InventoryScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Inventory"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Inventory"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"Inventory"> | string
-  productId?: Prisma.UuidWithAggregatesFilter<"Inventory"> | string
-  variantId?: Prisma.UuidNullableWithAggregatesFilter<"Inventory"> | string | null
-  locationId?: Prisma.UuidWithAggregatesFilter<"Inventory"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Inventory"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Inventory"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"Inventory"> | string
+  productId?: Prisma.StringWithAggregatesFilter<"Inventory"> | string
+  variantId?: Prisma.StringNullableWithAggregatesFilter<"Inventory"> | string | null
+  locationId?: Prisma.StringWithAggregatesFilter<"Inventory"> | string
   quantity?: Prisma.DecimalWithAggregatesFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Inventory"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Inventory"> | Date | string
@@ -411,6 +412,12 @@ export type InventoryListRelationFilter = {
 
 export type InventoryOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type InventoryOrderByRelevanceInput = {
+  fields: Prisma.InventoryOrderByRelevanceFieldEnum | Prisma.InventoryOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type InventoryCountOrderByAggregateInput = {
@@ -719,12 +726,12 @@ export type InventoryScalarWhereInput = {
   AND?: Prisma.InventoryScalarWhereInput | Prisma.InventoryScalarWhereInput[]
   OR?: Prisma.InventoryScalarWhereInput[]
   NOT?: Prisma.InventoryScalarWhereInput | Prisma.InventoryScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Inventory"> | string
-  tenantId?: Prisma.UuidFilter<"Inventory"> | string
-  companyId?: Prisma.UuidFilter<"Inventory"> | string
-  productId?: Prisma.UuidFilter<"Inventory"> | string
-  variantId?: Prisma.UuidNullableFilter<"Inventory"> | string | null
-  locationId?: Prisma.UuidFilter<"Inventory"> | string
+  id?: Prisma.StringFilter<"Inventory"> | string
+  tenantId?: Prisma.StringFilter<"Inventory"> | string
+  companyId?: Prisma.StringFilter<"Inventory"> | string
+  productId?: Prisma.StringFilter<"Inventory"> | string
+  variantId?: Prisma.StringNullableFilter<"Inventory"> | string | null
+  locationId?: Prisma.StringFilter<"Inventory"> | string
   quantity?: Prisma.DecimalFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
@@ -1161,39 +1168,7 @@ export type InventorySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inventory"]>
 
-export type InventorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  productId?: boolean
-  variantId?: boolean
-  locationId?: boolean
-  quantity?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.Inventory$variantArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["inventory"]>
 
-export type InventorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  productId?: boolean
-  variantId?: boolean
-  locationId?: boolean
-  quantity?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.Inventory$variantArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["inventory"]>
 
 export type InventorySelectScalar = {
   id?: boolean
@@ -1209,20 +1184,6 @@ export type InventorySelectScalar = {
 
 export type InventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "productId" | "variantId" | "locationId" | "quantity" | "createdAt" | "updatedAt", ExtArgs["result"]["inventory"]>
 export type InventoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.Inventory$variantArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}
-export type InventoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.Inventory$variantArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}
-export type InventoryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -1367,30 +1328,6 @@ export interface InventoryDelegate<ExtArgs extends runtime.Types.Extensions.Inte
   createMany<T extends InventoryCreateManyArgs>(args?: Prisma.SelectSubset<T, InventoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Inventories and returns the data saved in the database.
-   * @param {InventoryCreateManyAndReturnArgs} args - Arguments to create many Inventories.
-   * @example
-   * // Create many Inventories
-   * const inventory = await prisma.inventory.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Inventories and only return the `id`
-   * const inventoryWithIdOnly = await prisma.inventory.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends InventoryCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, InventoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Inventory.
    * @param {InventoryDeleteArgs} args - Arguments to delete one Inventory.
    * @example
@@ -1453,36 +1390,6 @@ export interface InventoryDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * 
    */
   updateMany<T extends InventoryUpdateManyArgs>(args: Prisma.SelectSubset<T, InventoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Inventories and returns the data updated in the database.
-   * @param {InventoryUpdateManyAndReturnArgs} args - Arguments to update many Inventories.
-   * @example
-   * // Update many Inventories
-   * const inventory = await prisma.inventory.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Inventories and only return the `id`
-   * const inventoryWithIdOnly = await prisma.inventory.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends InventoryUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, InventoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Inventory.
@@ -1924,29 +1831,6 @@ export type InventoryCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Inventory createManyAndReturn
- */
-export type InventoryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Inventory
-   */
-  select?: Prisma.InventorySelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Inventory
-   */
-  omit?: Prisma.InventoryOmit<ExtArgs> | null
-  /**
-   * The data used to create many Inventories.
-   */
-  data: Prisma.InventoryCreateManyInput | Prisma.InventoryCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InventoryIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Inventory update
  */
 export type InventoryUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1988,36 +1872,6 @@ export type InventoryUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Inventories to update.
    */
   limit?: number
-}
-
-/**
- * Inventory updateManyAndReturn
- */
-export type InventoryUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Inventory
-   */
-  select?: Prisma.InventorySelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Inventory
-   */
-  omit?: Prisma.InventoryOmit<ExtArgs> | null
-  /**
-   * The data used to update Inventories.
-   */
-  data: Prisma.XOR<Prisma.InventoryUpdateManyMutationInput, Prisma.InventoryUncheckedUpdateManyInput>
-  /**
-   * Filter which Inventories to update
-   */
-  where?: Prisma.InventoryWhereInput
-  /**
-   * Limit how many Inventories to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InventoryIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

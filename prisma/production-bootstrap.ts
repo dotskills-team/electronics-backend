@@ -1,6 +1,6 @@
 import 'dotenv/config';
 
-import { PrismaPg } from '@prisma/adapter-pg';
+import { createMySqlAdapter } from '../src/prisma/mysql-adapter';
 import {
   Prisma,
   PrismaClient,
@@ -28,9 +28,7 @@ const superAdminEmail = getRequiredEnv('SUPER_ADMIN_EMAIL');
 const superAdminPassword = getRequiredEnv('SUPER_ADMIN_PASSWORD');
 const superAdminFullName = getRequiredEnv('SUPER_ADMIN_FULL_NAME');
 
-const adapter = new PrismaPg({
-  connectionString: databaseUrl,
-});
+const adapter = createMySqlAdapter(databaseUrl);
 
 const prisma = new PrismaClient({
   adapter,

@@ -42,7 +42,6 @@ export class IndustryService {
           {
             name: {
               equals: name,
-              mode: 'insensitive',
             },
           },
         ],
@@ -120,19 +119,16 @@ export class IndustryService {
         {
           code: {
             contains: keyword.toUpperCase(),
-            mode: 'insensitive',
           },
         },
         {
           name: {
             contains: keyword,
-            mode: 'insensitive',
           },
         },
         {
           description: {
             contains: keyword,
-            mode: 'insensitive',
           },
         },
       ];
@@ -254,7 +250,6 @@ export class IndustryService {
       duplicateConditions.push({
         name: {
           equals: data.name as string,
-          mode: 'insensitive',
         },
       });
     }

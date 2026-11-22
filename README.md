@@ -100,6 +100,36 @@ Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
 
+## Database (MySQL 8)
+
+The backend runs on **MySQL 8.0** through Prisma's `@prisma/adapter-mariadb` driver.
+
+```sql
+CREATE DATABASE dotskills_sass CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci;
+```
+
+```bash
+# .env
+DATABASE_URL="mysql://root:PASSWORD@localhost:3306/dotskills_sass"
+
+npm run prisma:migrate:deploy   # create all tables
+npx prisma db seed              # super admin, roles, plans, demo company
+```
+
+Things to know:
+
+- **Collation `utf8mb4_0900_as_ci`.** Text comparison and search ignore letter case ("abc" finds "ABC"),
+  and every Bangla letter and sign stays distinct. Because of the case rule, codes such as SKUs, unit
+  codes and emails are unique regardless of case ("abc" and "ABC" cannot both exist).
+- **Every connection** is set to UTC (`time_zone = '+00:00'`), `ANSI_QUOTES` (the hand-written SQL quotes
+  names with double quotes) and `READ COMMITTED`. See `src/prisma/mysql-adapter.ts`; seed and
+  maintenance scripts use the same helper.
+- **Rules MySQL can't express in the schema** (it has no partial indexes) are functional unique indexes
+  at the end of the init migration: one OPEN cash-drawer session per cashier, one inventory row per
+  product/variant/location, unique sale idempotency keys.
+- Sale lines, sale payments and purchase-order lines have a `position` column, so they are always listed
+  in the order they were entered.
+
 ## Electronics demo company (database seed)
 
 `npx prisma db seed` also creates a complete **Electronics company** — owner login, roles, a complimentary
@@ -139,3 +169,18 @@ How it stays safe
 - The data lives in `prisma/seeds/data/electronics-company.json`; it is a cleaned export of a real company
   (developer test entries removed). Run `npm run db:export-electronics-seed` to refresh it
   (`SOURCE_COMPANY_CODE=...` picks the company to export).
+
+## One-company edition (`SINGLE_COMPANY_MODE`)
+
+For an installation sold once to a single company instead of run as a multi-company SaaS, set
+`SINGLE_COMPANY_MODE=true` in the backend environment. Nothing is removed — set it back to `false`
+(or remove it) to return to normal SaaS behaviour.
+
+When ON:
+- the subscription check never blocks the company (no plan, payment, trial or expiry is needed);
+- a new company starts **LIVE** immediately, and the setup checklist counts the subscription step as done;
+- only ONE tenant and ONE company can be created (`403` for a second one);
+- the web app hides the "Subscription & Billing" menu (it reads `GET /api/v1/config/public` at runtime,
+  so the frontend does not need to be rebuilt to change the mode).
+
+The platform (super admin) panel stays available for support.

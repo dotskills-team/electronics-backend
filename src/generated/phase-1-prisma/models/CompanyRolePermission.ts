@@ -180,12 +180,12 @@ export type CompanyRolePermissionWhereInput = {
   AND?: Prisma.CompanyRolePermissionWhereInput | Prisma.CompanyRolePermissionWhereInput[]
   OR?: Prisma.CompanyRolePermissionWhereInput[]
   NOT?: Prisma.CompanyRolePermissionWhereInput | Prisma.CompanyRolePermissionWhereInput[]
-  companyRoleId?: Prisma.UuidFilter<"CompanyRolePermission"> | string
-  permissionId?: Prisma.UuidFilter<"CompanyRolePermission"> | string
+  companyRoleId?: Prisma.StringFilter<"CompanyRolePermission"> | string
+  permissionId?: Prisma.StringFilter<"CompanyRolePermission"> | string
   effect?: Prisma.EnumPermissionEffectFilter<"CompanyRolePermission"> | $Enums.PermissionEffect
   conditions?: Prisma.JsonNullableFilter<"CompanyRolePermission">
   assignedAt?: Prisma.DateTimeFilter<"CompanyRolePermission"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyRolePermission"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyRolePermission"> | string | null
   companyRole?: Prisma.XOR<Prisma.CompanyRoleScalarRelationFilter, Prisma.CompanyRoleWhereInput>
   permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
 }
@@ -199,6 +199,7 @@ export type CompanyRolePermissionOrderByWithRelationInput = {
   assignedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   companyRole?: Prisma.CompanyRoleOrderByWithRelationInput
   permission?: Prisma.PermissionOrderByWithRelationInput
+  _relevance?: Prisma.CompanyRolePermissionOrderByRelevanceInput
 }
 
 export type CompanyRolePermissionWhereUniqueInput = Prisma.AtLeast<{
@@ -206,12 +207,12 @@ export type CompanyRolePermissionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CompanyRolePermissionWhereInput | Prisma.CompanyRolePermissionWhereInput[]
   OR?: Prisma.CompanyRolePermissionWhereInput[]
   NOT?: Prisma.CompanyRolePermissionWhereInput | Prisma.CompanyRolePermissionWhereInput[]
-  companyRoleId?: Prisma.UuidFilter<"CompanyRolePermission"> | string
-  permissionId?: Prisma.UuidFilter<"CompanyRolePermission"> | string
+  companyRoleId?: Prisma.StringFilter<"CompanyRolePermission"> | string
+  permissionId?: Prisma.StringFilter<"CompanyRolePermission"> | string
   effect?: Prisma.EnumPermissionEffectFilter<"CompanyRolePermission"> | $Enums.PermissionEffect
   conditions?: Prisma.JsonNullableFilter<"CompanyRolePermission">
   assignedAt?: Prisma.DateTimeFilter<"CompanyRolePermission"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyRolePermission"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyRolePermission"> | string | null
   companyRole?: Prisma.XOR<Prisma.CompanyRoleScalarRelationFilter, Prisma.CompanyRoleWhereInput>
   permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
 }, "companyRoleId_permissionId">
@@ -232,12 +233,12 @@ export type CompanyRolePermissionScalarWhereWithAggregatesInput = {
   AND?: Prisma.CompanyRolePermissionScalarWhereWithAggregatesInput | Prisma.CompanyRolePermissionScalarWhereWithAggregatesInput[]
   OR?: Prisma.CompanyRolePermissionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CompanyRolePermissionScalarWhereWithAggregatesInput | Prisma.CompanyRolePermissionScalarWhereWithAggregatesInput[]
-  companyRoleId?: Prisma.UuidWithAggregatesFilter<"CompanyRolePermission"> | string
-  permissionId?: Prisma.UuidWithAggregatesFilter<"CompanyRolePermission"> | string
+  companyRoleId?: Prisma.StringWithAggregatesFilter<"CompanyRolePermission"> | string
+  permissionId?: Prisma.StringWithAggregatesFilter<"CompanyRolePermission"> | string
   effect?: Prisma.EnumPermissionEffectWithAggregatesFilter<"CompanyRolePermission"> | $Enums.PermissionEffect
   conditions?: Prisma.JsonNullableWithAggregatesFilter<"CompanyRolePermission">
   assignedAt?: Prisma.DateTimeWithAggregatesFilter<"CompanyRolePermission"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"CompanyRolePermission"> | string | null
+  assignedByUserId?: Prisma.StringNullableWithAggregatesFilter<"CompanyRolePermission"> | string | null
 }
 
 export type CompanyRolePermissionCreateInput = {
@@ -309,6 +310,12 @@ export type CompanyRolePermissionListRelationFilter = {
 
 export type CompanyRolePermissionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CompanyRolePermissionOrderByRelevanceInput = {
+  fields: Prisma.CompanyRolePermissionOrderByRelevanceFieldEnum | Prisma.CompanyRolePermissionOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CompanyRolePermissionCompanyRoleIdPermissionIdCompoundUniqueInput = {
@@ -471,12 +478,12 @@ export type CompanyRolePermissionScalarWhereInput = {
   AND?: Prisma.CompanyRolePermissionScalarWhereInput | Prisma.CompanyRolePermissionScalarWhereInput[]
   OR?: Prisma.CompanyRolePermissionScalarWhereInput[]
   NOT?: Prisma.CompanyRolePermissionScalarWhereInput | Prisma.CompanyRolePermissionScalarWhereInput[]
-  companyRoleId?: Prisma.UuidFilter<"CompanyRolePermission"> | string
-  permissionId?: Prisma.UuidFilter<"CompanyRolePermission"> | string
+  companyRoleId?: Prisma.StringFilter<"CompanyRolePermission"> | string
+  permissionId?: Prisma.StringFilter<"CompanyRolePermission"> | string
   effect?: Prisma.EnumPermissionEffectFilter<"CompanyRolePermission"> | $Enums.PermissionEffect
   conditions?: Prisma.JsonNullableFilter<"CompanyRolePermission">
   assignedAt?: Prisma.DateTimeFilter<"CompanyRolePermission"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyRolePermission"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyRolePermission"> | string | null
 }
 
 export type CompanyRolePermissionCreateWithoutPermissionInput = {
@@ -598,27 +605,7 @@ export type CompanyRolePermissionSelect<ExtArgs extends runtime.Types.Extensions
   permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["companyRolePermission"]>
 
-export type CompanyRolePermissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  companyRoleId?: boolean
-  permissionId?: boolean
-  effect?: boolean
-  conditions?: boolean
-  assignedAt?: boolean
-  assignedByUserId?: boolean
-  companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyRolePermission"]>
 
-export type CompanyRolePermissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  companyRoleId?: boolean
-  permissionId?: boolean
-  effect?: boolean
-  conditions?: boolean
-  assignedAt?: boolean
-  assignedByUserId?: boolean
-  companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyRolePermission"]>
 
 export type CompanyRolePermissionSelectScalar = {
   companyRoleId?: boolean
@@ -631,14 +618,6 @@ export type CompanyRolePermissionSelectScalar = {
 
 export type CompanyRolePermissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"companyRoleId" | "permissionId" | "effect" | "conditions" | "assignedAt" | "assignedByUserId", ExtArgs["result"]["companyRolePermission"]>
 export type CompanyRolePermissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
-}
-export type CompanyRolePermissionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
-}
-export type CompanyRolePermissionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
   permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }
@@ -774,30 +753,6 @@ export interface CompanyRolePermissionDelegate<ExtArgs extends runtime.Types.Ext
   createMany<T extends CompanyRolePermissionCreateManyArgs>(args?: Prisma.SelectSubset<T, CompanyRolePermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many CompanyRolePermissions and returns the data saved in the database.
-   * @param {CompanyRolePermissionCreateManyAndReturnArgs} args - Arguments to create many CompanyRolePermissions.
-   * @example
-   * // Create many CompanyRolePermissions
-   * const companyRolePermission = await prisma.companyRolePermission.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many CompanyRolePermissions and only return the `companyRoleId`
-   * const companyRolePermissionWithCompanyRoleIdOnly = await prisma.companyRolePermission.createManyAndReturn({
-   *   select: { companyRoleId: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CompanyRolePermissionCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CompanyRolePermissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyRolePermissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a CompanyRolePermission.
    * @param {CompanyRolePermissionDeleteArgs} args - Arguments to delete one CompanyRolePermission.
    * @example
@@ -860,36 +815,6 @@ export interface CompanyRolePermissionDelegate<ExtArgs extends runtime.Types.Ext
    * 
    */
   updateMany<T extends CompanyRolePermissionUpdateManyArgs>(args: Prisma.SelectSubset<T, CompanyRolePermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more CompanyRolePermissions and returns the data updated in the database.
-   * @param {CompanyRolePermissionUpdateManyAndReturnArgs} args - Arguments to update many CompanyRolePermissions.
-   * @example
-   * // Update many CompanyRolePermissions
-   * const companyRolePermission = await prisma.companyRolePermission.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more CompanyRolePermissions and only return the `companyRoleId`
-   * const companyRolePermissionWithCompanyRoleIdOnly = await prisma.companyRolePermission.updateManyAndReturn({
-   *   select: { companyRoleId: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CompanyRolePermissionUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CompanyRolePermissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyRolePermissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CompanyRolePermission.
@@ -1325,29 +1250,6 @@ export type CompanyRolePermissionCreateManyArgs<ExtArgs extends runtime.Types.Ex
 }
 
 /**
- * CompanyRolePermission createManyAndReturn
- */
-export type CompanyRolePermissionCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyRolePermission
-   */
-  select?: Prisma.CompanyRolePermissionSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyRolePermission
-   */
-  omit?: Prisma.CompanyRolePermissionOmit<ExtArgs> | null
-  /**
-   * The data used to create many CompanyRolePermissions.
-   */
-  data: Prisma.CompanyRolePermissionCreateManyInput | Prisma.CompanyRolePermissionCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyRolePermissionIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * CompanyRolePermission update
  */
 export type CompanyRolePermissionUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1389,36 +1291,6 @@ export type CompanyRolePermissionUpdateManyArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many CompanyRolePermissions to update.
    */
   limit?: number
-}
-
-/**
- * CompanyRolePermission updateManyAndReturn
- */
-export type CompanyRolePermissionUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyRolePermission
-   */
-  select?: Prisma.CompanyRolePermissionSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyRolePermission
-   */
-  omit?: Prisma.CompanyRolePermissionOmit<ExtArgs> | null
-  /**
-   * The data used to update CompanyRolePermissions.
-   */
-  data: Prisma.XOR<Prisma.CompanyRolePermissionUpdateManyMutationInput, Prisma.CompanyRolePermissionUncheckedUpdateManyInput>
-  /**
-   * Filter which CompanyRolePermissions to update
-   */
-  where?: Prisma.CompanyRolePermissionWhereInput
-  /**
-   * Limit how many CompanyRolePermissions to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyRolePermissionIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

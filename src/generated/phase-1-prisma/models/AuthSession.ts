@@ -226,8 +226,8 @@ export type AuthSessionWhereInput = {
   AND?: Prisma.AuthSessionWhereInput | Prisma.AuthSessionWhereInput[]
   OR?: Prisma.AuthSessionWhereInput[]
   NOT?: Prisma.AuthSessionWhereInput | Prisma.AuthSessionWhereInput[]
-  id?: Prisma.UuidFilter<"AuthSession"> | string
-  userId?: Prisma.UuidFilter<"AuthSession"> | string
+  id?: Prisma.StringFilter<"AuthSession"> | string
+  userId?: Prisma.StringFilter<"AuthSession"> | string
   refreshTokenHash?: Prisma.StringFilter<"AuthSession"> | string
   deviceId?: Prisma.StringNullableFilter<"AuthSession"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"AuthSession"> | string | null
@@ -255,6 +255,7 @@ export type AuthSessionOrderByWithRelationInput = {
   revokeReason?: Prisma.SortOrderInput | Prisma.SortOrder
   replacedByHash?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.AuthSessionOrderByRelevanceInput
 }
 
 export type AuthSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -263,7 +264,7 @@ export type AuthSessionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AuthSessionWhereInput | Prisma.AuthSessionWhereInput[]
   OR?: Prisma.AuthSessionWhereInput[]
   NOT?: Prisma.AuthSessionWhereInput | Prisma.AuthSessionWhereInput[]
-  userId?: Prisma.UuidFilter<"AuthSession"> | string
+  userId?: Prisma.StringFilter<"AuthSession"> | string
   deviceId?: Prisma.StringNullableFilter<"AuthSession"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"AuthSession"> | string | null
   userAgent?: Prisma.StringNullableFilter<"AuthSession"> | string | null
@@ -298,8 +299,8 @@ export type AuthSessionScalarWhereWithAggregatesInput = {
   AND?: Prisma.AuthSessionScalarWhereWithAggregatesInput | Prisma.AuthSessionScalarWhereWithAggregatesInput[]
   OR?: Prisma.AuthSessionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AuthSessionScalarWhereWithAggregatesInput | Prisma.AuthSessionScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"AuthSession"> | string
-  userId?: Prisma.UuidWithAggregatesFilter<"AuthSession"> | string
+  id?: Prisma.StringWithAggregatesFilter<"AuthSession"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"AuthSession"> | string
   refreshTokenHash?: Prisma.StringWithAggregatesFilter<"AuthSession"> | string
   deviceId?: Prisma.StringNullableWithAggregatesFilter<"AuthSession"> | string | null
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"AuthSession"> | string | null
@@ -424,6 +425,12 @@ export type AuthSessionListRelationFilter = {
 
 export type AuthSessionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type AuthSessionOrderByRelevanceInput = {
+  fields: Prisma.AuthSessionOrderByRelevanceFieldEnum | Prisma.AuthSessionOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type AuthSessionCountOrderByAggregateInput = {
@@ -571,8 +578,8 @@ export type AuthSessionScalarWhereInput = {
   AND?: Prisma.AuthSessionScalarWhereInput | Prisma.AuthSessionScalarWhereInput[]
   OR?: Prisma.AuthSessionScalarWhereInput[]
   NOT?: Prisma.AuthSessionScalarWhereInput | Prisma.AuthSessionScalarWhereInput[]
-  id?: Prisma.UuidFilter<"AuthSession"> | string
-  userId?: Prisma.UuidFilter<"AuthSession"> | string
+  id?: Prisma.StringFilter<"AuthSession"> | string
+  userId?: Prisma.StringFilter<"AuthSession"> | string
   refreshTokenHash?: Prisma.StringFilter<"AuthSession"> | string
   deviceId?: Prisma.StringNullableFilter<"AuthSession"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"AuthSession"> | string | null
@@ -659,37 +666,7 @@ export type AuthSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["authSession"]>
 
-export type AuthSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  refreshTokenHash?: boolean
-  deviceId?: boolean
-  ipAddress?: boolean
-  userAgent?: boolean
-  issuedAt?: boolean
-  lastSeenAt?: boolean
-  expiresAt?: boolean
-  revokedAt?: boolean
-  revokeReason?: boolean
-  replacedByHash?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["authSession"]>
 
-export type AuthSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  refreshTokenHash?: boolean
-  deviceId?: boolean
-  ipAddress?: boolean
-  userAgent?: boolean
-  issuedAt?: boolean
-  lastSeenAt?: boolean
-  expiresAt?: boolean
-  revokedAt?: boolean
-  revokeReason?: boolean
-  replacedByHash?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["authSession"]>
 
 export type AuthSessionSelectScalar = {
   id?: boolean
@@ -708,12 +685,6 @@ export type AuthSessionSelectScalar = {
 
 export type AuthSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "refreshTokenHash" | "deviceId" | "ipAddress" | "userAgent" | "issuedAt" | "lastSeenAt" | "expiresAt" | "revokedAt" | "revokeReason" | "replacedByHash", ExtArgs["result"]["authSession"]>
 export type AuthSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type AuthSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type AuthSessionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
@@ -853,30 +824,6 @@ export interface AuthSessionDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends AuthSessionCreateManyArgs>(args?: Prisma.SelectSubset<T, AuthSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many AuthSessions and returns the data saved in the database.
-   * @param {AuthSessionCreateManyAndReturnArgs} args - Arguments to create many AuthSessions.
-   * @example
-   * // Create many AuthSessions
-   * const authSession = await prisma.authSession.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many AuthSessions and only return the `id`
-   * const authSessionWithIdOnly = await prisma.authSession.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends AuthSessionCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, AuthSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a AuthSession.
    * @param {AuthSessionDeleteArgs} args - Arguments to delete one AuthSession.
    * @example
@@ -939,36 +886,6 @@ export interface AuthSessionDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends AuthSessionUpdateManyArgs>(args: Prisma.SelectSubset<T, AuthSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more AuthSessions and returns the data updated in the database.
-   * @param {AuthSessionUpdateManyAndReturnArgs} args - Arguments to update many AuthSessions.
-   * @example
-   * // Update many AuthSessions
-   * const authSession = await prisma.authSession.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more AuthSessions and only return the `id`
-   * const authSessionWithIdOnly = await prisma.authSession.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends AuthSessionUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, AuthSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one AuthSession.
@@ -1409,29 +1326,6 @@ export type AuthSessionCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * AuthSession createManyAndReturn
- */
-export type AuthSessionCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AuthSession
-   */
-  select?: Prisma.AuthSessionSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the AuthSession
-   */
-  omit?: Prisma.AuthSessionOmit<ExtArgs> | null
-  /**
-   * The data used to create many AuthSessions.
-   */
-  data: Prisma.AuthSessionCreateManyInput | Prisma.AuthSessionCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AuthSessionIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * AuthSession update
  */
 export type AuthSessionUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1473,36 +1367,6 @@ export type AuthSessionUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many AuthSessions to update.
    */
   limit?: number
-}
-
-/**
- * AuthSession updateManyAndReturn
- */
-export type AuthSessionUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AuthSession
-   */
-  select?: Prisma.AuthSessionSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the AuthSession
-   */
-  omit?: Prisma.AuthSessionOmit<ExtArgs> | null
-  /**
-   * The data used to update AuthSessions.
-   */
-  data: Prisma.XOR<Prisma.AuthSessionUpdateManyMutationInput, Prisma.AuthSessionUncheckedUpdateManyInput>
-  /**
-   * Filter which AuthSessions to update
-   */
-  where?: Prisma.AuthSessionWhereInput
-  /**
-   * Limit how many AuthSessions to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AuthSessionIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -346,13 +346,13 @@ export type SaleWhereInput = {
   AND?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
   OR?: Prisma.SaleWhereInput[]
   NOT?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
-  id?: Prisma.UuidFilter<"Sale"> | string
-  tenantId?: Prisma.UuidFilter<"Sale"> | string
-  companyId?: Prisma.UuidFilter<"Sale"> | string
-  locationId?: Prisma.UuidFilter<"Sale"> | string
-  customerId?: Prisma.UuidNullableFilter<"Sale"> | string | null
-  processedByUserId?: Prisma.UuidFilter<"Sale"> | string
-  cashDrawerSessionId?: Prisma.UuidNullableFilter<"Sale"> | string | null
+  id?: Prisma.StringFilter<"Sale"> | string
+  tenantId?: Prisma.StringFilter<"Sale"> | string
+  companyId?: Prisma.StringFilter<"Sale"> | string
+  locationId?: Prisma.StringFilter<"Sale"> | string
+  customerId?: Prisma.StringNullableFilter<"Sale"> | string | null
+  processedByUserId?: Prisma.StringFilter<"Sale"> | string
+  cashDrawerSessionId?: Prisma.StringNullableFilter<"Sale"> | string | null
   saleNumber?: Prisma.StringFilter<"Sale"> | string
   status?: Prisma.EnumSaleStatusFilter<"Sale"> | $Enums.SaleStatus
   idempotencyKey?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -364,7 +364,7 @@ export type SaleWhereInput = {
   totalAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
   voidReason?: Prisma.StringNullableFilter<"Sale"> | string | null
-  voidedByUserId?: Prisma.UuidNullableFilter<"Sale"> | string | null
+  voidedByUserId?: Prisma.StringNullableFilter<"Sale"> | string | null
   note?: Prisma.StringNullableFilter<"Sale"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
@@ -409,6 +409,7 @@ export type SaleOrderByWithRelationInput = {
   items?: Prisma.SaleItemOrderByRelationAggregateInput
   payments?: Prisma.SalePaymentOrderByRelationAggregateInput
   returns?: Prisma.SaleReturnOrderByRelationAggregateInput
+  _relevance?: Prisma.SaleOrderByRelevanceInput
 }
 
 export type SaleWhereUniqueInput = Prisma.AtLeast<{
@@ -417,12 +418,12 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
   OR?: Prisma.SaleWhereInput[]
   NOT?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Sale"> | string
-  companyId?: Prisma.UuidFilter<"Sale"> | string
-  locationId?: Prisma.UuidFilter<"Sale"> | string
-  customerId?: Prisma.UuidNullableFilter<"Sale"> | string | null
-  processedByUserId?: Prisma.UuidFilter<"Sale"> | string
-  cashDrawerSessionId?: Prisma.UuidNullableFilter<"Sale"> | string | null
+  tenantId?: Prisma.StringFilter<"Sale"> | string
+  companyId?: Prisma.StringFilter<"Sale"> | string
+  locationId?: Prisma.StringFilter<"Sale"> | string
+  customerId?: Prisma.StringNullableFilter<"Sale"> | string | null
+  processedByUserId?: Prisma.StringFilter<"Sale"> | string
+  cashDrawerSessionId?: Prisma.StringNullableFilter<"Sale"> | string | null
   saleNumber?: Prisma.StringFilter<"Sale"> | string
   status?: Prisma.EnumSaleStatusFilter<"Sale"> | $Enums.SaleStatus
   idempotencyKey?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -434,7 +435,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   totalAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
   voidReason?: Prisma.StringNullableFilter<"Sale"> | string | null
-  voidedByUserId?: Prisma.UuidNullableFilter<"Sale"> | string | null
+  voidedByUserId?: Prisma.StringNullableFilter<"Sale"> | string | null
   note?: Prisma.StringNullableFilter<"Sale"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
@@ -482,13 +483,13 @@ export type SaleScalarWhereWithAggregatesInput = {
   AND?: Prisma.SaleScalarWhereWithAggregatesInput | Prisma.SaleScalarWhereWithAggregatesInput[]
   OR?: Prisma.SaleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SaleScalarWhereWithAggregatesInput | Prisma.SaleScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Sale"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Sale"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"Sale"> | string
-  locationId?: Prisma.UuidWithAggregatesFilter<"Sale"> | string
-  customerId?: Prisma.UuidNullableWithAggregatesFilter<"Sale"> | string | null
-  processedByUserId?: Prisma.UuidWithAggregatesFilter<"Sale"> | string
-  cashDrawerSessionId?: Prisma.UuidNullableWithAggregatesFilter<"Sale"> | string | null
+  id?: Prisma.StringWithAggregatesFilter<"Sale"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Sale"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"Sale"> | string
+  locationId?: Prisma.StringWithAggregatesFilter<"Sale"> | string
+  customerId?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
+  processedByUserId?: Prisma.StringWithAggregatesFilter<"Sale"> | string
+  cashDrawerSessionId?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
   saleNumber?: Prisma.StringWithAggregatesFilter<"Sale"> | string
   status?: Prisma.EnumSaleStatusWithAggregatesFilter<"Sale"> | $Enums.SaleStatus
   idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
@@ -500,7 +501,7 @@ export type SaleScalarWhereWithAggregatesInput = {
   totalAmount?: Prisma.DecimalWithAggregatesFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Sale"> | Date | string | null
   voidReason?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
-  voidedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"Sale"> | string | null
+  voidedByUserId?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Sale"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Sale"> | Date | string
@@ -696,6 +697,12 @@ export type SaleListRelationFilter = {
 
 export type SaleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SaleOrderByRelevanceInput = {
+  fields: Prisma.SaleOrderByRelevanceFieldEnum | Prisma.SaleOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type SaleTenantIdCompanyIdSaleNumberCompoundUniqueInput = {
@@ -1140,13 +1147,13 @@ export type SaleScalarWhereInput = {
   AND?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
   OR?: Prisma.SaleScalarWhereInput[]
   NOT?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Sale"> | string
-  tenantId?: Prisma.UuidFilter<"Sale"> | string
-  companyId?: Prisma.UuidFilter<"Sale"> | string
-  locationId?: Prisma.UuidFilter<"Sale"> | string
-  customerId?: Prisma.UuidNullableFilter<"Sale"> | string | null
-  processedByUserId?: Prisma.UuidFilter<"Sale"> | string
-  cashDrawerSessionId?: Prisma.UuidNullableFilter<"Sale"> | string | null
+  id?: Prisma.StringFilter<"Sale"> | string
+  tenantId?: Prisma.StringFilter<"Sale"> | string
+  companyId?: Prisma.StringFilter<"Sale"> | string
+  locationId?: Prisma.StringFilter<"Sale"> | string
+  customerId?: Prisma.StringNullableFilter<"Sale"> | string | null
+  processedByUserId?: Prisma.StringFilter<"Sale"> | string
+  cashDrawerSessionId?: Prisma.StringNullableFilter<"Sale"> | string | null
   saleNumber?: Prisma.StringFilter<"Sale"> | string
   status?: Prisma.EnumSaleStatusFilter<"Sale"> | $Enums.SaleStatus
   idempotencyKey?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -1158,7 +1165,7 @@ export type SaleScalarWhereInput = {
   totalAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
   voidReason?: Prisma.StringNullableFilter<"Sale"> | string | null
-  voidedByUserId?: Prisma.UuidNullableFilter<"Sale"> | string | null
+  voidedByUserId?: Prisma.StringNullableFilter<"Sale"> | string | null
   note?: Prisma.StringNullableFilter<"Sale"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
@@ -2449,65 +2456,7 @@ export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   _count?: boolean | Prisma.SaleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sale"]>
 
-export type SaleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  locationId?: boolean
-  customerId?: boolean
-  processedByUserId?: boolean
-  cashDrawerSessionId?: boolean
-  saleNumber?: boolean
-  status?: boolean
-  idempotencyKey?: boolean
-  saleDate?: boolean
-  subtotal?: boolean
-  itemDiscountTotal?: boolean
-  saleDiscountAmount?: boolean
-  taxAmount?: boolean
-  totalAmount?: boolean
-  voidedAt?: boolean
-  voidReason?: boolean
-  voidedByUserId?: boolean
-  note?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  customer?: boolean | Prisma.Sale$customerArgs<ExtArgs>
-  cashDrawerSession?: boolean | Prisma.Sale$cashDrawerSessionArgs<ExtArgs>
-}, ExtArgs["result"]["sale"]>
 
-export type SaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  locationId?: boolean
-  customerId?: boolean
-  processedByUserId?: boolean
-  cashDrawerSessionId?: boolean
-  saleNumber?: boolean
-  status?: boolean
-  idempotencyKey?: boolean
-  saleDate?: boolean
-  subtotal?: boolean
-  itemDiscountTotal?: boolean
-  saleDiscountAmount?: boolean
-  taxAmount?: boolean
-  totalAmount?: boolean
-  voidedAt?: boolean
-  voidReason?: boolean
-  voidedByUserId?: boolean
-  note?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  customer?: boolean | Prisma.Sale$customerArgs<ExtArgs>
-  cashDrawerSession?: boolean | Prisma.Sale$cashDrawerSessionArgs<ExtArgs>
-}, ExtArgs["result"]["sale"]>
 
 export type SaleSelectScalar = {
   id?: boolean
@@ -2546,20 +2495,6 @@ export type SaleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   returns?: boolean | Prisma.Sale$returnsArgs<ExtArgs>
   _count?: boolean | Prisma.SaleCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type SaleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  customer?: boolean | Prisma.Sale$customerArgs<ExtArgs>
-  cashDrawerSession?: boolean | Prisma.Sale$cashDrawerSessionArgs<ExtArgs>
-}
-export type SaleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  customer?: boolean | Prisma.Sale$customerArgs<ExtArgs>
-  cashDrawerSession?: boolean | Prisma.Sale$cashDrawerSessionArgs<ExtArgs>
-}
 
 export type $SalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Sale"
@@ -2584,7 +2519,8 @@ export type $SalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     saleNumber: string
     status: $Enums.SaleStatus
     /**
-     * * Client-generated (e.g. a UUID minted at cart-checkout time), sent only by an offline sale replayed on reconnect — a replay with an already-seen key returns the existing Sale instead of creating a duplicate. Null for every online, real-time sale, unchanged from today.
+     * *
+     *    * Client-generated (e.g. a UUID minted at cart-checkout time), sent only by an offline sale replayed on reconnect — a replay with an already-seen key returns the existing Sale instead of creating a duplicate. Null for every online, real-time sale, unchanged from today.
      */
     idempotencyKey: string | null
     saleDate: Date
@@ -2717,30 +2653,6 @@ export interface SaleDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
   createMany<T extends SaleCreateManyArgs>(args?: Prisma.SelectSubset<T, SaleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Sales and returns the data saved in the database.
-   * @param {SaleCreateManyAndReturnArgs} args - Arguments to create many Sales.
-   * @example
-   * // Create many Sales
-   * const sale = await prisma.sale.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Sales and only return the `id`
-   * const saleWithIdOnly = await prisma.sale.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends SaleCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SaleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Sale.
    * @param {SaleDeleteArgs} args - Arguments to delete one Sale.
    * @example
@@ -2803,36 +2715,6 @@ export interface SaleDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * 
    */
   updateMany<T extends SaleUpdateManyArgs>(args: Prisma.SelectSubset<T, SaleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Sales and returns the data updated in the database.
-   * @param {SaleUpdateManyAndReturnArgs} args - Arguments to update many Sales.
-   * @example
-   * // Update many Sales
-   * const sale = await prisma.sale.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Sales and only return the `id`
-   * const saleWithIdOnly = await prisma.sale.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends SaleUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SaleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Sale.
@@ -3290,29 +3172,6 @@ export type SaleCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Sale createManyAndReturn
- */
-export type SaleCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Sale
-   */
-  select?: Prisma.SaleSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Sale
-   */
-  omit?: Prisma.SaleOmit<ExtArgs> | null
-  /**
-   * The data used to create many Sales.
-   */
-  data: Prisma.SaleCreateManyInput | Prisma.SaleCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SaleIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Sale update
  */
 export type SaleUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3354,36 +3213,6 @@ export type SaleUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Sales to update.
    */
   limit?: number
-}
-
-/**
- * Sale updateManyAndReturn
- */
-export type SaleUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Sale
-   */
-  select?: Prisma.SaleSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Sale
-   */
-  omit?: Prisma.SaleOmit<ExtArgs> | null
-  /**
-   * The data used to update Sales.
-   */
-  data: Prisma.XOR<Prisma.SaleUpdateManyMutationInput, Prisma.SaleUncheckedUpdateManyInput>
-  /**
-   * Filter which Sales to update
-   */
-  where?: Prisma.SaleWhereInput
-  /**
-   * Limit how many Sales to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SaleIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

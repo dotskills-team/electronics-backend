@@ -156,8 +156,8 @@ export type ProductVariantAttributeValueWhereInput = {
   AND?: Prisma.ProductVariantAttributeValueWhereInput | Prisma.ProductVariantAttributeValueWhereInput[]
   OR?: Prisma.ProductVariantAttributeValueWhereInput[]
   NOT?: Prisma.ProductVariantAttributeValueWhereInput | Prisma.ProductVariantAttributeValueWhereInput[]
-  variantId?: Prisma.UuidFilter<"ProductVariantAttributeValue"> | string
-  attributeValueId?: Prisma.UuidFilter<"ProductVariantAttributeValue"> | string
+  variantId?: Prisma.StringFilter<"ProductVariantAttributeValue"> | string
+  attributeValueId?: Prisma.StringFilter<"ProductVariantAttributeValue"> | string
   variant?: Prisma.XOR<Prisma.ProductVariantScalarRelationFilter, Prisma.ProductVariantWhereInput>
   attributeValue?: Prisma.XOR<Prisma.VariantAttributeValueScalarRelationFilter, Prisma.VariantAttributeValueWhereInput>
 }
@@ -167,6 +167,7 @@ export type ProductVariantAttributeValueOrderByWithRelationInput = {
   attributeValueId?: Prisma.SortOrder
   variant?: Prisma.ProductVariantOrderByWithRelationInput
   attributeValue?: Prisma.VariantAttributeValueOrderByWithRelationInput
+  _relevance?: Prisma.ProductVariantAttributeValueOrderByRelevanceInput
 }
 
 export type ProductVariantAttributeValueWhereUniqueInput = Prisma.AtLeast<{
@@ -174,8 +175,8 @@ export type ProductVariantAttributeValueWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ProductVariantAttributeValueWhereInput | Prisma.ProductVariantAttributeValueWhereInput[]
   OR?: Prisma.ProductVariantAttributeValueWhereInput[]
   NOT?: Prisma.ProductVariantAttributeValueWhereInput | Prisma.ProductVariantAttributeValueWhereInput[]
-  variantId?: Prisma.UuidFilter<"ProductVariantAttributeValue"> | string
-  attributeValueId?: Prisma.UuidFilter<"ProductVariantAttributeValue"> | string
+  variantId?: Prisma.StringFilter<"ProductVariantAttributeValue"> | string
+  attributeValueId?: Prisma.StringFilter<"ProductVariantAttributeValue"> | string
   variant?: Prisma.XOR<Prisma.ProductVariantScalarRelationFilter, Prisma.ProductVariantWhereInput>
   attributeValue?: Prisma.XOR<Prisma.VariantAttributeValueScalarRelationFilter, Prisma.VariantAttributeValueWhereInput>
 }, "variantId_attributeValueId">
@@ -192,8 +193,8 @@ export type ProductVariantAttributeValueScalarWhereWithAggregatesInput = {
   AND?: Prisma.ProductVariantAttributeValueScalarWhereWithAggregatesInput | Prisma.ProductVariantAttributeValueScalarWhereWithAggregatesInput[]
   OR?: Prisma.ProductVariantAttributeValueScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProductVariantAttributeValueScalarWhereWithAggregatesInput | Prisma.ProductVariantAttributeValueScalarWhereWithAggregatesInput[]
-  variantId?: Prisma.UuidWithAggregatesFilter<"ProductVariantAttributeValue"> | string
-  attributeValueId?: Prisma.UuidWithAggregatesFilter<"ProductVariantAttributeValue"> | string
+  variantId?: Prisma.StringWithAggregatesFilter<"ProductVariantAttributeValue"> | string
+  attributeValueId?: Prisma.StringWithAggregatesFilter<"ProductVariantAttributeValue"> | string
 }
 
 export type ProductVariantAttributeValueCreateInput = {
@@ -238,6 +239,12 @@ export type ProductVariantAttributeValueListRelationFilter = {
 
 export type ProductVariantAttributeValueOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ProductVariantAttributeValueOrderByRelevanceInput = {
+  fields: Prisma.ProductVariantAttributeValueOrderByRelevanceFieldEnum | Prisma.ProductVariantAttributeValueOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type ProductVariantAttributeValueVariantIdAttributeValueIdCompoundUniqueInput = {
@@ -382,8 +389,8 @@ export type ProductVariantAttributeValueScalarWhereInput = {
   AND?: Prisma.ProductVariantAttributeValueScalarWhereInput | Prisma.ProductVariantAttributeValueScalarWhereInput[]
   OR?: Prisma.ProductVariantAttributeValueScalarWhereInput[]
   NOT?: Prisma.ProductVariantAttributeValueScalarWhereInput | Prisma.ProductVariantAttributeValueScalarWhereInput[]
-  variantId?: Prisma.UuidFilter<"ProductVariantAttributeValue"> | string
-  attributeValueId?: Prisma.UuidFilter<"ProductVariantAttributeValue"> | string
+  variantId?: Prisma.StringFilter<"ProductVariantAttributeValue"> | string
+  attributeValueId?: Prisma.StringFilter<"ProductVariantAttributeValue"> | string
 }
 
 export type ProductVariantAttributeValueCreateWithoutVariantInput = {
@@ -461,19 +468,7 @@ export type ProductVariantAttributeValueSelect<ExtArgs extends runtime.Types.Ext
   attributeValue?: boolean | Prisma.VariantAttributeValueDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productVariantAttributeValue"]>
 
-export type ProductVariantAttributeValueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  variantId?: boolean
-  attributeValueId?: boolean
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
-  attributeValue?: boolean | Prisma.VariantAttributeValueDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["productVariantAttributeValue"]>
 
-export type ProductVariantAttributeValueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  variantId?: boolean
-  attributeValueId?: boolean
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
-  attributeValue?: boolean | Prisma.VariantAttributeValueDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["productVariantAttributeValue"]>
 
 export type ProductVariantAttributeValueSelectScalar = {
   variantId?: boolean
@@ -482,14 +477,6 @@ export type ProductVariantAttributeValueSelectScalar = {
 
 export type ProductVariantAttributeValueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"variantId" | "attributeValueId", ExtArgs["result"]["productVariantAttributeValue"]>
 export type ProductVariantAttributeValueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
-  attributeValue?: boolean | Prisma.VariantAttributeValueDefaultArgs<ExtArgs>
-}
-export type ProductVariantAttributeValueIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
-  attributeValue?: boolean | Prisma.VariantAttributeValueDefaultArgs<ExtArgs>
-}
-export type ProductVariantAttributeValueIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
   attributeValue?: boolean | Prisma.VariantAttributeValueDefaultArgs<ExtArgs>
 }
@@ -621,30 +608,6 @@ export interface ProductVariantAttributeValueDelegate<ExtArgs extends runtime.Ty
   createMany<T extends ProductVariantAttributeValueCreateManyArgs>(args?: Prisma.SelectSubset<T, ProductVariantAttributeValueCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many ProductVariantAttributeValues and returns the data saved in the database.
-   * @param {ProductVariantAttributeValueCreateManyAndReturnArgs} args - Arguments to create many ProductVariantAttributeValues.
-   * @example
-   * // Create many ProductVariantAttributeValues
-   * const productVariantAttributeValue = await prisma.productVariantAttributeValue.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many ProductVariantAttributeValues and only return the `variantId`
-   * const productVariantAttributeValueWithVariantIdOnly = await prisma.productVariantAttributeValue.createManyAndReturn({
-   *   select: { variantId: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends ProductVariantAttributeValueCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ProductVariantAttributeValueCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductVariantAttributeValuePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a ProductVariantAttributeValue.
    * @param {ProductVariantAttributeValueDeleteArgs} args - Arguments to delete one ProductVariantAttributeValue.
    * @example
@@ -707,36 +670,6 @@ export interface ProductVariantAttributeValueDelegate<ExtArgs extends runtime.Ty
    * 
    */
   updateMany<T extends ProductVariantAttributeValueUpdateManyArgs>(args: Prisma.SelectSubset<T, ProductVariantAttributeValueUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more ProductVariantAttributeValues and returns the data updated in the database.
-   * @param {ProductVariantAttributeValueUpdateManyAndReturnArgs} args - Arguments to update many ProductVariantAttributeValues.
-   * @example
-   * // Update many ProductVariantAttributeValues
-   * const productVariantAttributeValue = await prisma.productVariantAttributeValue.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more ProductVariantAttributeValues and only return the `variantId`
-   * const productVariantAttributeValueWithVariantIdOnly = await prisma.productVariantAttributeValue.updateManyAndReturn({
-   *   select: { variantId: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends ProductVariantAttributeValueUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ProductVariantAttributeValueUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductVariantAttributeValuePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ProductVariantAttributeValue.
@@ -1168,29 +1101,6 @@ export type ProductVariantAttributeValueCreateManyArgs<ExtArgs extends runtime.T
 }
 
 /**
- * ProductVariantAttributeValue createManyAndReturn
- */
-export type ProductVariantAttributeValueCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ProductVariantAttributeValue
-   */
-  select?: Prisma.ProductVariantAttributeValueSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ProductVariantAttributeValue
-   */
-  omit?: Prisma.ProductVariantAttributeValueOmit<ExtArgs> | null
-  /**
-   * The data used to create many ProductVariantAttributeValues.
-   */
-  data: Prisma.ProductVariantAttributeValueCreateManyInput | Prisma.ProductVariantAttributeValueCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProductVariantAttributeValueIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * ProductVariantAttributeValue update
  */
 export type ProductVariantAttributeValueUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1232,36 +1142,6 @@ export type ProductVariantAttributeValueUpdateManyArgs<ExtArgs extends runtime.T
    * Limit how many ProductVariantAttributeValues to update.
    */
   limit?: number
-}
-
-/**
- * ProductVariantAttributeValue updateManyAndReturn
- */
-export type ProductVariantAttributeValueUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ProductVariantAttributeValue
-   */
-  select?: Prisma.ProductVariantAttributeValueSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ProductVariantAttributeValue
-   */
-  omit?: Prisma.ProductVariantAttributeValueOmit<ExtArgs> | null
-  /**
-   * The data used to update ProductVariantAttributeValues.
-   */
-  data: Prisma.XOR<Prisma.ProductVariantAttributeValueUpdateManyMutationInput, Prisma.ProductVariantAttributeValueUncheckedUpdateManyInput>
-  /**
-   * Filter which ProductVariantAttributeValues to update
-   */
-  where?: Prisma.ProductVariantAttributeValueWhereInput
-  /**
-   * Limit how many ProductVariantAttributeValues to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProductVariantAttributeValueIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -253,9 +253,9 @@ export type SupplierWhereInput = {
   AND?: Prisma.SupplierWhereInput | Prisma.SupplierWhereInput[]
   OR?: Prisma.SupplierWhereInput[]
   NOT?: Prisma.SupplierWhereInput | Prisma.SupplierWhereInput[]
-  id?: Prisma.UuidFilter<"Supplier"> | string
-  tenantId?: Prisma.UuidFilter<"Supplier"> | string
-  companyId?: Prisma.UuidFilter<"Supplier"> | string
+  id?: Prisma.StringFilter<"Supplier"> | string
+  tenantId?: Prisma.StringFilter<"Supplier"> | string
+  companyId?: Prisma.StringFilter<"Supplier"> | string
   name?: Prisma.StringFilter<"Supplier"> | string
   phone?: Prisma.StringNullableFilter<"Supplier"> | string | null
   email?: Prisma.StringNullableFilter<"Supplier"> | string | null
@@ -286,6 +286,7 @@ export type SupplierOrderByWithRelationInput = {
   company?: Prisma.CompanyOrderByWithRelationInput
   purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
   payableLedgerEntries?: Prisma.SupplierPayableLedgerOrderByRelationAggregateInput
+  _relevance?: Prisma.SupplierOrderByRelevanceInput
 }
 
 export type SupplierWhereUniqueInput = Prisma.AtLeast<{
@@ -294,8 +295,8 @@ export type SupplierWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SupplierWhereInput | Prisma.SupplierWhereInput[]
   OR?: Prisma.SupplierWhereInput[]
   NOT?: Prisma.SupplierWhereInput | Prisma.SupplierWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Supplier"> | string
-  companyId?: Prisma.UuidFilter<"Supplier"> | string
+  tenantId?: Prisma.StringFilter<"Supplier"> | string
+  companyId?: Prisma.StringFilter<"Supplier"> | string
   name?: Prisma.StringFilter<"Supplier"> | string
   phone?: Prisma.StringNullableFilter<"Supplier"> | string | null
   email?: Prisma.StringNullableFilter<"Supplier"> | string | null
@@ -333,9 +334,9 @@ export type SupplierScalarWhereWithAggregatesInput = {
   AND?: Prisma.SupplierScalarWhereWithAggregatesInput | Prisma.SupplierScalarWhereWithAggregatesInput[]
   OR?: Prisma.SupplierScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SupplierScalarWhereWithAggregatesInput | Prisma.SupplierScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Supplier"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Supplier"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"Supplier"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Supplier"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Supplier"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"Supplier"> | string
   name?: Prisma.StringWithAggregatesFilter<"Supplier"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"Supplier"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"Supplier"> | string | null
@@ -458,6 +459,12 @@ export type SupplierListRelationFilter = {
 
 export type SupplierOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SupplierOrderByRelevanceInput = {
+  fields: Prisma.SupplierOrderByRelevanceFieldEnum | Prisma.SupplierOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type SupplierTenantIdCompanyIdPhoneCompoundUniqueInput = {
@@ -697,9 +704,9 @@ export type SupplierScalarWhereInput = {
   AND?: Prisma.SupplierScalarWhereInput | Prisma.SupplierScalarWhereInput[]
   OR?: Prisma.SupplierScalarWhereInput[]
   NOT?: Prisma.SupplierScalarWhereInput | Prisma.SupplierScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Supplier"> | string
-  tenantId?: Prisma.UuidFilter<"Supplier"> | string
-  companyId?: Prisma.UuidFilter<"Supplier"> | string
+  id?: Prisma.StringFilter<"Supplier"> | string
+  tenantId?: Prisma.StringFilter<"Supplier"> | string
+  companyId?: Prisma.StringFilter<"Supplier"> | string
   name?: Prisma.StringFilter<"Supplier"> | string
   phone?: Prisma.StringNullableFilter<"Supplier"> | string | null
   email?: Prisma.StringNullableFilter<"Supplier"> | string | null
@@ -1089,37 +1096,7 @@ export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
-export type SupplierSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  name?: boolean
-  phone?: boolean
-  email?: boolean
-  address?: boolean
-  payableBalance?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["supplier"]>
 
-export type SupplierSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  name?: boolean
-  phone?: boolean
-  email?: boolean
-  address?: boolean
-  payableBalance?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["supplier"]>
 
 export type SupplierSelectScalar = {
   id?: boolean
@@ -1142,14 +1119,6 @@ export type SupplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   purchaseOrders?: boolean | Prisma.Supplier$purchaseOrdersArgs<ExtArgs>
   payableLedgerEntries?: boolean | Prisma.Supplier$payableLedgerEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type SupplierIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}
-export type SupplierIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }
 
 export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1290,30 +1259,6 @@ export interface SupplierDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends SupplierCreateManyArgs>(args?: Prisma.SelectSubset<T, SupplierCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Suppliers and returns the data saved in the database.
-   * @param {SupplierCreateManyAndReturnArgs} args - Arguments to create many Suppliers.
-   * @example
-   * // Create many Suppliers
-   * const supplier = await prisma.supplier.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Suppliers and only return the `id`
-   * const supplierWithIdOnly = await prisma.supplier.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends SupplierCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SupplierCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Supplier.
    * @param {SupplierDeleteArgs} args - Arguments to delete one Supplier.
    * @example
@@ -1376,36 +1321,6 @@ export interface SupplierDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends SupplierUpdateManyArgs>(args: Prisma.SelectSubset<T, SupplierUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Suppliers and returns the data updated in the database.
-   * @param {SupplierUpdateManyAndReturnArgs} args - Arguments to update many Suppliers.
-   * @example
-   * // Update many Suppliers
-   * const supplier = await prisma.supplier.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Suppliers and only return the `id`
-   * const supplierWithIdOnly = await prisma.supplier.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends SupplierUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SupplierUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Supplier.
@@ -1848,29 +1763,6 @@ export type SupplierCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Supplier createManyAndReturn
- */
-export type SupplierCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Supplier
-   */
-  select?: Prisma.SupplierSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Supplier
-   */
-  omit?: Prisma.SupplierOmit<ExtArgs> | null
-  /**
-   * The data used to create many Suppliers.
-   */
-  data: Prisma.SupplierCreateManyInput | Prisma.SupplierCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SupplierIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Supplier update
  */
 export type SupplierUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1912,36 +1804,6 @@ export type SupplierUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Suppliers to update.
    */
   limit?: number
-}
-
-/**
- * Supplier updateManyAndReturn
- */
-export type SupplierUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Supplier
-   */
-  select?: Prisma.SupplierSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Supplier
-   */
-  omit?: Prisma.SupplierOmit<ExtArgs> | null
-  /**
-   * The data used to update Suppliers.
-   */
-  data: Prisma.XOR<Prisma.SupplierUpdateManyMutationInput, Prisma.SupplierUncheckedUpdateManyInput>
-  /**
-   * Filter which Suppliers to update
-   */
-  where?: Prisma.SupplierWhereInput
-  /**
-   * Limit how many Suppliers to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SupplierIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

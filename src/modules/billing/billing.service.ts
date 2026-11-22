@@ -264,19 +264,16 @@ export class BillingService {
           {
             id: {
               contains: search,
-              mode: 'insensitive',
             },
           },
           {
             currencyCode: {
               contains: search,
-              mode: 'insensitive',
             },
           },
           {
             idempotencyKey: {
               contains: search,
-              mode: 'insensitive',
             },
           },
         ],

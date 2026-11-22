@@ -439,7 +439,7 @@
 //   });
 import 'dotenv/config';
 
-import { PrismaPg } from '@prisma/adapter-pg';
+import { createMySqlAdapter } from '../src/prisma/mysql-adapter';
 import {
   BillingCycle,
   Prisma,
@@ -478,9 +478,7 @@ const superAdminFullName: string = getRequiredEnv(
 
 
 
-const adapter = new PrismaPg({
-  connectionString: databaseUrl,
-});
+const adapter = createMySqlAdapter(databaseUrl);
 
 const prisma = new PrismaClient({
   adapter,

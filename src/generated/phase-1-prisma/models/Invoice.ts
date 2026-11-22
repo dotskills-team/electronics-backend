@@ -327,11 +327,11 @@ export type InvoiceWhereInput = {
   AND?: Prisma.InvoiceWhereInput | Prisma.InvoiceWhereInput[]
   OR?: Prisma.InvoiceWhereInput[]
   NOT?: Prisma.InvoiceWhereInput | Prisma.InvoiceWhereInput[]
-  id?: Prisma.UuidFilter<"Invoice"> | string
-  tenantId?: Prisma.UuidFilter<"Invoice"> | string
-  companyId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
-  subscriptionId?: Prisma.UuidFilter<"Invoice"> | string
-  billingId?: Prisma.UuidFilter<"Invoice"> | string
+  id?: Prisma.StringFilter<"Invoice"> | string
+  tenantId?: Prisma.StringFilter<"Invoice"> | string
+  companyId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  subscriptionId?: Prisma.StringFilter<"Invoice"> | string
+  billingId?: Prisma.StringFilter<"Invoice"> | string
   invoiceNumber?: Prisma.StringFilter<"Invoice"> | string
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
   currencyCode?: Prisma.StringFilter<"Invoice"> | string
@@ -382,6 +382,7 @@ export type InvoiceOrderByWithRelationInput = {
   subscription?: Prisma.SubscriptionOrderByWithRelationInput
   billing?: Prisma.BillingOrderByWithRelationInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
+  _relevance?: Prisma.InvoiceOrderByRelevanceInput
 }
 
 export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
@@ -391,9 +392,9 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.InvoiceWhereInput | Prisma.InvoiceWhereInput[]
   OR?: Prisma.InvoiceWhereInput[]
   NOT?: Prisma.InvoiceWhereInput | Prisma.InvoiceWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Invoice"> | string
-  companyId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
-  subscriptionId?: Prisma.UuidFilter<"Invoice"> | string
+  tenantId?: Prisma.StringFilter<"Invoice"> | string
+  companyId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  subscriptionId?: Prisma.StringFilter<"Invoice"> | string
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
   currencyCode?: Prisma.StringFilter<"Invoice"> | string
   subtotal?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -449,11 +450,11 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   AND?: Prisma.InvoiceScalarWhereWithAggregatesInput | Prisma.InvoiceScalarWhereWithAggregatesInput[]
   OR?: Prisma.InvoiceScalarWhereWithAggregatesInput[]
   NOT?: Prisma.InvoiceScalarWhereWithAggregatesInput | Prisma.InvoiceScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
-  companyId?: Prisma.UuidNullableWithAggregatesFilter<"Invoice"> | string | null
-  subscriptionId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
-  billingId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
+  companyId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
+  subscriptionId?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
+  billingId?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   invoiceNumber?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   status?: Prisma.EnumInvoiceStatusWithAggregatesFilter<"Invoice"> | $Enums.InvoiceStatus
   currencyCode?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
@@ -653,6 +654,12 @@ export type InvoiceOrderByRelationAggregateInput = {
 export type InvoiceNullableScalarRelationFilter = {
   is?: Prisma.InvoiceWhereInput | null
   isNot?: Prisma.InvoiceWhereInput | null
+}
+
+export type InvoiceOrderByRelevanceInput = {
+  fields: Prisma.InvoiceOrderByRelevanceFieldEnum | Prisma.InvoiceOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type InvoiceCountOrderByAggregateInput = {
@@ -996,11 +1003,11 @@ export type InvoiceScalarWhereInput = {
   AND?: Prisma.InvoiceScalarWhereInput | Prisma.InvoiceScalarWhereInput[]
   OR?: Prisma.InvoiceScalarWhereInput[]
   NOT?: Prisma.InvoiceScalarWhereInput | Prisma.InvoiceScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Invoice"> | string
-  tenantId?: Prisma.UuidFilter<"Invoice"> | string
-  companyId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
-  subscriptionId?: Prisma.UuidFilter<"Invoice"> | string
-  billingId?: Prisma.UuidFilter<"Invoice"> | string
+  id?: Prisma.StringFilter<"Invoice"> | string
+  tenantId?: Prisma.StringFilter<"Invoice"> | string
+  companyId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  subscriptionId?: Prisma.StringFilter<"Invoice"> | string
+  billingId?: Prisma.StringFilter<"Invoice"> | string
   invoiceNumber?: Prisma.StringFilter<"Invoice"> | string
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
   currencyCode?: Prisma.StringFilter<"Invoice"> | string
@@ -1734,61 +1741,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   _count?: boolean | Prisma.InvoiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
-export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  subscriptionId?: boolean
-  billingId?: boolean
-  invoiceNumber?: boolean
-  status?: boolean
-  currencyCode?: boolean
-  subtotal?: boolean
-  discountAmount?: boolean
-  taxAmount?: boolean
-  totalAmount?: boolean
-  priceSnapshot?: boolean
-  issuedAt?: boolean
-  dueAt?: boolean
-  paidAt?: boolean
-  cancelledAt?: boolean
-  voidedAt?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Invoice$companyArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-  billing?: boolean | Prisma.BillingDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["invoice"]>
 
-export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  subscriptionId?: boolean
-  billingId?: boolean
-  invoiceNumber?: boolean
-  status?: boolean
-  currencyCode?: boolean
-  subtotal?: boolean
-  discountAmount?: boolean
-  taxAmount?: boolean
-  totalAmount?: boolean
-  priceSnapshot?: boolean
-  issuedAt?: boolean
-  dueAt?: boolean
-  paidAt?: boolean
-  cancelledAt?: boolean
-  voidedAt?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Invoice$companyArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-  billing?: boolean | Prisma.BillingDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["invoice"]>
 
 export type InvoiceSelectScalar = {
   id?: boolean
@@ -1822,18 +1775,6 @@ export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   billing?: boolean | Prisma.BillingDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.Invoice$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.InvoiceCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type InvoiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Invoice$companyArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-  billing?: boolean | Prisma.BillingDefaultArgs<ExtArgs>
-}
-export type InvoiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Invoice$companyArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-  billing?: boolean | Prisma.BillingDefaultArgs<ExtArgs>
 }
 
 export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1985,30 +1926,6 @@ export interface InvoiceDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   createMany<T extends InvoiceCreateManyArgs>(args?: Prisma.SelectSubset<T, InvoiceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Invoices and returns the data saved in the database.
-   * @param {InvoiceCreateManyAndReturnArgs} args - Arguments to create many Invoices.
-   * @example
-   * // Create many Invoices
-   * const invoice = await prisma.invoice.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Invoices and only return the `id`
-   * const invoiceWithIdOnly = await prisma.invoice.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends InvoiceCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, InvoiceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Invoice.
    * @param {InvoiceDeleteArgs} args - Arguments to delete one Invoice.
    * @example
@@ -2071,36 +1988,6 @@ export interface InvoiceDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateMany<T extends InvoiceUpdateManyArgs>(args: Prisma.SelectSubset<T, InvoiceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Invoices and returns the data updated in the database.
-   * @param {InvoiceUpdateManyAndReturnArgs} args - Arguments to update many Invoices.
-   * @example
-   * // Update many Invoices
-   * const invoice = await prisma.invoice.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Invoices and only return the `id`
-   * const invoiceWithIdOnly = await prisma.invoice.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends InvoiceUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, InvoiceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Invoice.
@@ -2554,29 +2441,6 @@ export type InvoiceCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Invoice createManyAndReturn
- */
-export type InvoiceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Invoice
-   */
-  select?: Prisma.InvoiceSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Invoice
-   */
-  omit?: Prisma.InvoiceOmit<ExtArgs> | null
-  /**
-   * The data used to create many Invoices.
-   */
-  data: Prisma.InvoiceCreateManyInput | Prisma.InvoiceCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InvoiceIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Invoice update
  */
 export type InvoiceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2618,36 +2482,6 @@ export type InvoiceUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Invoices to update.
    */
   limit?: number
-}
-
-/**
- * Invoice updateManyAndReturn
- */
-export type InvoiceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Invoice
-   */
-  select?: Prisma.InvoiceSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Invoice
-   */
-  omit?: Prisma.InvoiceOmit<ExtArgs> | null
-  /**
-   * The data used to update Invoices.
-   */
-  data: Prisma.XOR<Prisma.InvoiceUpdateManyMutationInput, Prisma.InvoiceUncheckedUpdateManyInput>
-  /**
-   * Filter which Invoices to update
-   */
-  where?: Prisma.InvoiceWhereInput
-  /**
-   * Limit how many Invoices to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InvoiceIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

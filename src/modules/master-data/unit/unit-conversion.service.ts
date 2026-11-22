@@ -17,7 +17,7 @@ import { PrismaService } from '../../../prisma/prisma.service';
  * return a full-precision `Decimal` (decimal.js's own working precision,
  * far beyond the DB column's 4 decimal places) and pass it straight into
  * `ProductCostingService`/`InventoryService`, exactly like every existing
- * non-conversion call already does — Postgres's `NUMERIC(_,4)` column is
+ * non-conversion call already does — the `DECIMAL(_,4)` column is
  * the only place any rounding happens, identical to how weighted-average
  * costing has always worked. This is why a perfectly-divisible case (24
  * pieces per carton) and a non-divisible case (3 pieces, ৩ ভাগ) are

@@ -191,7 +191,7 @@ export type IndustryWhereInput = {
   AND?: Prisma.IndustryWhereInput | Prisma.IndustryWhereInput[]
   OR?: Prisma.IndustryWhereInput[]
   NOT?: Prisma.IndustryWhereInput | Prisma.IndustryWhereInput[]
-  id?: Prisma.UuidFilter<"Industry"> | string
+  id?: Prisma.StringFilter<"Industry"> | string
   code?: Prisma.StringFilter<"Industry"> | string
   name?: Prisma.StringFilter<"Industry"> | string
   description?: Prisma.StringNullableFilter<"Industry"> | string | null
@@ -210,6 +210,7 @@ export type IndustryOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   companies?: Prisma.CompanyOrderByRelationAggregateInput
+  _relevance?: Prisma.IndustryOrderByRelevanceInput
 }
 
 export type IndustryWhereUniqueInput = Prisma.AtLeast<{
@@ -243,7 +244,7 @@ export type IndustryScalarWhereWithAggregatesInput = {
   AND?: Prisma.IndustryScalarWhereWithAggregatesInput | Prisma.IndustryScalarWhereWithAggregatesInput[]
   OR?: Prisma.IndustryScalarWhereWithAggregatesInput[]
   NOT?: Prisma.IndustryScalarWhereWithAggregatesInput | Prisma.IndustryScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Industry"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Industry"> | string
   code?: Prisma.StringWithAggregatesFilter<"Industry"> | string
   name?: Prisma.StringWithAggregatesFilter<"Industry"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Industry"> | string | null
@@ -324,6 +325,12 @@ export type IndustryUncheckedUpdateManyInput = {
   status?: Prisma.EnumIndustryStatusFieldUpdateOperationsInput | $Enums.IndustryStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type IndustryOrderByRelevanceInput = {
+  fields: Prisma.IndustryOrderByRelevanceFieldEnum | Prisma.IndustryOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type IndustryCountOrderByAggregateInput = {
@@ -478,25 +485,7 @@ export type IndustrySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   _count?: boolean | Prisma.IndustryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["industry"]>
 
-export type IndustrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  code?: boolean
-  name?: boolean
-  description?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["industry"]>
 
-export type IndustrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  code?: boolean
-  name?: boolean
-  description?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["industry"]>
 
 export type IndustrySelectScalar = {
   id?: boolean
@@ -513,8 +502,6 @@ export type IndustryInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   companies?: boolean | Prisma.Industry$companiesArgs<ExtArgs>
   _count?: boolean | Prisma.IndustryCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type IndustryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type IndustryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $IndustryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Industry"
@@ -647,30 +634,6 @@ export interface IndustryDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends IndustryCreateManyArgs>(args?: Prisma.SelectSubset<T, IndustryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Industries and returns the data saved in the database.
-   * @param {IndustryCreateManyAndReturnArgs} args - Arguments to create many Industries.
-   * @example
-   * // Create many Industries
-   * const industry = await prisma.industry.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Industries and only return the `id`
-   * const industryWithIdOnly = await prisma.industry.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends IndustryCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, IndustryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Industry.
    * @param {IndustryDeleteArgs} args - Arguments to delete one Industry.
    * @example
@@ -733,36 +696,6 @@ export interface IndustryDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends IndustryUpdateManyArgs>(args: Prisma.SelectSubset<T, IndustryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Industries and returns the data updated in the database.
-   * @param {IndustryUpdateManyAndReturnArgs} args - Arguments to update many Industries.
-   * @example
-   * // Update many Industries
-   * const industry = await prisma.industry.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Industries and only return the `id`
-   * const industryWithIdOnly = await prisma.industry.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends IndustryUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, IndustryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Industry.
@@ -1198,25 +1131,6 @@ export type IndustryCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Industry createManyAndReturn
- */
-export type IndustryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Industry
-   */
-  select?: Prisma.IndustrySelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Industry
-   */
-  omit?: Prisma.IndustryOmit<ExtArgs> | null
-  /**
-   * The data used to create many Industries.
-   */
-  data: Prisma.IndustryCreateManyInput | Prisma.IndustryCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * Industry update
  */
 export type IndustryUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1246,32 +1160,6 @@ export type IndustryUpdateArgs<ExtArgs extends runtime.Types.Extensions.Internal
  * Industry updateMany
  */
 export type IndustryUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update Industries.
-   */
-  data: Prisma.XOR<Prisma.IndustryUpdateManyMutationInput, Prisma.IndustryUncheckedUpdateManyInput>
-  /**
-   * Filter which Industries to update
-   */
-  where?: Prisma.IndustryWhereInput
-  /**
-   * Limit how many Industries to update.
-   */
-  limit?: number
-}
-
-/**
- * Industry updateManyAndReturn
- */
-export type IndustryUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Industry
-   */
-  select?: Prisma.IndustrySelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Industry
-   */
-  omit?: Prisma.IndustryOmit<ExtArgs> | null
   /**
    * The data used to update Industries.
    */

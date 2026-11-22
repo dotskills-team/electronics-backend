@@ -198,8 +198,8 @@ export type PlatformMemberWhereInput = {
   AND?: Prisma.PlatformMemberWhereInput | Prisma.PlatformMemberWhereInput[]
   OR?: Prisma.PlatformMemberWhereInput[]
   NOT?: Prisma.PlatformMemberWhereInput | Prisma.PlatformMemberWhereInput[]
-  id?: Prisma.UuidFilter<"PlatformMember"> | string
-  userId?: Prisma.UuidFilter<"PlatformMember"> | string
+  id?: Prisma.StringFilter<"PlatformMember"> | string
+  userId?: Prisma.StringFilter<"PlatformMember"> | string
   employeeCode?: Prisma.StringNullableFilter<"PlatformMember"> | string | null
   status?: Prisma.EnumPlatformMembershipStatusFilter<"PlatformMember"> | $Enums.PlatformMembershipStatus
   invitedAt?: Prisma.DateTimeNullableFilter<"PlatformMember"> | Date | string | null
@@ -221,6 +221,7 @@ export type PlatformMemberOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   roles?: Prisma.PlatformMemberRoleOrderByRelationAggregateInput
+  _relevance?: Prisma.PlatformMemberOrderByRelevanceInput
 }
 
 export type PlatformMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -257,8 +258,8 @@ export type PlatformMemberScalarWhereWithAggregatesInput = {
   AND?: Prisma.PlatformMemberScalarWhereWithAggregatesInput | Prisma.PlatformMemberScalarWhereWithAggregatesInput[]
   OR?: Prisma.PlatformMemberScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PlatformMemberScalarWhereWithAggregatesInput | Prisma.PlatformMemberScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"PlatformMember"> | string
-  userId?: Prisma.UuidWithAggregatesFilter<"PlatformMember"> | string
+  id?: Prisma.StringWithAggregatesFilter<"PlatformMember"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"PlatformMember"> | string
   employeeCode?: Prisma.StringNullableWithAggregatesFilter<"PlatformMember"> | string | null
   status?: Prisma.EnumPlatformMembershipStatusWithAggregatesFilter<"PlatformMember"> | $Enums.PlatformMembershipStatus
   invitedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PlatformMember"> | Date | string | null
@@ -350,6 +351,12 @@ export type PlatformMemberUncheckedUpdateManyInput = {
 export type PlatformMemberNullableScalarRelationFilter = {
   is?: Prisma.PlatformMemberWhereInput | null
   isNot?: Prisma.PlatformMemberWhereInput | null
+}
+
+export type PlatformMemberOrderByRelevanceInput = {
+  fields: Prisma.PlatformMemberOrderByRelevanceFieldEnum | Prisma.PlatformMemberOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PlatformMemberCountOrderByAggregateInput = {
@@ -605,29 +612,7 @@ export type PlatformMemberSelect<ExtArgs extends runtime.Types.Extensions.Intern
   _count?: boolean | Prisma.PlatformMemberCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["platformMember"]>
 
-export type PlatformMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  employeeCode?: boolean
-  status?: boolean
-  invitedAt?: boolean
-  activatedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["platformMember"]>
 
-export type PlatformMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  employeeCode?: boolean
-  status?: boolean
-  invitedAt?: boolean
-  activatedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["platformMember"]>
 
 export type PlatformMemberSelectScalar = {
   id?: boolean
@@ -645,12 +630,6 @@ export type PlatformMemberInclude<ExtArgs extends runtime.Types.Extensions.Inter
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   roles?: boolean | Prisma.PlatformMember$rolesArgs<ExtArgs>
   _count?: boolean | Prisma.PlatformMemberCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type PlatformMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type PlatformMemberIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $PlatformMemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -786,30 +765,6 @@ export interface PlatformMemberDelegate<ExtArgs extends runtime.Types.Extensions
   createMany<T extends PlatformMemberCreateManyArgs>(args?: Prisma.SelectSubset<T, PlatformMemberCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PlatformMembers and returns the data saved in the database.
-   * @param {PlatformMemberCreateManyAndReturnArgs} args - Arguments to create many PlatformMembers.
-   * @example
-   * // Create many PlatformMembers
-   * const platformMember = await prisma.platformMember.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PlatformMembers and only return the `id`
-   * const platformMemberWithIdOnly = await prisma.platformMember.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PlatformMemberCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PlatformMemberCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformMemberPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PlatformMember.
    * @param {PlatformMemberDeleteArgs} args - Arguments to delete one PlatformMember.
    * @example
@@ -872,36 +827,6 @@ export interface PlatformMemberDelegate<ExtArgs extends runtime.Types.Extensions
    * 
    */
   updateMany<T extends PlatformMemberUpdateManyArgs>(args: Prisma.SelectSubset<T, PlatformMemberUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PlatformMembers and returns the data updated in the database.
-   * @param {PlatformMemberUpdateManyAndReturnArgs} args - Arguments to update many PlatformMembers.
-   * @example
-   * // Update many PlatformMembers
-   * const platformMember = await prisma.platformMember.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PlatformMembers and only return the `id`
-   * const platformMemberWithIdOnly = await prisma.platformMember.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PlatformMemberUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PlatformMemberUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformMemberPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PlatformMember.
@@ -1339,29 +1264,6 @@ export type PlatformMemberCreateManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
- * PlatformMember createManyAndReturn
- */
-export type PlatformMemberCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformMember
-   */
-  select?: Prisma.PlatformMemberSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformMember
-   */
-  omit?: Prisma.PlatformMemberOmit<ExtArgs> | null
-  /**
-   * The data used to create many PlatformMembers.
-   */
-  data: Prisma.PlatformMemberCreateManyInput | Prisma.PlatformMemberCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformMemberIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PlatformMember update
  */
 export type PlatformMemberUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1403,36 +1305,6 @@ export type PlatformMemberUpdateManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many PlatformMembers to update.
    */
   limit?: number
-}
-
-/**
- * PlatformMember updateManyAndReturn
- */
-export type PlatformMemberUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformMember
-   */
-  select?: Prisma.PlatformMemberSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformMember
-   */
-  omit?: Prisma.PlatformMemberOmit<ExtArgs> | null
-  /**
-   * The data used to update PlatformMembers.
-   */
-  data: Prisma.XOR<Prisma.PlatformMemberUpdateManyMutationInput, Prisma.PlatformMemberUncheckedUpdateManyInput>
-  /**
-   * Filter which PlatformMembers to update
-   */
-  where?: Prisma.PlatformMemberWhereInput
-  /**
-   * Limit how many PlatformMembers to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformMemberIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

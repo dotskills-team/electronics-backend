@@ -29,14 +29,14 @@
  *   npx ts-node --transpile-only prisma/scripts/fix-super-admin-platform-membership.ts --apply     (actually writes)
  */
 import 'dotenv/config';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { createMySqlAdapter } from '../../src/prisma/mysql-adapter';
 import { PrismaClient } from '../../src/generated/phase-1-prisma/client';
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
   throw new Error('DATABASE_URL is missing in .env');
 }
-const adapter = new PrismaPg({ connectionString: databaseUrl });
+const adapter = createMySqlAdapter(databaseUrl);
 const prisma = new PrismaClient({ adapter });
 
 const APPLY = process.argv.includes('--apply');

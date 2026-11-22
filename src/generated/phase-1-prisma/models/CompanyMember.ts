@@ -226,10 +226,10 @@ export type CompanyMemberWhereInput = {
   AND?: Prisma.CompanyMemberWhereInput | Prisma.CompanyMemberWhereInput[]
   OR?: Prisma.CompanyMemberWhereInput[]
   NOT?: Prisma.CompanyMemberWhereInput | Prisma.CompanyMemberWhereInput[]
-  id?: Prisma.UuidFilter<"CompanyMember"> | string
-  tenantId?: Prisma.UuidFilter<"CompanyMember"> | string
-  companyId?: Prisma.UuidFilter<"CompanyMember"> | string
-  userId?: Prisma.UuidFilter<"CompanyMember"> | string
+  id?: Prisma.StringFilter<"CompanyMember"> | string
+  tenantId?: Prisma.StringFilter<"CompanyMember"> | string
+  companyId?: Prisma.StringFilter<"CompanyMember"> | string
+  userId?: Prisma.StringFilter<"CompanyMember"> | string
   employeeCode?: Prisma.StringNullableFilter<"CompanyMember"> | string | null
   designation?: Prisma.StringNullableFilter<"CompanyMember"> | string | null
   status?: Prisma.EnumCompanyMembershipStatusFilter<"CompanyMember"> | $Enums.CompanyMembershipStatus
@@ -267,6 +267,7 @@ export type CompanyMemberOrderByWithRelationInput = {
   scopes?: Prisma.CompanyMemberScopeOrderByRelationAggregateInput
   locations?: Prisma.CompanyMemberLocationOrderByRelationAggregateInput
   ownerships?: Prisma.CompanyOwnershipOrderByRelationAggregateInput
+  _relevance?: Prisma.CompanyMemberOrderByRelevanceInput
 }
 
 export type CompanyMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -276,9 +277,9 @@ export type CompanyMemberWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CompanyMemberWhereInput | Prisma.CompanyMemberWhereInput[]
   OR?: Prisma.CompanyMemberWhereInput[]
   NOT?: Prisma.CompanyMemberWhereInput | Prisma.CompanyMemberWhereInput[]
-  tenantId?: Prisma.UuidFilter<"CompanyMember"> | string
-  companyId?: Prisma.UuidFilter<"CompanyMember"> | string
-  userId?: Prisma.UuidFilter<"CompanyMember"> | string
+  tenantId?: Prisma.StringFilter<"CompanyMember"> | string
+  companyId?: Prisma.StringFilter<"CompanyMember"> | string
+  userId?: Prisma.StringFilter<"CompanyMember"> | string
   employeeCode?: Prisma.StringNullableFilter<"CompanyMember"> | string | null
   designation?: Prisma.StringNullableFilter<"CompanyMember"> | string | null
   status?: Prisma.EnumCompanyMembershipStatusFilter<"CompanyMember"> | $Enums.CompanyMembershipStatus
@@ -318,10 +319,10 @@ export type CompanyMemberScalarWhereWithAggregatesInput = {
   AND?: Prisma.CompanyMemberScalarWhereWithAggregatesInput | Prisma.CompanyMemberScalarWhereWithAggregatesInput[]
   OR?: Prisma.CompanyMemberScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CompanyMemberScalarWhereWithAggregatesInput | Prisma.CompanyMemberScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"CompanyMember"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"CompanyMember"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"CompanyMember"> | string
-  userId?: Prisma.UuidWithAggregatesFilter<"CompanyMember"> | string
+  id?: Prisma.StringWithAggregatesFilter<"CompanyMember"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"CompanyMember"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"CompanyMember"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"CompanyMember"> | string
   employeeCode?: Prisma.StringNullableWithAggregatesFilter<"CompanyMember"> | string | null
   designation?: Prisma.StringNullableWithAggregatesFilter<"CompanyMember"> | string | null
   status?: Prisma.EnumCompanyMembershipStatusWithAggregatesFilter<"CompanyMember"> | $Enums.CompanyMembershipStatus
@@ -458,6 +459,12 @@ export type CompanyMemberListRelationFilter = {
 
 export type CompanyMemberOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CompanyMemberOrderByRelevanceInput = {
+  fields: Prisma.CompanyMemberOrderByRelevanceFieldEnum | Prisma.CompanyMemberOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CompanyMemberTenantIdCompanyIdUserIdCompoundUniqueInput = {
@@ -774,10 +781,10 @@ export type CompanyMemberScalarWhereInput = {
   AND?: Prisma.CompanyMemberScalarWhereInput | Prisma.CompanyMemberScalarWhereInput[]
   OR?: Prisma.CompanyMemberScalarWhereInput[]
   NOT?: Prisma.CompanyMemberScalarWhereInput | Prisma.CompanyMemberScalarWhereInput[]
-  id?: Prisma.UuidFilter<"CompanyMember"> | string
-  tenantId?: Prisma.UuidFilter<"CompanyMember"> | string
-  companyId?: Prisma.UuidFilter<"CompanyMember"> | string
-  userId?: Prisma.UuidFilter<"CompanyMember"> | string
+  id?: Prisma.StringFilter<"CompanyMember"> | string
+  tenantId?: Prisma.StringFilter<"CompanyMember"> | string
+  companyId?: Prisma.StringFilter<"CompanyMember"> | string
+  userId?: Prisma.StringFilter<"CompanyMember"> | string
   employeeCode?: Prisma.StringNullableFilter<"CompanyMember"> | string | null
   designation?: Prisma.StringNullableFilter<"CompanyMember"> | string | null
   status?: Prisma.EnumCompanyMembershipStatusFilter<"CompanyMember"> | $Enums.CompanyMembershipStatus
@@ -1537,41 +1544,7 @@ export type CompanyMemberSelect<ExtArgs extends runtime.Types.Extensions.Interna
   _count?: boolean | Prisma.CompanyMemberCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["companyMember"]>
 
-export type CompanyMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  userId?: boolean
-  employeeCode?: boolean
-  designation?: boolean
-  status?: boolean
-  invitedAt?: boolean
-  joinedAt?: boolean
-  activatedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyMember"]>
 
-export type CompanyMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  userId?: boolean
-  employeeCode?: boolean
-  designation?: boolean
-  status?: boolean
-  invitedAt?: boolean
-  joinedAt?: boolean
-  activatedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyMember"]>
 
 export type CompanyMemberSelectScalar = {
   id?: boolean
@@ -1598,16 +1571,6 @@ export type CompanyMemberInclude<ExtArgs extends runtime.Types.Extensions.Intern
   locations?: boolean | Prisma.CompanyMember$locationsArgs<ExtArgs>
   ownerships?: boolean | Prisma.CompanyMember$ownershipsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyMemberCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type CompanyMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type CompanyMemberIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $CompanyMemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1752,30 +1715,6 @@ export interface CompanyMemberDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends CompanyMemberCreateManyArgs>(args?: Prisma.SelectSubset<T, CompanyMemberCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many CompanyMembers and returns the data saved in the database.
-   * @param {CompanyMemberCreateManyAndReturnArgs} args - Arguments to create many CompanyMembers.
-   * @example
-   * // Create many CompanyMembers
-   * const companyMember = await prisma.companyMember.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many CompanyMembers and only return the `id`
-   * const companyMemberWithIdOnly = await prisma.companyMember.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CompanyMemberCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CompanyMemberCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMemberPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a CompanyMember.
    * @param {CompanyMemberDeleteArgs} args - Arguments to delete one CompanyMember.
    * @example
@@ -1838,36 +1777,6 @@ export interface CompanyMemberDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends CompanyMemberUpdateManyArgs>(args: Prisma.SelectSubset<T, CompanyMemberUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more CompanyMembers and returns the data updated in the database.
-   * @param {CompanyMemberUpdateManyAndReturnArgs} args - Arguments to update many CompanyMembers.
-   * @example
-   * // Update many CompanyMembers
-   * const companyMember = await prisma.companyMember.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more CompanyMembers and only return the `id`
-   * const companyMemberWithIdOnly = await prisma.companyMember.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CompanyMemberUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CompanyMemberUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMemberPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CompanyMember.
@@ -2314,29 +2223,6 @@ export type CompanyMemberCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * CompanyMember createManyAndReturn
- */
-export type CompanyMemberCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyMember
-   */
-  select?: Prisma.CompanyMemberSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyMember
-   */
-  omit?: Prisma.CompanyMemberOmit<ExtArgs> | null
-  /**
-   * The data used to create many CompanyMembers.
-   */
-  data: Prisma.CompanyMemberCreateManyInput | Prisma.CompanyMemberCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyMemberIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * CompanyMember update
  */
 export type CompanyMemberUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2378,36 +2264,6 @@ export type CompanyMemberUpdateManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many CompanyMembers to update.
    */
   limit?: number
-}
-
-/**
- * CompanyMember updateManyAndReturn
- */
-export type CompanyMemberUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyMember
-   */
-  select?: Prisma.CompanyMemberSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyMember
-   */
-  omit?: Prisma.CompanyMemberOmit<ExtArgs> | null
-  /**
-   * The data used to update CompanyMembers.
-   */
-  data: Prisma.XOR<Prisma.CompanyMemberUpdateManyMutationInput, Prisma.CompanyMemberUncheckedUpdateManyInput>
-  /**
-   * Filter which CompanyMembers to update
-   */
-  where?: Prisma.CompanyMemberWhereInput
-  /**
-   * Limit how many CompanyMembers to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyMemberIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

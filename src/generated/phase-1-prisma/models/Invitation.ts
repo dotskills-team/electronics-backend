@@ -236,18 +236,18 @@ export type InvitationWhereInput = {
   AND?: Prisma.InvitationWhereInput | Prisma.InvitationWhereInput[]
   OR?: Prisma.InvitationWhereInput[]
   NOT?: Prisma.InvitationWhereInput | Prisma.InvitationWhereInput[]
-  id?: Prisma.UuidFilter<"Invitation"> | string
+  id?: Prisma.StringFilter<"Invitation"> | string
   type?: Prisma.EnumInvitationTypeFilter<"Invitation"> | $Enums.InvitationType
   status?: Prisma.EnumInvitationStatusFilter<"Invitation"> | $Enums.InvitationStatus
-  tenantId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
-  companyId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
-  invitedUserId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
+  tenantId?: Prisma.StringNullableFilter<"Invitation"> | string | null
+  companyId?: Prisma.StringNullableFilter<"Invitation"> | string | null
+  invitedUserId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   email?: Prisma.StringFilter<"Invitation"> | string
   tokenHash?: Prisma.StringFilter<"Invitation"> | string
   expiresAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
-  sentByUserId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
+  sentByUserId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Invitation">
   createdAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
@@ -275,6 +275,7 @@ export type InvitationOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   invitedUser?: Prisma.UserOrderByWithRelationInput
   sentBy?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.InvitationOrderByRelevanceInput
 }
 
 export type InvitationWhereUniqueInput = Prisma.AtLeast<{
@@ -285,14 +286,14 @@ export type InvitationWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.InvitationWhereInput | Prisma.InvitationWhereInput[]
   type?: Prisma.EnumInvitationTypeFilter<"Invitation"> | $Enums.InvitationType
   status?: Prisma.EnumInvitationStatusFilter<"Invitation"> | $Enums.InvitationStatus
-  tenantId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
-  companyId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
-  invitedUserId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
+  tenantId?: Prisma.StringNullableFilter<"Invitation"> | string | null
+  companyId?: Prisma.StringNullableFilter<"Invitation"> | string | null
+  invitedUserId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   email?: Prisma.StringFilter<"Invitation"> | string
   expiresAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
-  sentByUserId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
+  sentByUserId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Invitation">
   createdAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
@@ -325,18 +326,18 @@ export type InvitationScalarWhereWithAggregatesInput = {
   AND?: Prisma.InvitationScalarWhereWithAggregatesInput | Prisma.InvitationScalarWhereWithAggregatesInput[]
   OR?: Prisma.InvitationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.InvitationScalarWhereWithAggregatesInput | Prisma.InvitationScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Invitation"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
   type?: Prisma.EnumInvitationTypeWithAggregatesFilter<"Invitation"> | $Enums.InvitationType
   status?: Prisma.EnumInvitationStatusWithAggregatesFilter<"Invitation"> | $Enums.InvitationStatus
-  tenantId?: Prisma.UuidNullableWithAggregatesFilter<"Invitation"> | string | null
-  companyId?: Prisma.UuidNullableWithAggregatesFilter<"Invitation"> | string | null
-  invitedUserId?: Prisma.UuidNullableWithAggregatesFilter<"Invitation"> | string | null
+  tenantId?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
+  companyId?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
+  invitedUserId?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
   email?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
   tokenHash?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invitation"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invitation"> | Date | string | null
-  sentByUserId?: Prisma.UuidNullableWithAggregatesFilter<"Invitation"> | string | null
+  sentByUserId?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"Invitation">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invitation"> | Date | string
 }
@@ -464,6 +465,12 @@ export type InvitationListRelationFilter = {
 
 export type InvitationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type InvitationOrderByRelevanceInput = {
+  fields: Prisma.InvitationOrderByRelevanceFieldEnum | Prisma.InvitationOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type InvitationCountOrderByAggregateInput = {
@@ -795,18 +802,18 @@ export type InvitationScalarWhereInput = {
   AND?: Prisma.InvitationScalarWhereInput | Prisma.InvitationScalarWhereInput[]
   OR?: Prisma.InvitationScalarWhereInput[]
   NOT?: Prisma.InvitationScalarWhereInput | Prisma.InvitationScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Invitation"> | string
+  id?: Prisma.StringFilter<"Invitation"> | string
   type?: Prisma.EnumInvitationTypeFilter<"Invitation"> | $Enums.InvitationType
   status?: Prisma.EnumInvitationStatusFilter<"Invitation"> | $Enums.InvitationStatus
-  tenantId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
-  companyId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
-  invitedUserId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
+  tenantId?: Prisma.StringNullableFilter<"Invitation"> | string | null
+  companyId?: Prisma.StringNullableFilter<"Invitation"> | string | null
+  invitedUserId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   email?: Prisma.StringFilter<"Invitation"> | string
   tokenHash?: Prisma.StringFilter<"Invitation"> | string
   expiresAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
-  sentByUserId?: Prisma.UuidNullableFilter<"Invitation"> | string | null
+  sentByUserId?: Prisma.StringNullableFilter<"Invitation"> | string | null
   metadata?: Prisma.JsonNullableFilter<"Invitation">
   createdAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
 }
@@ -1222,47 +1229,7 @@ export type InvitationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   sentBy?: boolean | Prisma.Invitation$sentByArgs<ExtArgs>
 }, ExtArgs["result"]["invitation"]>
 
-export type InvitationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  type?: boolean
-  status?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  invitedUserId?: boolean
-  email?: boolean
-  tokenHash?: boolean
-  expiresAt?: boolean
-  acceptedAt?: boolean
-  revokedAt?: boolean
-  sentByUserId?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  company?: boolean | Prisma.Invitation$companyArgs<ExtArgs>
-  tenant?: boolean | Prisma.Invitation$tenantArgs<ExtArgs>
-  invitedUser?: boolean | Prisma.Invitation$invitedUserArgs<ExtArgs>
-  sentBy?: boolean | Prisma.Invitation$sentByArgs<ExtArgs>
-}, ExtArgs["result"]["invitation"]>
 
-export type InvitationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  type?: boolean
-  status?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  invitedUserId?: boolean
-  email?: boolean
-  tokenHash?: boolean
-  expiresAt?: boolean
-  acceptedAt?: boolean
-  revokedAt?: boolean
-  sentByUserId?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  company?: boolean | Prisma.Invitation$companyArgs<ExtArgs>
-  tenant?: boolean | Prisma.Invitation$tenantArgs<ExtArgs>
-  invitedUser?: boolean | Prisma.Invitation$invitedUserArgs<ExtArgs>
-  sentBy?: boolean | Prisma.Invitation$sentByArgs<ExtArgs>
-}, ExtArgs["result"]["invitation"]>
 
 export type InvitationSelectScalar = {
   id?: boolean
@@ -1283,18 +1250,6 @@ export type InvitationSelectScalar = {
 
 export type InvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "status" | "tenantId" | "companyId" | "invitedUserId" | "email" | "tokenHash" | "expiresAt" | "acceptedAt" | "revokedAt" | "sentByUserId" | "metadata" | "createdAt", ExtArgs["result"]["invitation"]>
 export type InvitationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  company?: boolean | Prisma.Invitation$companyArgs<ExtArgs>
-  tenant?: boolean | Prisma.Invitation$tenantArgs<ExtArgs>
-  invitedUser?: boolean | Prisma.Invitation$invitedUserArgs<ExtArgs>
-  sentBy?: boolean | Prisma.Invitation$sentByArgs<ExtArgs>
-}
-export type InvitationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  company?: boolean | Prisma.Invitation$companyArgs<ExtArgs>
-  tenant?: boolean | Prisma.Invitation$tenantArgs<ExtArgs>
-  invitedUser?: boolean | Prisma.Invitation$invitedUserArgs<ExtArgs>
-  sentBy?: boolean | Prisma.Invitation$sentByArgs<ExtArgs>
-}
-export type InvitationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.Invitation$companyArgs<ExtArgs>
   tenant?: boolean | Prisma.Invitation$tenantArgs<ExtArgs>
   invitedUser?: boolean | Prisma.Invitation$invitedUserArgs<ExtArgs>
@@ -1442,30 +1397,6 @@ export interface InvitationDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends InvitationCreateManyArgs>(args?: Prisma.SelectSubset<T, InvitationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Invitations and returns the data saved in the database.
-   * @param {InvitationCreateManyAndReturnArgs} args - Arguments to create many Invitations.
-   * @example
-   * // Create many Invitations
-   * const invitation = await prisma.invitation.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Invitations and only return the `id`
-   * const invitationWithIdOnly = await prisma.invitation.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends InvitationCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, InvitationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Invitation.
    * @param {InvitationDeleteArgs} args - Arguments to delete one Invitation.
    * @example
@@ -1528,36 +1459,6 @@ export interface InvitationDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends InvitationUpdateManyArgs>(args: Prisma.SelectSubset<T, InvitationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Invitations and returns the data updated in the database.
-   * @param {InvitationUpdateManyAndReturnArgs} args - Arguments to update many Invitations.
-   * @example
-   * // Update many Invitations
-   * const invitation = await prisma.invitation.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Invitations and only return the `id`
-   * const invitationWithIdOnly = await prisma.invitation.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends InvitationUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, InvitationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Invitation.
@@ -2003,29 +1904,6 @@ export type InvitationCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Invitation createManyAndReturn
- */
-export type InvitationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Invitation
-   */
-  select?: Prisma.InvitationSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Invitation
-   */
-  omit?: Prisma.InvitationOmit<ExtArgs> | null
-  /**
-   * The data used to create many Invitations.
-   */
-  data: Prisma.InvitationCreateManyInput | Prisma.InvitationCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InvitationIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Invitation update
  */
 export type InvitationUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2067,36 +1945,6 @@ export type InvitationUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Invitations to update.
    */
   limit?: number
-}
-
-/**
- * Invitation updateManyAndReturn
- */
-export type InvitationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Invitation
-   */
-  select?: Prisma.InvitationSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Invitation
-   */
-  omit?: Prisma.InvitationOmit<ExtArgs> | null
-  /**
-   * The data used to update Invitations.
-   */
-  data: Prisma.XOR<Prisma.InvitationUpdateManyMutationInput, Prisma.InvitationUncheckedUpdateManyInput>
-  /**
-   * Filter which Invitations to update
-   */
-  where?: Prisma.InvitationWhereInput
-  /**
-   * Limit how many Invitations to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InvitationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

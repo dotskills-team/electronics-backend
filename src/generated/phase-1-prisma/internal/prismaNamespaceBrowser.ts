@@ -576,6 +576,7 @@ export type PurchaseOrderScalarFieldEnum = (typeof PurchaseOrderScalarFieldEnum)
 
 export const PurchaseOrderItemScalarFieldEnum = {
   id: 'id',
+  position: 'position',
   purchaseOrderId: 'purchaseOrderId',
   productId: 'productId',
   variantId: 'variantId',
@@ -693,6 +694,7 @@ export type SaleScalarFieldEnum = (typeof SaleScalarFieldEnum)[keyof typeof Sale
 
 export const SaleItemScalarFieldEnum = {
   id: 'id',
+  position: 'position',
   saleId: 'saleId',
   productId: 'productId',
   variantId: 'variantId',
@@ -714,6 +716,7 @@ export type SaleItemScalarFieldEnum = (typeof SaleItemScalarFieldEnum)[keyof typ
 
 export const SalePaymentScalarFieldEnum = {
   id: 'id',
+  position: 'position',
   saleId: 'saleId',
   method: 'method',
   amount: 'amount',
@@ -1167,20 +1170,90 @@ export const JsonNullValueInput = {
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const NullsOrder = {
   first: 'first',
   last: 'last'
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const UserOrderByRelevanceFieldEnum = {
+  id: 'id',
+  email: 'email',
+  phone: 'phone',
+  passwordHash: 'passwordHash',
+  fullName: 'fullName',
+  profileImageUrl: 'profileImageUrl',
+  preferredLocale: 'preferredLocale',
+  timezone: 'timezone'
+} as const
+
+export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const AuthSessionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  refreshTokenHash: 'refreshTokenHash',
+  deviceId: 'deviceId',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  revokeReason: 'revokeReason',
+  replacedByHash: 'replacedByHash'
+} as const
+
+export type AuthSessionOrderByRelevanceFieldEnum = (typeof AuthSessionOrderByRelevanceFieldEnum)[keyof typeof AuthSessionOrderByRelevanceFieldEnum]
+
+
+export const PasswordResetTokenOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  requestIp: 'requestIp'
+} as const
+
+export type PasswordResetTokenOrderByRelevanceFieldEnum = (typeof PasswordResetTokenOrderByRelevanceFieldEnum)[keyof typeof PasswordResetTokenOrderByRelevanceFieldEnum]
+
+
+export const LoginEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  email: 'email',
+  reason: 'reason',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent'
+} as const
+
+export type LoginEventOrderByRelevanceFieldEnum = (typeof LoginEventOrderByRelevanceFieldEnum)[keyof typeof LoginEventOrderByRelevanceFieldEnum]
+
+
+export const PlatformMemberOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  employeeCode: 'employeeCode'
+} as const
+
+export type PlatformMemberOrderByRelevanceFieldEnum = (typeof PlatformMemberOrderByRelevanceFieldEnum)[keyof typeof PlatformMemberOrderByRelevanceFieldEnum]
+
+
+export const PlatformRoleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type PlatformRoleOrderByRelevanceFieldEnum = (typeof PlatformRoleOrderByRelevanceFieldEnum)[keyof typeof PlatformRoleOrderByRelevanceFieldEnum]
+
+
+export const PlatformMemberRoleOrderByRelevanceFieldEnum = {
+  platformMemberId: 'platformMemberId',
+  platformRoleId: 'platformRoleId',
+  assignedByUserId: 'assignedByUserId'
+} as const
+
+export type PlatformMemberRoleOrderByRelevanceFieldEnum = (typeof PlatformMemberRoleOrderByRelevanceFieldEnum)[keyof typeof PlatformMemberRoleOrderByRelevanceFieldEnum]
 
 
 export const JsonNullValueFilter = {
@@ -1190,4 +1263,648 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const FeatureOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  module: 'module',
+  description: 'description'
+} as const
+
+export type FeatureOrderByRelevanceFieldEnum = (typeof FeatureOrderByRelevanceFieldEnum)[keyof typeof FeatureOrderByRelevanceFieldEnum]
+
+
+export const PlanOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type PlanOrderByRelevanceFieldEnum = (typeof PlanOrderByRelevanceFieldEnum)[keyof typeof PlanOrderByRelevanceFieldEnum]
+
+
+export const PlanPriceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  currencyCode: 'currencyCode'
+} as const
+
+export type PlanPriceOrderByRelevanceFieldEnum = (typeof PlanPriceOrderByRelevanceFieldEnum)[keyof typeof PlanPriceOrderByRelevanceFieldEnum]
+
+
+export const PlanFeatureOrderByRelevanceFieldEnum = {
+  planId: 'planId',
+  featureId: 'featureId'
+} as const
+
+export type PlanFeatureOrderByRelevanceFieldEnum = (typeof PlanFeatureOrderByRelevanceFieldEnum)[keyof typeof PlanFeatureOrderByRelevanceFieldEnum]
+
+
+export const TenantOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  slug: 'slug'
+} as const
+
+export type TenantOrderByRelevanceFieldEnum = (typeof TenantOrderByRelevanceFieldEnum)[keyof typeof TenantOrderByRelevanceFieldEnum]
+
+
+export const IndustryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type IndustryOrderByRelevanceFieldEnum = (typeof IndustryOrderByRelevanceFieldEnum)[keyof typeof IndustryOrderByRelevanceFieldEnum]
+
+
+export const CompanyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  industryId: 'industryId',
+  createdByUserId: 'createdByUserId',
+  code: 'code',
+  legalName: 'legalName',
+  tradeName: 'tradeName',
+  logoUrl: 'logoUrl',
+  email: 'email',
+  phone: 'phone',
+  taxId: 'taxId',
+  registrationNo: 'registrationNo',
+  baseCurrencyCode: 'baseCurrencyCode',
+  timezone: 'timezone'
+} as const
+
+export type CompanyOrderByRelevanceFieldEnum = (typeof CompanyOrderByRelevanceFieldEnum)[keyof typeof CompanyOrderByRelevanceFieldEnum]
+
+
+export const LocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  name: 'name',
+  address: 'address'
+} as const
+
+export type LocationOrderByRelevanceFieldEnum = (typeof LocationOrderByRelevanceFieldEnum)[keyof typeof LocationOrderByRelevanceFieldEnum]
+
+
+export const CategoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  parentCategoryId: 'parentCategoryId',
+  name: 'name'
+} as const
+
+export type CategoryOrderByRelevanceFieldEnum = (typeof CategoryOrderByRelevanceFieldEnum)[keyof typeof CategoryOrderByRelevanceFieldEnum]
+
+
+export const UnitOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  baseUnitId: 'baseUnitId',
+  name: 'name',
+  code: 'code'
+} as const
+
+export type UnitOrderByRelevanceFieldEnum = (typeof UnitOrderByRelevanceFieldEnum)[keyof typeof UnitOrderByRelevanceFieldEnum]
+
+
+export const ProductOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  categoryId: 'categoryId',
+  baseUnitId: 'baseUnitId',
+  sku: 'sku',
+  barcode: 'barcode',
+  name: 'name'
+} as const
+
+export type ProductOrderByRelevanceFieldEnum = (typeof ProductOrderByRelevanceFieldEnum)[keyof typeof ProductOrderByRelevanceFieldEnum]
+
+
+export const VariantAttributeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  name: 'name'
+} as const
+
+export type VariantAttributeOrderByRelevanceFieldEnum = (typeof VariantAttributeOrderByRelevanceFieldEnum)[keyof typeof VariantAttributeOrderByRelevanceFieldEnum]
+
+
+export const VariantAttributeValueOrderByRelevanceFieldEnum = {
+  id: 'id',
+  attributeId: 'attributeId',
+  value: 'value'
+} as const
+
+export type VariantAttributeValueOrderByRelevanceFieldEnum = (typeof VariantAttributeValueOrderByRelevanceFieldEnum)[keyof typeof VariantAttributeValueOrderByRelevanceFieldEnum]
+
+
+export const ProductVariantOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  sku: 'sku',
+  barcode: 'barcode'
+} as const
+
+export type ProductVariantOrderByRelevanceFieldEnum = (typeof ProductVariantOrderByRelevanceFieldEnum)[keyof typeof ProductVariantOrderByRelevanceFieldEnum]
+
+
+export const ProductVariantAttributeValueOrderByRelevanceFieldEnum = {
+  variantId: 'variantId',
+  attributeValueId: 'attributeValueId'
+} as const
+
+export type ProductVariantAttributeValueOrderByRelevanceFieldEnum = (typeof ProductVariantAttributeValueOrderByRelevanceFieldEnum)[keyof typeof ProductVariantAttributeValueOrderByRelevanceFieldEnum]
+
+
+export const CustomerOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  name: 'name',
+  phone: 'phone',
+  email: 'email',
+  address: 'address'
+} as const
+
+export type CustomerOrderByRelevanceFieldEnum = (typeof CustomerOrderByRelevanceFieldEnum)[keyof typeof CustomerOrderByRelevanceFieldEnum]
+
+
+export const SupplierOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  name: 'name',
+  phone: 'phone',
+  email: 'email',
+  address: 'address'
+} as const
+
+export type SupplierOrderByRelevanceFieldEnum = (typeof SupplierOrderByRelevanceFieldEnum)[keyof typeof SupplierOrderByRelevanceFieldEnum]
+
+
+export const InventoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  variantId: 'variantId',
+  locationId: 'locationId'
+} as const
+
+export type InventoryOrderByRelevanceFieldEnum = (typeof InventoryOrderByRelevanceFieldEnum)[keyof typeof InventoryOrderByRelevanceFieldEnum]
+
+
+export const StockMovementOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  variantId: 'variantId',
+  locationId: 'locationId',
+  referenceId: 'referenceId',
+  actorUserId: 'actorUserId',
+  note: 'note'
+} as const
+
+export type StockMovementOrderByRelevanceFieldEnum = (typeof StockMovementOrderByRelevanceFieldEnum)[keyof typeof StockMovementOrderByRelevanceFieldEnum]
+
+
+export const StockAdjustmentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  actorUserId: 'actorUserId'
+} as const
+
+export type StockAdjustmentOrderByRelevanceFieldEnum = (typeof StockAdjustmentOrderByRelevanceFieldEnum)[keyof typeof StockAdjustmentOrderByRelevanceFieldEnum]
+
+
+export const PurchaseOrderSequenceOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  yearKey: 'yearKey'
+} as const
+
+export type PurchaseOrderSequenceOrderByRelevanceFieldEnum = (typeof PurchaseOrderSequenceOrderByRelevanceFieldEnum)[keyof typeof PurchaseOrderSequenceOrderByRelevanceFieldEnum]
+
+
+export const PurchaseOrderOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  supplierId: 'supplierId',
+  locationId: 'locationId',
+  orderNumber: 'orderNumber',
+  note: 'note'
+} as const
+
+export type PurchaseOrderOrderByRelevanceFieldEnum = (typeof PurchaseOrderOrderByRelevanceFieldEnum)[keyof typeof PurchaseOrderOrderByRelevanceFieldEnum]
+
+
+export const PurchaseOrderItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  purchaseOrderId: 'purchaseOrderId',
+  productId: 'productId',
+  variantId: 'variantId',
+  unitId: 'unitId'
+} as const
+
+export type PurchaseOrderItemOrderByRelevanceFieldEnum = (typeof PurchaseOrderItemOrderByRelevanceFieldEnum)[keyof typeof PurchaseOrderItemOrderByRelevanceFieldEnum]
+
+
+export const GoodsReceiptOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  purchaseOrderId: 'purchaseOrderId',
+  billImageUrl: 'billImageUrl',
+  actorUserId: 'actorUserId'
+} as const
+
+export type GoodsReceiptOrderByRelevanceFieldEnum = (typeof GoodsReceiptOrderByRelevanceFieldEnum)[keyof typeof GoodsReceiptOrderByRelevanceFieldEnum]
+
+
+export const PurchaseReturnOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  purchaseOrderId: 'purchaseOrderId',
+  reason: 'reason',
+  actorUserId: 'actorUserId'
+} as const
+
+export type PurchaseReturnOrderByRelevanceFieldEnum = (typeof PurchaseReturnOrderByRelevanceFieldEnum)[keyof typeof PurchaseReturnOrderByRelevanceFieldEnum]
+
+
+export const StockTransferOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  fromLocationId: 'fromLocationId',
+  toLocationId: 'toLocationId',
+  productId: 'productId',
+  variantId: 'variantId',
+  actorUserId: 'actorUserId'
+} as const
+
+export type StockTransferOrderByRelevanceFieldEnum = (typeof StockTransferOrderByRelevanceFieldEnum)[keyof typeof StockTransferOrderByRelevanceFieldEnum]
+
+
+export const SupplierPayableLedgerOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  supplierId: 'supplierId',
+  referenceId: 'referenceId',
+  note: 'note',
+  actorUserId: 'actorUserId'
+} as const
+
+export type SupplierPayableLedgerOrderByRelevanceFieldEnum = (typeof SupplierPayableLedgerOrderByRelevanceFieldEnum)[keyof typeof SupplierPayableLedgerOrderByRelevanceFieldEnum]
+
+
+export const SaleSequenceOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  yearKey: 'yearKey'
+} as const
+
+export type SaleSequenceOrderByRelevanceFieldEnum = (typeof SaleSequenceOrderByRelevanceFieldEnum)[keyof typeof SaleSequenceOrderByRelevanceFieldEnum]
+
+
+export const SaleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  locationId: 'locationId',
+  customerId: 'customerId',
+  processedByUserId: 'processedByUserId',
+  cashDrawerSessionId: 'cashDrawerSessionId',
+  saleNumber: 'saleNumber',
+  idempotencyKey: 'idempotencyKey',
+  voidReason: 'voidReason',
+  voidedByUserId: 'voidedByUserId',
+  note: 'note'
+} as const
+
+export type SaleOrderByRelevanceFieldEnum = (typeof SaleOrderByRelevanceFieldEnum)[keyof typeof SaleOrderByRelevanceFieldEnum]
+
+
+export const SaleItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  saleId: 'saleId',
+  productId: 'productId',
+  variantId: 'variantId',
+  unitId: 'unitId',
+  productName: 'productName',
+  serialNote: 'serialNote'
+} as const
+
+export type SaleItemOrderByRelevanceFieldEnum = (typeof SaleItemOrderByRelevanceFieldEnum)[keyof typeof SaleItemOrderByRelevanceFieldEnum]
+
+
+export const SalePaymentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  saleId: 'saleId'
+} as const
+
+export type SalePaymentOrderByRelevanceFieldEnum = (typeof SalePaymentOrderByRelevanceFieldEnum)[keyof typeof SalePaymentOrderByRelevanceFieldEnum]
+
+
+export const SaleReturnOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  saleId: 'saleId',
+  reason: 'reason',
+  actorUserId: 'actorUserId'
+} as const
+
+export type SaleReturnOrderByRelevanceFieldEnum = (typeof SaleReturnOrderByRelevanceFieldEnum)[keyof typeof SaleReturnOrderByRelevanceFieldEnum]
+
+
+export const CustomerDueLedgerOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  customerId: 'customerId',
+  referenceId: 'referenceId',
+  note: 'note',
+  actorUserId: 'actorUserId'
+} as const
+
+export type CustomerDueLedgerOrderByRelevanceFieldEnum = (typeof CustomerDueLedgerOrderByRelevanceFieldEnum)[keyof typeof CustomerDueLedgerOrderByRelevanceFieldEnum]
+
+
+export const CashDrawerSessionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  locationId: 'locationId',
+  cashierId: 'cashierId',
+  note: 'note'
+} as const
+
+export type CashDrawerSessionOrderByRelevanceFieldEnum = (typeof CashDrawerSessionOrderByRelevanceFieldEnum)[keyof typeof CashDrawerSessionOrderByRelevanceFieldEnum]
+
+
+export const CompanySettingsOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId'
+} as const
+
+export type CompanySettingsOrderByRelevanceFieldEnum = (typeof CompanySettingsOrderByRelevanceFieldEnum)[keyof typeof CompanySettingsOrderByRelevanceFieldEnum]
+
+
+export const CompanyMemberOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  userId: 'userId',
+  employeeCode: 'employeeCode',
+  designation: 'designation'
+} as const
+
+export type CompanyMemberOrderByRelevanceFieldEnum = (typeof CompanyMemberOrderByRelevanceFieldEnum)[keyof typeof CompanyMemberOrderByRelevanceFieldEnum]
+
+
+export const CompanyRoleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  code: 'code',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type CompanyRoleOrderByRelevanceFieldEnum = (typeof CompanyRoleOrderByRelevanceFieldEnum)[keyof typeof CompanyRoleOrderByRelevanceFieldEnum]
+
+
+export const CompanyMemberRoleOrderByRelevanceFieldEnum = {
+  companyMemberId: 'companyMemberId',
+  companyRoleId: 'companyRoleId',
+  assignedByUserId: 'assignedByUserId'
+} as const
+
+export type CompanyMemberRoleOrderByRelevanceFieldEnum = (typeof CompanyMemberRoleOrderByRelevanceFieldEnum)[keyof typeof CompanyMemberRoleOrderByRelevanceFieldEnum]
+
+
+export const CompanyMemberScopeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  companyMemberId: 'companyMemberId',
+  scopeKey: 'scopeKey',
+  assignedByUserId: 'assignedByUserId'
+} as const
+
+export type CompanyMemberScopeOrderByRelevanceFieldEnum = (typeof CompanyMemberScopeOrderByRelevanceFieldEnum)[keyof typeof CompanyMemberScopeOrderByRelevanceFieldEnum]
+
+
+export const CompanyMemberLocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  companyMemberId: 'companyMemberId',
+  locationId: 'locationId',
+  assignedByUserId: 'assignedByUserId'
+} as const
+
+export type CompanyMemberLocationOrderByRelevanceFieldEnum = (typeof CompanyMemberLocationOrderByRelevanceFieldEnum)[keyof typeof CompanyMemberLocationOrderByRelevanceFieldEnum]
+
+
+export const NotificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  relatedEntityId: 'relatedEntityId',
+  locationId: 'locationId'
+} as const
+
+export type NotificationOrderByRelevanceFieldEnum = (typeof NotificationOrderByRelevanceFieldEnum)[keyof typeof NotificationOrderByRelevanceFieldEnum]
+
+
+export const CompanyOwnershipOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  companyMemberId: 'companyMemberId',
+  assignedByUserId: 'assignedByUserId'
+} as const
+
+export type CompanyOwnershipOrderByRelevanceFieldEnum = (typeof CompanyOwnershipOrderByRelevanceFieldEnum)[keyof typeof CompanyOwnershipOrderByRelevanceFieldEnum]
+
+
+export const SubscriptionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  planId: 'planId'
+} as const
+
+export type SubscriptionOrderByRelevanceFieldEnum = (typeof SubscriptionOrderByRelevanceFieldEnum)[keyof typeof SubscriptionOrderByRelevanceFieldEnum]
+
+
+export const BillingOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  subscriptionId: 'subscriptionId',
+  currencyCode: 'currencyCode',
+  idempotencyKey: 'idempotencyKey'
+} as const
+
+export type BillingOrderByRelevanceFieldEnum = (typeof BillingOrderByRelevanceFieldEnum)[keyof typeof BillingOrderByRelevanceFieldEnum]
+
+
+export const BillingAttemptOrderByRelevanceFieldEnum = {
+  id: 'id',
+  billingId: 'billingId',
+  failureCode: 'failureCode',
+  failureMessage: 'failureMessage',
+  idempotencyKey: 'idempotencyKey'
+} as const
+
+export type BillingAttemptOrderByRelevanceFieldEnum = (typeof BillingAttemptOrderByRelevanceFieldEnum)[keyof typeof BillingAttemptOrderByRelevanceFieldEnum]
+
+
+export const InvoiceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  subscriptionId: 'subscriptionId',
+  billingId: 'billingId',
+  invoiceNumber: 'invoiceNumber',
+  currencyCode: 'currencyCode'
+} as const
+
+export type InvoiceOrderByRelevanceFieldEnum = (typeof InvoiceOrderByRelevanceFieldEnum)[keyof typeof InvoiceOrderByRelevanceFieldEnum]
+
+
+export const InvoiceSequenceOrderByRelevanceFieldEnum = {
+  yearKey: 'yearKey'
+} as const
+
+export type InvoiceSequenceOrderByRelevanceFieldEnum = (typeof InvoiceSequenceOrderByRelevanceFieldEnum)[keyof typeof InvoiceSequenceOrderByRelevanceFieldEnum]
+
+
+export const PaymentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  subscriptionId: 'subscriptionId',
+  invoiceId: 'invoiceId',
+  currencyCode: 'currencyCode',
+  providerTransactionId: 'providerTransactionId',
+  gatewayReference: 'gatewayReference',
+  idempotencyKey: 'idempotencyKey',
+  failureReason: 'failureReason'
+} as const
+
+export type PaymentOrderByRelevanceFieldEnum = (typeof PaymentOrderByRelevanceFieldEnum)[keyof typeof PaymentOrderByRelevanceFieldEnum]
+
+
+export const SubscriptionEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  subscriptionId: 'subscriptionId',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  reason: 'reason',
+  source: 'source',
+  actorUserId: 'actorUserId',
+  idempotencyKey: 'idempotencyKey'
+} as const
+
+export type SubscriptionEventOrderByRelevanceFieldEnum = (typeof SubscriptionEventOrderByRelevanceFieldEnum)[keyof typeof SubscriptionEventOrderByRelevanceFieldEnum]
+
+
+export const InvitationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  invitedUserId: 'invitedUserId',
+  email: 'email',
+  tokenHash: 'tokenHash',
+  sentByUserId: 'sentByUserId'
+} as const
+
+export type InvitationOrderByRelevanceFieldEnum = (typeof InvitationOrderByRelevanceFieldEnum)[keyof typeof InvitationOrderByRelevanceFieldEnum]
+
+
+export const AuditLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  requestId: 'requestId',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent'
+} as const
+
+export type AuditLogOrderByRelevanceFieldEnum = (typeof AuditLogOrderByRelevanceFieldEnum)[keyof typeof AuditLogOrderByRelevanceFieldEnum]
+
+
+export const PermissionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  moduleCode: 'moduleCode',
+  resource: 'resource',
+  action: 'action',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type PermissionOrderByRelevanceFieldEnum = (typeof PermissionOrderByRelevanceFieldEnum)[keyof typeof PermissionOrderByRelevanceFieldEnum]
+
+
+export const PlatformRolePermissionOrderByRelevanceFieldEnum = {
+  platformRoleId: 'platformRoleId',
+  permissionId: 'permissionId',
+  assignedByUserId: 'assignedByUserId'
+} as const
+
+export type PlatformRolePermissionOrderByRelevanceFieldEnum = (typeof PlatformRolePermissionOrderByRelevanceFieldEnum)[keyof typeof PlatformRolePermissionOrderByRelevanceFieldEnum]
+
+
+export const CompanyRolePermissionOrderByRelevanceFieldEnum = {
+  companyRoleId: 'companyRoleId',
+  permissionId: 'permissionId',
+  assignedByUserId: 'assignedByUserId'
+} as const
+
+export type CompanyRolePermissionOrderByRelevanceFieldEnum = (typeof CompanyRolePermissionOrderByRelevanceFieldEnum)[keyof typeof CompanyRolePermissionOrderByRelevanceFieldEnum]
+
+
+export const PlatformSettingsOrderByRelevanceFieldEnum = {
+  logoUrl: 'logoUrl',
+  updatedByUserId: 'updatedByUserId'
+} as const
+
+export type PlatformSettingsOrderByRelevanceFieldEnum = (typeof PlatformSettingsOrderByRelevanceFieldEnum)[keyof typeof PlatformSettingsOrderByRelevanceFieldEnum]
 

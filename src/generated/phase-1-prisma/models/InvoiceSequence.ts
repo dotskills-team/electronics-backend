@@ -197,6 +197,7 @@ export type InvoiceSequenceWhereInput = {
 export type InvoiceSequenceOrderByWithRelationInput = {
   yearKey?: Prisma.SortOrder
   lastNumber?: Prisma.SortOrder
+  _relevance?: Prisma.InvoiceSequenceOrderByRelevanceInput
 }
 
 export type InvoiceSequenceWhereUniqueInput = Prisma.AtLeast<{
@@ -260,6 +261,12 @@ export type InvoiceSequenceUncheckedUpdateManyInput = {
   lastNumber?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
+export type InvoiceSequenceOrderByRelevanceInput = {
+  fields: Prisma.InvoiceSequenceOrderByRelevanceFieldEnum | Prisma.InvoiceSequenceOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
+}
+
 export type InvoiceSequenceCountOrderByAggregateInput = {
   yearKey?: Prisma.SortOrder
   lastNumber?: Prisma.SortOrder
@@ -290,15 +297,7 @@ export type InvoiceSequenceSelect<ExtArgs extends runtime.Types.Extensions.Inter
   lastNumber?: boolean
 }, ExtArgs["result"]["invoiceSequence"]>
 
-export type InvoiceSequenceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  yearKey?: boolean
-  lastNumber?: boolean
-}, ExtArgs["result"]["invoiceSequence"]>
 
-export type InvoiceSequenceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  yearKey?: boolean
-  lastNumber?: boolean
-}, ExtArgs["result"]["invoiceSequence"]>
 
 export type InvoiceSequenceSelectScalar = {
   yearKey?: boolean
@@ -431,30 +430,6 @@ export interface InvoiceSequenceDelegate<ExtArgs extends runtime.Types.Extension
   createMany<T extends InvoiceSequenceCreateManyArgs>(args?: Prisma.SelectSubset<T, InvoiceSequenceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many InvoiceSequences and returns the data saved in the database.
-   * @param {InvoiceSequenceCreateManyAndReturnArgs} args - Arguments to create many InvoiceSequences.
-   * @example
-   * // Create many InvoiceSequences
-   * const invoiceSequence = await prisma.invoiceSequence.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many InvoiceSequences and only return the `yearKey`
-   * const invoiceSequenceWithYearKeyOnly = await prisma.invoiceSequence.createManyAndReturn({
-   *   select: { yearKey: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends InvoiceSequenceCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, InvoiceSequenceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceSequencePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a InvoiceSequence.
    * @param {InvoiceSequenceDeleteArgs} args - Arguments to delete one InvoiceSequence.
    * @example
@@ -517,36 +492,6 @@ export interface InvoiceSequenceDelegate<ExtArgs extends runtime.Types.Extension
    * 
    */
   updateMany<T extends InvoiceSequenceUpdateManyArgs>(args: Prisma.SelectSubset<T, InvoiceSequenceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more InvoiceSequences and returns the data updated in the database.
-   * @param {InvoiceSequenceUpdateManyAndReturnArgs} args - Arguments to update many InvoiceSequences.
-   * @example
-   * // Update many InvoiceSequences
-   * const invoiceSequence = await prisma.invoiceSequence.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more InvoiceSequences and only return the `yearKey`
-   * const invoiceSequenceWithYearKeyOnly = await prisma.invoiceSequence.updateManyAndReturn({
-   *   select: { yearKey: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends InvoiceSequenceUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, InvoiceSequenceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceSequencePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one InvoiceSequence.
@@ -952,25 +897,6 @@ export type InvoiceSequenceCreateManyArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
- * InvoiceSequence createManyAndReturn
- */
-export type InvoiceSequenceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the InvoiceSequence
-   */
-  select?: Prisma.InvoiceSequenceSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the InvoiceSequence
-   */
-  omit?: Prisma.InvoiceSequenceOmit<ExtArgs> | null
-  /**
-   * The data used to create many InvoiceSequences.
-   */
-  data: Prisma.InvoiceSequenceCreateManyInput | Prisma.InvoiceSequenceCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * InvoiceSequence update
  */
 export type InvoiceSequenceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -996,32 +922,6 @@ export type InvoiceSequenceUpdateArgs<ExtArgs extends runtime.Types.Extensions.I
  * InvoiceSequence updateMany
  */
 export type InvoiceSequenceUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update InvoiceSequences.
-   */
-  data: Prisma.XOR<Prisma.InvoiceSequenceUpdateManyMutationInput, Prisma.InvoiceSequenceUncheckedUpdateManyInput>
-  /**
-   * Filter which InvoiceSequences to update
-   */
-  where?: Prisma.InvoiceSequenceWhereInput
-  /**
-   * Limit how many InvoiceSequences to update.
-   */
-  limit?: number
-}
-
-/**
- * InvoiceSequence updateManyAndReturn
- */
-export type InvoiceSequenceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the InvoiceSequence
-   */
-  select?: Prisma.InvoiceSequenceSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the InvoiceSequence
-   */
-  omit?: Prisma.InvoiceSequenceOmit<ExtArgs> | null
   /**
    * The data used to update InvoiceSequences.
    */

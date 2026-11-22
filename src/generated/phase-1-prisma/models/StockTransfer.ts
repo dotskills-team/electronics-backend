@@ -274,18 +274,18 @@ export type StockTransferWhereInput = {
   AND?: Prisma.StockTransferWhereInput | Prisma.StockTransferWhereInput[]
   OR?: Prisma.StockTransferWhereInput[]
   NOT?: Prisma.StockTransferWhereInput | Prisma.StockTransferWhereInput[]
-  id?: Prisma.UuidFilter<"StockTransfer"> | string
-  tenantId?: Prisma.UuidFilter<"StockTransfer"> | string
-  companyId?: Prisma.UuidFilter<"StockTransfer"> | string
-  fromLocationId?: Prisma.UuidFilter<"StockTransfer"> | string
-  toLocationId?: Prisma.UuidFilter<"StockTransfer"> | string
-  productId?: Prisma.UuidFilter<"StockTransfer"> | string
-  variantId?: Prisma.UuidNullableFilter<"StockTransfer"> | string | null
+  id?: Prisma.StringFilter<"StockTransfer"> | string
+  tenantId?: Prisma.StringFilter<"StockTransfer"> | string
+  companyId?: Prisma.StringFilter<"StockTransfer"> | string
+  fromLocationId?: Prisma.StringFilter<"StockTransfer"> | string
+  toLocationId?: Prisma.StringFilter<"StockTransfer"> | string
+  productId?: Prisma.StringFilter<"StockTransfer"> | string
+  variantId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   quantity?: Prisma.DecimalFilter<"StockTransfer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockTransferStatusFilter<"StockTransfer"> | $Enums.StockTransferStatus
   dispatchedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
   receivedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"StockTransfer"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
@@ -317,6 +317,7 @@ export type StockTransferOrderByWithRelationInput = {
   toLocation?: Prisma.LocationOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
   variant?: Prisma.ProductVariantOrderByWithRelationInput
+  _relevance?: Prisma.StockTransferOrderByRelevanceInput
 }
 
 export type StockTransferWhereUniqueInput = Prisma.AtLeast<{
@@ -324,17 +325,17 @@ export type StockTransferWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.StockTransferWhereInput | Prisma.StockTransferWhereInput[]
   OR?: Prisma.StockTransferWhereInput[]
   NOT?: Prisma.StockTransferWhereInput | Prisma.StockTransferWhereInput[]
-  tenantId?: Prisma.UuidFilter<"StockTransfer"> | string
-  companyId?: Prisma.UuidFilter<"StockTransfer"> | string
-  fromLocationId?: Prisma.UuidFilter<"StockTransfer"> | string
-  toLocationId?: Prisma.UuidFilter<"StockTransfer"> | string
-  productId?: Prisma.UuidFilter<"StockTransfer"> | string
-  variantId?: Prisma.UuidNullableFilter<"StockTransfer"> | string | null
+  tenantId?: Prisma.StringFilter<"StockTransfer"> | string
+  companyId?: Prisma.StringFilter<"StockTransfer"> | string
+  fromLocationId?: Prisma.StringFilter<"StockTransfer"> | string
+  toLocationId?: Prisma.StringFilter<"StockTransfer"> | string
+  productId?: Prisma.StringFilter<"StockTransfer"> | string
+  variantId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   quantity?: Prisma.DecimalFilter<"StockTransfer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockTransferStatusFilter<"StockTransfer"> | $Enums.StockTransferStatus
   dispatchedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
   receivedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"StockTransfer"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
@@ -371,18 +372,18 @@ export type StockTransferScalarWhereWithAggregatesInput = {
   AND?: Prisma.StockTransferScalarWhereWithAggregatesInput | Prisma.StockTransferScalarWhereWithAggregatesInput[]
   OR?: Prisma.StockTransferScalarWhereWithAggregatesInput[]
   NOT?: Prisma.StockTransferScalarWhereWithAggregatesInput | Prisma.StockTransferScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"StockTransfer"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"StockTransfer"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"StockTransfer"> | string
-  fromLocationId?: Prisma.UuidWithAggregatesFilter<"StockTransfer"> | string
-  toLocationId?: Prisma.UuidWithAggregatesFilter<"StockTransfer"> | string
-  productId?: Prisma.UuidWithAggregatesFilter<"StockTransfer"> | string
-  variantId?: Prisma.UuidNullableWithAggregatesFilter<"StockTransfer"> | string | null
+  id?: Prisma.StringWithAggregatesFilter<"StockTransfer"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"StockTransfer"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"StockTransfer"> | string
+  fromLocationId?: Prisma.StringWithAggregatesFilter<"StockTransfer"> | string
+  toLocationId?: Prisma.StringWithAggregatesFilter<"StockTransfer"> | string
+  productId?: Prisma.StringWithAggregatesFilter<"StockTransfer"> | string
+  variantId?: Prisma.StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
   quantity?: Prisma.DecimalWithAggregatesFilter<"StockTransfer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockTransferStatusWithAggregatesFilter<"StockTransfer"> | $Enums.StockTransferStatus
   dispatchedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StockTransfer"> | Date | string | null
   receivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StockTransfer"> | Date | string | null
-  actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"StockTransfer"> | string | null
+  actorUserId?: Prisma.StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StockTransfer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StockTransfer"> | Date | string
 }
@@ -508,6 +509,12 @@ export type StockTransferListRelationFilter = {
 
 export type StockTransferOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type StockTransferOrderByRelevanceInput = {
+  fields: Prisma.StockTransferOrderByRelevanceFieldEnum | Prisma.StockTransferOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type StockTransferCountOrderByAggregateInput = {
@@ -887,18 +894,18 @@ export type StockTransferScalarWhereInput = {
   AND?: Prisma.StockTransferScalarWhereInput | Prisma.StockTransferScalarWhereInput[]
   OR?: Prisma.StockTransferScalarWhereInput[]
   NOT?: Prisma.StockTransferScalarWhereInput | Prisma.StockTransferScalarWhereInput[]
-  id?: Prisma.UuidFilter<"StockTransfer"> | string
-  tenantId?: Prisma.UuidFilter<"StockTransfer"> | string
-  companyId?: Prisma.UuidFilter<"StockTransfer"> | string
-  fromLocationId?: Prisma.UuidFilter<"StockTransfer"> | string
-  toLocationId?: Prisma.UuidFilter<"StockTransfer"> | string
-  productId?: Prisma.UuidFilter<"StockTransfer"> | string
-  variantId?: Prisma.UuidNullableFilter<"StockTransfer"> | string | null
+  id?: Prisma.StringFilter<"StockTransfer"> | string
+  tenantId?: Prisma.StringFilter<"StockTransfer"> | string
+  companyId?: Prisma.StringFilter<"StockTransfer"> | string
+  fromLocationId?: Prisma.StringFilter<"StockTransfer"> | string
+  toLocationId?: Prisma.StringFilter<"StockTransfer"> | string
+  productId?: Prisma.StringFilter<"StockTransfer"> | string
+  variantId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   quantity?: Prisma.DecimalFilter<"StockTransfer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockTransferStatusFilter<"StockTransfer"> | $Enums.StockTransferStatus
   dispatchedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
   receivedAt?: Prisma.DateTimeNullableFilter<"StockTransfer"> | Date | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"StockTransfer"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"StockTransfer"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockTransfer"> | Date | string
 }
@@ -1602,51 +1609,7 @@ export type StockTransferSelect<ExtArgs extends runtime.Types.Extensions.Interna
   variant?: boolean | Prisma.StockTransfer$variantArgs<ExtArgs>
 }, ExtArgs["result"]["stockTransfer"]>
 
-export type StockTransferSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  fromLocationId?: boolean
-  toLocationId?: boolean
-  productId?: boolean
-  variantId?: boolean
-  quantity?: boolean
-  status?: boolean
-  dispatchedAt?: boolean
-  receivedAt?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  fromLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  toLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.StockTransfer$variantArgs<ExtArgs>
-}, ExtArgs["result"]["stockTransfer"]>
 
-export type StockTransferSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  fromLocationId?: boolean
-  toLocationId?: boolean
-  productId?: boolean
-  variantId?: boolean
-  quantity?: boolean
-  status?: boolean
-  dispatchedAt?: boolean
-  receivedAt?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  fromLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  toLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.StockTransfer$variantArgs<ExtArgs>
-}, ExtArgs["result"]["stockTransfer"]>
 
 export type StockTransferSelectScalar = {
   id?: boolean
@@ -1667,22 +1630,6 @@ export type StockTransferSelectScalar = {
 
 export type StockTransferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "fromLocationId" | "toLocationId" | "productId" | "variantId" | "quantity" | "status" | "dispatchedAt" | "receivedAt" | "actorUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["stockTransfer"]>
 export type StockTransferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  fromLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  toLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.StockTransfer$variantArgs<ExtArgs>
-}
-export type StockTransferIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  fromLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  toLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.StockTransfer$variantArgs<ExtArgs>
-}
-export type StockTransferIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   fromLocation?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -1834,30 +1781,6 @@ export interface StockTransferDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends StockTransferCreateManyArgs>(args?: Prisma.SelectSubset<T, StockTransferCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many StockTransfers and returns the data saved in the database.
-   * @param {StockTransferCreateManyAndReturnArgs} args - Arguments to create many StockTransfers.
-   * @example
-   * // Create many StockTransfers
-   * const stockTransfer = await prisma.stockTransfer.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many StockTransfers and only return the `id`
-   * const stockTransferWithIdOnly = await prisma.stockTransfer.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends StockTransferCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, StockTransferCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a StockTransfer.
    * @param {StockTransferDeleteArgs} args - Arguments to delete one StockTransfer.
    * @example
@@ -1920,36 +1843,6 @@ export interface StockTransferDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends StockTransferUpdateManyArgs>(args: Prisma.SelectSubset<T, StockTransferUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more StockTransfers and returns the data updated in the database.
-   * @param {StockTransferUpdateManyAndReturnArgs} args - Arguments to update many StockTransfers.
-   * @example
-   * // Update many StockTransfers
-   * const stockTransfer = await prisma.stockTransfer.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more StockTransfers and only return the `id`
-   * const stockTransferWithIdOnly = await prisma.stockTransfer.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends StockTransferUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, StockTransferUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one StockTransfer.
@@ -2397,29 +2290,6 @@ export type StockTransferCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * StockTransfer createManyAndReturn
- */
-export type StockTransferCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StockTransfer
-   */
-  select?: Prisma.StockTransferSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the StockTransfer
-   */
-  omit?: Prisma.StockTransferOmit<ExtArgs> | null
-  /**
-   * The data used to create many StockTransfers.
-   */
-  data: Prisma.StockTransferCreateManyInput | Prisma.StockTransferCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StockTransferIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * StockTransfer update
  */
 export type StockTransferUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2461,36 +2331,6 @@ export type StockTransferUpdateManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many StockTransfers to update.
    */
   limit?: number
-}
-
-/**
- * StockTransfer updateManyAndReturn
- */
-export type StockTransferUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StockTransfer
-   */
-  select?: Prisma.StockTransferSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the StockTransfer
-   */
-  omit?: Prisma.StockTransferOmit<ExtArgs> | null
-  /**
-   * The data used to update StockTransfers.
-   */
-  data: Prisma.XOR<Prisma.StockTransferUpdateManyMutationInput, Prisma.StockTransferUncheckedUpdateManyInput>
-  /**
-   * Filter which StockTransfers to update
-   */
-  where?: Prisma.StockTransferWhereInput
-  /**
-   * Limit how many StockTransfers to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StockTransferIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

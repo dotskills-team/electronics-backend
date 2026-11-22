@@ -49,6 +49,7 @@ const SALE_SELECT = {
   note: true,
   createdAt: true,
   items: {
+    orderBy: [{ position: 'asc' }, { id: 'asc' }],
     select: {
       id: true,
       productId: true,
@@ -67,6 +68,7 @@ const SALE_SELECT = {
     },
   },
   payments: {
+    orderBy: [{ position: 'asc' }, { id: 'asc' }],
     select: { id: true, method: true, amount: true },
   },
 } satisfies Prisma.SaleSelect;
@@ -99,13 +101,18 @@ export function resolveLineWarranty(
       ? item.warrantyMonths
       : product.warrantyMonths;
   if (!months || months <= 0) {
-    return { warrantyMonths: null, warrantyType: null, warrantyExpiresAt: null };
+    return {
+      warrantyMonths: null,
+      warrantyType: null,
+      warrantyExpiresAt: null,
+    };
   }
   const expiresAt = new Date(soldAt);
   expiresAt.setMonth(expiresAt.getMonth() + months);
   return {
     warrantyMonths: months,
-    warrantyType: item.warrantyType ?? product.warrantyType ?? WarrantyType.WARRANTY,
+    warrantyType:
+      item.warrantyType ?? product.warrantyType ?? WarrantyType.WARRANTY,
     warrantyExpiresAt: expiresAt,
   };
 }
@@ -170,26 +177,6 @@ export class SaleService {
       context,
       dto.locationId,
     );
-
-    // Offline-sync replay guard — a queued offline sale carries a
-    // client-generated idempotencyKey; if this exact sale already made it
-    // to the server (e.g. the device retried after a flaky reconnect, or
-    // the same queued sale got synced twice), return the Sale that already
-    // exists instead of creating a duplicate. A normal, real-time sale
-    // never sends this field and always falls through unchanged.
-    if (dto.idempotencyKey) {
-      const existing = await this.prisma.sale.findFirst({
-        where: {
-          tenantId: context.tenantId,
-          companyId: context.companyId,
-          idempotencyKey: dto.idempotencyKey,
-        },
-        select: SALE_SELECT,
-      });
-      if (existing) {
-        return { success: true, data: existing, warnings: [] };
-      }
-    }
 
     const settings = await this.prisma.companySettings.findUniqueOrThrow({
       where: { companyId: context.companyId },
@@ -351,42 +338,6 @@ export class SaleService {
       };
     });
 
-    // Offline-sync stock check — only for a replayed offline sale
-    // (dto.idempotencyKey set). A normal, real-time sale keeps today's
-    // behavior unchanged: insufficient stock rejects the whole sale
-    // outright, below, via decreaseStock's own ConflictException. A
-    // replayed offline sale instead gets recorded as NEEDS_REVIEW rather
-    // than rejected or forced negative — the cashier already handed the
-    // goods over before the connection came back, so rejecting now would
-    // be meaningless, and forcing stock negative would violate the
-    // non-negotiable rule. Aggregated per product+variant (not per line)
-    // since two lines can target the same product/variant.
-    let needsReview = false;
-    if (dto.idempotencyKey && !settings.allowNegativeStock) {
-      const requiredByKey = new Map<string, Prisma.Decimal>();
-      for (const l of lineItems) {
-        const key = `${l.product.id}:${l.variantId ?? ''}`;
-        const baseQty = l.quantity.times(l.factor);
-        requiredByKey.set(
-          key,
-          (requiredByKey.get(key) ?? new Prisma.Decimal(0)).plus(baseQty),
-        );
-      }
-      for (const [key, requiredQty] of requiredByKey) {
-        const [productId, variantId] = key.split(':');
-        const balance = await this.inventoryService.getBalance(
-          context,
-          productId,
-          dto.locationId,
-          variantId || undefined,
-        );
-        if (new Prisma.Decimal(balance.data.quantity).lessThan(requiredQty)) {
-          needsReview = true;
-          break;
-        }
-      }
-    }
-
     const subtotal = lineItems.reduce(
       (sum, l) => sum.plus(l.quantity.times(l.unitPrice)),
       new Prisma.Decimal(0),
@@ -428,9 +379,6 @@ export class SaleService {
         warnings.push('DUE_LIMIT_EXCEEDED');
       }
     }
-    if (needsReview) {
-      warnings.push('NEEDS_REVIEW_INSUFFICIENT_STOCK');
-    }
 
     // One timestamp for the whole sale, used as the warranty start for
     // every line so all lines of one receipt share the same start date.
@@ -466,8 +414,6 @@ export class SaleService {
             processedByUserId: actor.userId,
             cashDrawerSessionId: openSession?.id ?? null,
             saleNumber,
-            status: needsReview ? SaleStatus.NEEDS_REVIEW : undefined,
-            idempotencyKey: dto.idempotencyKey,
             subtotal,
             itemDiscountTotal,
             saleDiscountAmount,
@@ -475,7 +421,8 @@ export class SaleService {
             totalAmount,
             note: dto.note?.trim(),
             items: {
-              create: lineItems.map((l) => ({
+              create: lineItems.map((l, position) => ({
+                position,
                 productId: l.product.id,
                 variantId: l.variantId,
                 unitId: l.item.unitId,
@@ -490,7 +437,8 @@ export class SaleService {
               })),
             },
             payments: {
-              create: dto.payments.map((p) => ({
+              create: dto.payments.map((p, position) => ({
+                position,
                 method: p.method,
                 amount: p.amount,
               })),
@@ -499,31 +447,25 @@ export class SaleService {
           select: SALE_SELECT,
         });
 
-        // Inventory is deliberately left untouched for a NEEDS_REVIEW sale
-        // — the pre-transaction check above already found it insufficient,
-        // and decrementing anyway (even with allowNegative) would pre-empt
-        // the Owner's manual resolution this status exists for.
-        if (!needsReview) {
-          for (const l of lineItems) {
-            // Conversion boundary — Inventory always operates in the
-            // Product's base unit, regardless of which unit this line was
-            // actually sold in. `baseCostPrice` (not `l.unitCost`, which is
-            // scaled to the line's own entered unit) is the correct
-            // per-base-unit cost for StockMovement.
-            await this.inventoryService.decreaseStock(tx, {
-              tenantId: context.tenantId,
-              companyId: context.companyId,
-              productId: l.product.id,
-              variantId: l.variantId,
-              locationId: dto.locationId,
-              quantity: l.quantity.times(l.factor),
-              movementType: StockMovementType.SALE,
-              referenceId: created.id,
-              actorUserId: actor.userId,
-              unitCost: l.baseCostPrice,
-              allowNegative: settings.allowNegativeStock,
-            });
-          }
+        for (const l of lineItems) {
+          // Conversion boundary — Inventory always operates in the
+          // Product's base unit, regardless of which unit this line was
+          // actually sold in. `baseCostPrice` (not `l.unitCost`, which is
+          // scaled to the line's own entered unit) is the correct
+          // per-base-unit cost for StockMovement.
+          await this.inventoryService.decreaseStock(tx, {
+            tenantId: context.tenantId,
+            companyId: context.companyId,
+            productId: l.product.id,
+            variantId: l.variantId,
+            locationId: dto.locationId,
+            quantity: l.quantity.times(l.factor),
+            movementType: StockMovementType.SALE,
+            referenceId: created.id,
+            actorUserId: actor.userId,
+            unitCost: l.baseCostPrice,
+            allowNegative: settings.allowNegativeStock,
+          });
         }
 
         if (dueAmountThisSale.greaterThan(0) && customer) {
@@ -569,19 +511,6 @@ export class SaleService {
               });
             }
           }
-        }
-
-        if (needsReview) {
-          await this.notificationService.create(tx, context, {
-            type: NotificationType.SALE_NEEDS_REVIEW,
-            relatedEntityType: NotificationRelatedEntityType.SALE,
-            relatedEntityId: created.id,
-            locationId: dto.locationId,
-            metadata: {
-              saleNumber,
-              reason: 'INSUFFICIENT_STOCK_AT_SYNC',
-            },
-          });
         }
 
         await this.createAudit(
@@ -705,161 +634,6 @@ export class SaleService {
   }
 
   /**
-   * Owner/Manager resolves a NEEDS_REVIEW sale (an offline-replayed sale
-   * whose stock check failed at sync time) by re-attempting the stock
-   * decrement now, exactly as create() would have. If stock is still
-   * insufficient, decreaseStock's own ConflictException rolls back the
-   * whole attempt and the sale stays NEEDS_REVIEW untouched — approve()
-   * never forces stock negative, the same non-negotiable rule create()
-   * itself follows. Uses the normal SALE movement type (not a "late" or
-   * "review" variant) since this is simply the originally-intended
-   * decrement, delayed — referenced against the sale's own id, same as
-   * create() would have stamped it.
-   */
-  async approveNeedsReview(
-    context: CompanyContext,
-    id: string,
-    actor: AuthenticatedUser,
-  ) {
-    const before = await this.requireSale(context, id);
-    if (before.status !== SaleStatus.NEEDS_REVIEW) {
-      throw new BadRequestException(
-        `Only a NEEDS_REVIEW sale can be approved (current status: ${before.status})`,
-      );
-    }
-
-    const settings = await this.prisma.companySettings.findUniqueOrThrow({
-      where: { companyId: context.companyId },
-      select: { allowNegativeStock: true },
-    });
-
-    const productIds = [...new Set(before.items.map((item) => item.productId))];
-    const products = await this.prisma.product.findMany({
-      where: {
-        id: { in: productIds },
-        tenantId: context.tenantId,
-        companyId: context.companyId,
-      },
-      select: { id: true, baseUnitId: true },
-    });
-    const productsById = new Map(products.map((p) => [p.id, p]));
-
-    let sale;
-    try {
-      sale = await this.prisma.$transaction(async (tx) => {
-        for (const item of before.items) {
-          const product = productsById.get(item.productId)!;
-          const factor = await this.unitConversionService.resolveFactor(
-            context,
-            product.baseUnitId,
-            item.unitId,
-          );
-          await this.inventoryService.decreaseStock(tx, {
-            tenantId: context.tenantId,
-            companyId: context.companyId,
-            productId: item.productId,
-            variantId: item.variantId ?? undefined,
-            locationId: before.locationId,
-            quantity: item.quantity.times(factor),
-            movementType: StockMovementType.SALE,
-            referenceId: before.id,
-            actorUserId: actor.userId,
-            unitCost: item.unitCost.dividedBy(factor),
-            allowNegative: settings.allowNegativeStock,
-          });
-        }
-
-        const updated = await tx.sale.update({
-          where: { id },
-          data: { status: SaleStatus.COMPLETED },
-          select: SALE_SELECT,
-        });
-
-        await this.createAudit(
-          tx,
-          context,
-          actor.userId,
-          'SALE_NEEDS_REVIEW_APPROVED',
-          updated.id,
-          before,
-          updated,
-        );
-        return updated;
-      });
-    } catch (error) {
-      if (error instanceof ConflictException) {
-        throw new BadRequestException(
-          'INSUFFICIENT_STOCK: stock is still not enough to approve this sale — adjust stock first, or reject the sale instead',
-        );
-      }
-      throw error;
-    }
-
-    return { success: true, data: sale };
-  }
-
-  /**
-   * Owner/Manager rejects a NEEDS_REVIEW sale outright — voids it without
-   * ever touching Inventory (there is nothing to restore: a NEEDS_REVIEW
-   * sale's stock was deliberately never decremented in the first place).
-   * Reverses any DUE portion the same way void() does, since that ledger
-   * entry/balance update already happened unconditionally at create()
-   * time, independent of the stock outcome.
-   */
-  async rejectNeedsReview(
-    context: CompanyContext,
-    id: string,
-    dto: VoidSaleDto,
-    actor: AuthenticatedUser,
-  ) {
-    const before = await this.requireSale(context, id);
-    if (before.status !== SaleStatus.NEEDS_REVIEW) {
-      throw new BadRequestException(
-        `Only a NEEDS_REVIEW sale can be rejected (current status: ${before.status})`,
-      );
-    }
-
-    const dueAmount = before.payments
-      .filter((p) => p.method === SalePaymentMethod.DUE)
-      .reduce((sum, p) => sum.plus(p.amount), new Prisma.Decimal(0));
-
-    const sale = await this.prisma.$transaction(async (tx) => {
-      await this.reverseDueLedgerIfAny(
-        tx,
-        context,
-        before,
-        dueAmount,
-        actor.userId,
-        'Sale rejected — due reversed',
-      );
-
-      const updated = await tx.sale.update({
-        where: { id },
-        data: {
-          status: SaleStatus.VOIDED,
-          voidedAt: new Date(),
-          voidReason: dto.reason.trim(),
-          voidedByUserId: actor.userId,
-        },
-        select: SALE_SELECT,
-      });
-
-      await this.createAudit(
-        tx,
-        context,
-        actor.userId,
-        'SALE_NEEDS_REVIEW_REJECTED',
-        updated.id,
-        before,
-        updated,
-      );
-      return updated;
-    });
-
-    return { success: true, data: sale };
-  }
-
-  /**
    * Mirrors PurchaseOrderService.createReturn(): restores stock
    * (SALE_RETURN_IN), and only touches Customer.dueBalance when a
    * customer is attached (same simplification already accepted for
@@ -924,7 +698,7 @@ export class SaleService {
       // Serialize concurrent returns of the SAME sale: without this two
       // requests could both read "nothing returned yet" and both pass the
       // limits below. The lock is released when this transaction ends.
-      await tx.$queryRaw`SELECT id FROM sales WHERE id = ${id}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM sales WHERE id = ${id} FOR UPDATE`;
 
       await this.assertReturnWithinSale(
         tx,
@@ -984,7 +758,7 @@ export class SaleService {
         // outstanding due is handed back as cash and not tracked on the
         // customer's account. Row is locked so a concurrent sale/payment
         // can't change the balance between this read and the update.
-        await tx.$queryRaw`SELECT id FROM customers WHERE id = ${sale.customerId}::uuid FOR UPDATE`;
+        await tx.$queryRaw`SELECT id FROM customers WHERE id = ${sale.customerId} FOR UPDATE`;
         const customer = await tx.customer.findUniqueOrThrow({
           where: { id: sale.customerId },
           select: { dueBalance: true },
@@ -1176,11 +950,11 @@ export class SaleService {
   }
 
   /**
-   * Shared by void() and rejectNeedsReview() — both are "this sale is no
+   * Used by void() — "this sale is no
    * longer happening" outcomes that must reverse any DUE portion the same
    * way, differing only in whether Inventory also needs restoring (void()
    * does its own stock-restore loop first; a NEEDS_REVIEW sale never had
-   * its stock decremented, so rejectNeedsReview() has nothing to restore).
+   * its stock decremented, so there was nothing to restore).
    */
   private async reverseDueLedgerIfAny(
     tx: Prisma.TransactionClient,
@@ -1217,12 +991,19 @@ export class SaleService {
   ): Promise<string> {
     const yearKey = String(new Date().getFullYear());
 
-    const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
+    // MySQL has no RETURNING: bump the counter (the upsert row-locks it
+    // until this transaction ends), then read the value back in the same
+    // transaction.
+    await tx.$executeRaw`
       INSERT INTO sale_sequences ("tenantId", "companyId", "yearKey", "lastNumber")
-      VALUES (${context.tenantId}::uuid, ${context.companyId}::uuid, ${yearKey}, 1)
-      ON CONFLICT ("tenantId", "companyId", "yearKey")
-      DO UPDATE SET "lastNumber" = sale_sequences."lastNumber" + 1
-      RETURNING "lastNumber"
+      VALUES (${context.tenantId}, ${context.companyId}, ${yearKey}, 1)
+      ON DUPLICATE KEY UPDATE "lastNumber" = "lastNumber" + 1
+    `;
+    const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
+      SELECT "lastNumber" FROM sale_sequences
+      WHERE "tenantId" = ${context.tenantId}
+        AND "companyId" = ${context.companyId}
+        AND "yearKey" = ${yearKey}
     `;
 
     const lastNumber = rows[0]?.lastNumber;

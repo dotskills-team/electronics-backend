@@ -24,7 +24,7 @@
 //   }
 // }
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { createMySqlAdapter } from './mysql-adapter';
 import { PrismaClient } from '../generated/phase-1-prisma/client';
 
 @Injectable()
@@ -39,9 +39,7 @@ export class PrismaService
       throw new Error('DATABASE_URL is missing in .env');
     }
 
-    const adapter = new PrismaPg({
-      connectionString: databaseUrl,
-    });
+    const adapter = createMySqlAdapter(databaseUrl);
 
     super({ adapter });
   }

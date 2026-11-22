@@ -57,9 +57,9 @@ export class PlatformStaffService {
       ...(search
         ? {
             OR: [
-              { employeeCode: { contains: search, mode: 'insensitive' } },
-              { user: { email: { contains: search, mode: 'insensitive' } } },
-              { user: { fullName: { contains: search, mode: 'insensitive' } } },
+              { employeeCode: { contains: search } },
+              { user: { email: { contains: search } } },
+              { user: { fullName: { contains: search } } },
             ],
           }
         : {}),

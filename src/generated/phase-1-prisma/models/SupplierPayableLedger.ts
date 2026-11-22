@@ -246,15 +246,15 @@ export type SupplierPayableLedgerWhereInput = {
   AND?: Prisma.SupplierPayableLedgerWhereInput | Prisma.SupplierPayableLedgerWhereInput[]
   OR?: Prisma.SupplierPayableLedgerWhereInput[]
   NOT?: Prisma.SupplierPayableLedgerWhereInput | Prisma.SupplierPayableLedgerWhereInput[]
-  id?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
-  tenantId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
-  companyId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
-  supplierId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
+  id?: Prisma.StringFilter<"SupplierPayableLedger"> | string
+  tenantId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
+  companyId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
+  supplierId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
   entryType?: Prisma.EnumSupplierLedgerEntryTypeFilter<"SupplierPayableLedger"> | $Enums.SupplierLedgerEntryType
   amount?: Prisma.DecimalFilter<"SupplierPayableLedger"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  referenceId?: Prisma.UuidNullableFilter<"SupplierPayableLedger"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
   note?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"SupplierPayableLedger"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SupplierPayableLedger"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -275,6 +275,7 @@ export type SupplierPayableLedgerOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   company?: Prisma.CompanyOrderByWithRelationInput
   supplier?: Prisma.SupplierOrderByWithRelationInput
+  _relevance?: Prisma.SupplierPayableLedgerOrderByRelevanceInput
 }
 
 export type SupplierPayableLedgerWhereUniqueInput = Prisma.AtLeast<{
@@ -282,14 +283,14 @@ export type SupplierPayableLedgerWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SupplierPayableLedgerWhereInput | Prisma.SupplierPayableLedgerWhereInput[]
   OR?: Prisma.SupplierPayableLedgerWhereInput[]
   NOT?: Prisma.SupplierPayableLedgerWhereInput | Prisma.SupplierPayableLedgerWhereInput[]
-  tenantId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
-  companyId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
-  supplierId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
+  tenantId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
+  companyId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
+  supplierId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
   entryType?: Prisma.EnumSupplierLedgerEntryTypeFilter<"SupplierPayableLedger"> | $Enums.SupplierLedgerEntryType
   amount?: Prisma.DecimalFilter<"SupplierPayableLedger"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  referenceId?: Prisma.UuidNullableFilter<"SupplierPayableLedger"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
   note?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"SupplierPayableLedger"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SupplierPayableLedger"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -318,15 +319,15 @@ export type SupplierPayableLedgerScalarWhereWithAggregatesInput = {
   AND?: Prisma.SupplierPayableLedgerScalarWhereWithAggregatesInput | Prisma.SupplierPayableLedgerScalarWhereWithAggregatesInput[]
   OR?: Prisma.SupplierPayableLedgerScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SupplierPayableLedgerScalarWhereWithAggregatesInput | Prisma.SupplierPayableLedgerScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"SupplierPayableLedger"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"SupplierPayableLedger"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"SupplierPayableLedger"> | string
-  supplierId?: Prisma.UuidWithAggregatesFilter<"SupplierPayableLedger"> | string
+  id?: Prisma.StringWithAggregatesFilter<"SupplierPayableLedger"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"SupplierPayableLedger"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"SupplierPayableLedger"> | string
+  supplierId?: Prisma.StringWithAggregatesFilter<"SupplierPayableLedger"> | string
   entryType?: Prisma.EnumSupplierLedgerEntryTypeWithAggregatesFilter<"SupplierPayableLedger"> | $Enums.SupplierLedgerEntryType
   amount?: Prisma.DecimalWithAggregatesFilter<"SupplierPayableLedger"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  referenceId?: Prisma.UuidNullableWithAggregatesFilter<"SupplierPayableLedger"> | string | null
+  referenceId?: Prisma.StringNullableWithAggregatesFilter<"SupplierPayableLedger"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"SupplierPayableLedger"> | string | null
-  actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"SupplierPayableLedger"> | string | null
+  actorUserId?: Prisma.StringNullableWithAggregatesFilter<"SupplierPayableLedger"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SupplierPayableLedger"> | Date | string
 }
 
@@ -426,6 +427,12 @@ export type SupplierPayableLedgerListRelationFilter = {
 
 export type SupplierPayableLedgerOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SupplierPayableLedgerOrderByRelevanceInput = {
+  fields: Prisma.SupplierPayableLedgerOrderByRelevanceFieldEnum | Prisma.SupplierPayableLedgerOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type SupplierPayableLedgerCountOrderByAggregateInput = {
@@ -659,15 +666,15 @@ export type SupplierPayableLedgerScalarWhereInput = {
   AND?: Prisma.SupplierPayableLedgerScalarWhereInput | Prisma.SupplierPayableLedgerScalarWhereInput[]
   OR?: Prisma.SupplierPayableLedgerScalarWhereInput[]
   NOT?: Prisma.SupplierPayableLedgerScalarWhereInput | Prisma.SupplierPayableLedgerScalarWhereInput[]
-  id?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
-  tenantId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
-  companyId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
-  supplierId?: Prisma.UuidFilter<"SupplierPayableLedger"> | string
+  id?: Prisma.StringFilter<"SupplierPayableLedger"> | string
+  tenantId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
+  companyId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
+  supplierId?: Prisma.StringFilter<"SupplierPayableLedger"> | string
   entryType?: Prisma.EnumSupplierLedgerEntryTypeFilter<"SupplierPayableLedger"> | $Enums.SupplierLedgerEntryType
   amount?: Prisma.DecimalFilter<"SupplierPayableLedger"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  referenceId?: Prisma.UuidNullableFilter<"SupplierPayableLedger"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
   note?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"SupplierPayableLedger"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"SupplierPayableLedger"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SupplierPayableLedger"> | Date | string
 }
 
@@ -933,37 +940,7 @@ export type SupplierPayableLedgerSelect<ExtArgs extends runtime.Types.Extensions
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplierPayableLedger"]>
 
-export type SupplierPayableLedgerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  supplierId?: boolean
-  entryType?: boolean
-  amount?: boolean
-  referenceId?: boolean
-  note?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["supplierPayableLedger"]>
 
-export type SupplierPayableLedgerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  supplierId?: boolean
-  entryType?: boolean
-  amount?: boolean
-  referenceId?: boolean
-  note?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["supplierPayableLedger"]>
 
 export type SupplierPayableLedgerSelectScalar = {
   id?: boolean
@@ -980,16 +957,6 @@ export type SupplierPayableLedgerSelectScalar = {
 
 export type SupplierPayableLedgerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "supplierId" | "entryType" | "amount" | "referenceId" | "note" | "actorUserId" | "createdAt", ExtArgs["result"]["supplierPayableLedger"]>
 export type SupplierPayableLedgerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
-}
-export type SupplierPayableLedgerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
-}
-export type SupplierPayableLedgerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
@@ -1131,30 +1098,6 @@ export interface SupplierPayableLedgerDelegate<ExtArgs extends runtime.Types.Ext
   createMany<T extends SupplierPayableLedgerCreateManyArgs>(args?: Prisma.SelectSubset<T, SupplierPayableLedgerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many SupplierPayableLedgers and returns the data saved in the database.
-   * @param {SupplierPayableLedgerCreateManyAndReturnArgs} args - Arguments to create many SupplierPayableLedgers.
-   * @example
-   * // Create many SupplierPayableLedgers
-   * const supplierPayableLedger = await prisma.supplierPayableLedger.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many SupplierPayableLedgers and only return the `id`
-   * const supplierPayableLedgerWithIdOnly = await prisma.supplierPayableLedger.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends SupplierPayableLedgerCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SupplierPayableLedgerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayableLedgerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a SupplierPayableLedger.
    * @param {SupplierPayableLedgerDeleteArgs} args - Arguments to delete one SupplierPayableLedger.
    * @example
@@ -1217,36 +1160,6 @@ export interface SupplierPayableLedgerDelegate<ExtArgs extends runtime.Types.Ext
    * 
    */
   updateMany<T extends SupplierPayableLedgerUpdateManyArgs>(args: Prisma.SelectSubset<T, SupplierPayableLedgerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more SupplierPayableLedgers and returns the data updated in the database.
-   * @param {SupplierPayableLedgerUpdateManyAndReturnArgs} args - Arguments to update many SupplierPayableLedgers.
-   * @example
-   * // Update many SupplierPayableLedgers
-   * const supplierPayableLedger = await prisma.supplierPayableLedger.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more SupplierPayableLedgers and only return the `id`
-   * const supplierPayableLedgerWithIdOnly = await prisma.supplierPayableLedger.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends SupplierPayableLedgerUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SupplierPayableLedgerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayableLedgerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one SupplierPayableLedger.
@@ -1687,29 +1600,6 @@ export type SupplierPayableLedgerCreateManyArgs<ExtArgs extends runtime.Types.Ex
 }
 
 /**
- * SupplierPayableLedger createManyAndReturn
- */
-export type SupplierPayableLedgerCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SupplierPayableLedger
-   */
-  select?: Prisma.SupplierPayableLedgerSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the SupplierPayableLedger
-   */
-  omit?: Prisma.SupplierPayableLedgerOmit<ExtArgs> | null
-  /**
-   * The data used to create many SupplierPayableLedgers.
-   */
-  data: Prisma.SupplierPayableLedgerCreateManyInput | Prisma.SupplierPayableLedgerCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SupplierPayableLedgerIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * SupplierPayableLedger update
  */
 export type SupplierPayableLedgerUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1751,36 +1641,6 @@ export type SupplierPayableLedgerUpdateManyArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many SupplierPayableLedgers to update.
    */
   limit?: number
-}
-
-/**
- * SupplierPayableLedger updateManyAndReturn
- */
-export type SupplierPayableLedgerUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SupplierPayableLedger
-   */
-  select?: Prisma.SupplierPayableLedgerSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the SupplierPayableLedger
-   */
-  omit?: Prisma.SupplierPayableLedgerOmit<ExtArgs> | null
-  /**
-   * The data used to update SupplierPayableLedgers.
-   */
-  data: Prisma.XOR<Prisma.SupplierPayableLedgerUpdateManyMutationInput, Prisma.SupplierPayableLedgerUncheckedUpdateManyInput>
-  /**
-   * Filter which SupplierPayableLedgers to update
-   */
-  where?: Prisma.SupplierPayableLedgerWhereInput
-  /**
-   * Limit how many SupplierPayableLedgers to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SupplierPayableLedgerIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

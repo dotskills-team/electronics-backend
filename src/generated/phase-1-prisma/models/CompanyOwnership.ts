@@ -198,14 +198,14 @@ export type CompanyOwnershipWhereInput = {
   AND?: Prisma.CompanyOwnershipWhereInput | Prisma.CompanyOwnershipWhereInput[]
   OR?: Prisma.CompanyOwnershipWhereInput[]
   NOT?: Prisma.CompanyOwnershipWhereInput | Prisma.CompanyOwnershipWhereInput[]
-  id?: Prisma.UuidFilter<"CompanyOwnership"> | string
-  tenantId?: Prisma.UuidFilter<"CompanyOwnership"> | string
-  companyId?: Prisma.UuidFilter<"CompanyOwnership"> | string
-  companyMemberId?: Prisma.UuidFilter<"CompanyOwnership"> | string
+  id?: Prisma.StringFilter<"CompanyOwnership"> | string
+  tenantId?: Prisma.StringFilter<"CompanyOwnership"> | string
+  companyId?: Prisma.StringFilter<"CompanyOwnership"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyOwnership"> | string
   isPrimary?: Prisma.BoolFilter<"CompanyOwnership"> | boolean
   startedAt?: Prisma.DateTimeFilter<"CompanyOwnership"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"CompanyOwnership"> | Date | string | null
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyOwnership"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyOwnership"> | string | null
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   companyMember?: Prisma.XOR<Prisma.CompanyMemberScalarRelationFilter, Prisma.CompanyMemberWhereInput>
@@ -225,6 +225,7 @@ export type CompanyOwnershipOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   companyMember?: Prisma.CompanyMemberOrderByWithRelationInput
   assignedBy?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.CompanyOwnershipOrderByRelevanceInput
 }
 
 export type CompanyOwnershipWhereUniqueInput = Prisma.AtLeast<{
@@ -232,13 +233,13 @@ export type CompanyOwnershipWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CompanyOwnershipWhereInput | Prisma.CompanyOwnershipWhereInput[]
   OR?: Prisma.CompanyOwnershipWhereInput[]
   NOT?: Prisma.CompanyOwnershipWhereInput | Prisma.CompanyOwnershipWhereInput[]
-  tenantId?: Prisma.UuidFilter<"CompanyOwnership"> | string
-  companyId?: Prisma.UuidFilter<"CompanyOwnership"> | string
-  companyMemberId?: Prisma.UuidFilter<"CompanyOwnership"> | string
+  tenantId?: Prisma.StringFilter<"CompanyOwnership"> | string
+  companyId?: Prisma.StringFilter<"CompanyOwnership"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyOwnership"> | string
   isPrimary?: Prisma.BoolFilter<"CompanyOwnership"> | boolean
   startedAt?: Prisma.DateTimeFilter<"CompanyOwnership"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"CompanyOwnership"> | Date | string | null
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyOwnership"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyOwnership"> | string | null
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   companyMember?: Prisma.XOR<Prisma.CompanyMemberScalarRelationFilter, Prisma.CompanyMemberWhereInput>
@@ -263,14 +264,14 @@ export type CompanyOwnershipScalarWhereWithAggregatesInput = {
   AND?: Prisma.CompanyOwnershipScalarWhereWithAggregatesInput | Prisma.CompanyOwnershipScalarWhereWithAggregatesInput[]
   OR?: Prisma.CompanyOwnershipScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CompanyOwnershipScalarWhereWithAggregatesInput | Prisma.CompanyOwnershipScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"CompanyOwnership"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"CompanyOwnership"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"CompanyOwnership"> | string
-  companyMemberId?: Prisma.UuidWithAggregatesFilter<"CompanyOwnership"> | string
+  id?: Prisma.StringWithAggregatesFilter<"CompanyOwnership"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"CompanyOwnership"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"CompanyOwnership"> | string
+  companyMemberId?: Prisma.StringWithAggregatesFilter<"CompanyOwnership"> | string
   isPrimary?: Prisma.BoolWithAggregatesFilter<"CompanyOwnership"> | boolean
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"CompanyOwnership"> | Date | string
   endedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CompanyOwnership"> | Date | string | null
-  assignedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"CompanyOwnership"> | string | null
+  assignedByUserId?: Prisma.StringNullableWithAggregatesFilter<"CompanyOwnership"> | string | null
 }
 
 export type CompanyOwnershipCreateInput = {
@@ -354,6 +355,12 @@ export type CompanyOwnershipListRelationFilter = {
 
 export type CompanyOwnershipOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CompanyOwnershipOrderByRelevanceInput = {
+  fields: Prisma.CompanyOwnershipOrderByRelevanceFieldEnum | Prisma.CompanyOwnershipOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CompanyOwnershipCountOrderByAggregateInput = {
@@ -607,14 +614,14 @@ export type CompanyOwnershipScalarWhereInput = {
   AND?: Prisma.CompanyOwnershipScalarWhereInput | Prisma.CompanyOwnershipScalarWhereInput[]
   OR?: Prisma.CompanyOwnershipScalarWhereInput[]
   NOT?: Prisma.CompanyOwnershipScalarWhereInput | Prisma.CompanyOwnershipScalarWhereInput[]
-  id?: Prisma.UuidFilter<"CompanyOwnership"> | string
-  tenantId?: Prisma.UuidFilter<"CompanyOwnership"> | string
-  companyId?: Prisma.UuidFilter<"CompanyOwnership"> | string
-  companyMemberId?: Prisma.UuidFilter<"CompanyOwnership"> | string
+  id?: Prisma.StringFilter<"CompanyOwnership"> | string
+  tenantId?: Prisma.StringFilter<"CompanyOwnership"> | string
+  companyId?: Prisma.StringFilter<"CompanyOwnership"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyOwnership"> | string
   isPrimary?: Prisma.BoolFilter<"CompanyOwnership"> | boolean
   startedAt?: Prisma.DateTimeFilter<"CompanyOwnership"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"CompanyOwnership"> | Date | string | null
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyOwnership"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyOwnership"> | string | null
 }
 
 export type CompanyOwnershipCreateWithoutTenantInput = {
@@ -932,35 +939,7 @@ export type CompanyOwnershipSelect<ExtArgs extends runtime.Types.Extensions.Inte
   assignedBy?: boolean | Prisma.CompanyOwnership$assignedByArgs<ExtArgs>
 }, ExtArgs["result"]["companyOwnership"]>
 
-export type CompanyOwnershipSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  companyMemberId?: boolean
-  isPrimary?: boolean
-  startedAt?: boolean
-  endedAt?: boolean
-  assignedByUserId?: boolean
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.CompanyOwnership$assignedByArgs<ExtArgs>
-}, ExtArgs["result"]["companyOwnership"]>
 
-export type CompanyOwnershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  companyMemberId?: boolean
-  isPrimary?: boolean
-  startedAt?: boolean
-  endedAt?: boolean
-  assignedByUserId?: boolean
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.CompanyOwnership$assignedByArgs<ExtArgs>
-}, ExtArgs["result"]["companyOwnership"]>
 
 export type CompanyOwnershipSelectScalar = {
   id?: boolean
@@ -975,18 +954,6 @@ export type CompanyOwnershipSelectScalar = {
 
 export type CompanyOwnershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "companyMemberId" | "isPrimary" | "startedAt" | "endedAt" | "assignedByUserId", ExtArgs["result"]["companyOwnership"]>
 export type CompanyOwnershipInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.CompanyOwnership$assignedByArgs<ExtArgs>
-}
-export type CompanyOwnershipIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.CompanyOwnership$assignedByArgs<ExtArgs>
-}
-export type CompanyOwnershipIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
@@ -1128,30 +1095,6 @@ export interface CompanyOwnershipDelegate<ExtArgs extends runtime.Types.Extensio
   createMany<T extends CompanyOwnershipCreateManyArgs>(args?: Prisma.SelectSubset<T, CompanyOwnershipCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many CompanyOwnerships and returns the data saved in the database.
-   * @param {CompanyOwnershipCreateManyAndReturnArgs} args - Arguments to create many CompanyOwnerships.
-   * @example
-   * // Create many CompanyOwnerships
-   * const companyOwnership = await prisma.companyOwnership.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many CompanyOwnerships and only return the `id`
-   * const companyOwnershipWithIdOnly = await prisma.companyOwnership.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CompanyOwnershipCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CompanyOwnershipCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyOwnershipPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a CompanyOwnership.
    * @param {CompanyOwnershipDeleteArgs} args - Arguments to delete one CompanyOwnership.
    * @example
@@ -1214,36 +1157,6 @@ export interface CompanyOwnershipDelegate<ExtArgs extends runtime.Types.Extensio
    * 
    */
   updateMany<T extends CompanyOwnershipUpdateManyArgs>(args: Prisma.SelectSubset<T, CompanyOwnershipUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more CompanyOwnerships and returns the data updated in the database.
-   * @param {CompanyOwnershipUpdateManyAndReturnArgs} args - Arguments to update many CompanyOwnerships.
-   * @example
-   * // Update many CompanyOwnerships
-   * const companyOwnership = await prisma.companyOwnership.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more CompanyOwnerships and only return the `id`
-   * const companyOwnershipWithIdOnly = await prisma.companyOwnership.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CompanyOwnershipUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CompanyOwnershipUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyOwnershipPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CompanyOwnership.
@@ -1683,29 +1596,6 @@ export type CompanyOwnershipCreateManyArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
- * CompanyOwnership createManyAndReturn
- */
-export type CompanyOwnershipCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyOwnership
-   */
-  select?: Prisma.CompanyOwnershipSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyOwnership
-   */
-  omit?: Prisma.CompanyOwnershipOmit<ExtArgs> | null
-  /**
-   * The data used to create many CompanyOwnerships.
-   */
-  data: Prisma.CompanyOwnershipCreateManyInput | Prisma.CompanyOwnershipCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyOwnershipIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * CompanyOwnership update
  */
 export type CompanyOwnershipUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1747,36 +1637,6 @@ export type CompanyOwnershipUpdateManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many CompanyOwnerships to update.
    */
   limit?: number
-}
-
-/**
- * CompanyOwnership updateManyAndReturn
- */
-export type CompanyOwnershipUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyOwnership
-   */
-  select?: Prisma.CompanyOwnershipSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyOwnership
-   */
-  omit?: Prisma.CompanyOwnershipOmit<ExtArgs> | null
-  /**
-   * The data used to update CompanyOwnerships.
-   */
-  data: Prisma.XOR<Prisma.CompanyOwnershipUpdateManyMutationInput, Prisma.CompanyOwnershipUncheckedUpdateManyInput>
-  /**
-   * Filter which CompanyOwnerships to update
-   */
-  where?: Prisma.CompanyOwnershipWhereInput
-  /**
-   * Limit how many CompanyOwnerships to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyOwnershipIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

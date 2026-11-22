@@ -239,14 +239,14 @@ export type PurchaseReturnWhereInput = {
   AND?: Prisma.PurchaseReturnWhereInput | Prisma.PurchaseReturnWhereInput[]
   OR?: Prisma.PurchaseReturnWhereInput[]
   NOT?: Prisma.PurchaseReturnWhereInput | Prisma.PurchaseReturnWhereInput[]
-  id?: Prisma.UuidFilter<"PurchaseReturn"> | string
-  tenantId?: Prisma.UuidFilter<"PurchaseReturn"> | string
-  companyId?: Prisma.UuidFilter<"PurchaseReturn"> | string
-  purchaseOrderId?: Prisma.UuidFilter<"PurchaseReturn"> | string
+  id?: Prisma.StringFilter<"PurchaseReturn"> | string
+  tenantId?: Prisma.StringFilter<"PurchaseReturn"> | string
+  companyId?: Prisma.StringFilter<"PurchaseReturn"> | string
+  purchaseOrderId?: Prisma.StringFilter<"PurchaseReturn"> | string
   reason?: Prisma.StringFilter<"PurchaseReturn"> | string
   refundAmount?: Prisma.DecimalFilter<"PurchaseReturn"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   returnDate?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
-  actorUserId?: Prisma.UuidNullableFilter<"PurchaseReturn"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"PurchaseReturn"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -266,6 +266,7 @@ export type PurchaseReturnOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   company?: Prisma.CompanyOrderByWithRelationInput
   purchaseOrder?: Prisma.PurchaseOrderOrderByWithRelationInput
+  _relevance?: Prisma.PurchaseReturnOrderByRelevanceInput
 }
 
 export type PurchaseReturnWhereUniqueInput = Prisma.AtLeast<{
@@ -273,13 +274,13 @@ export type PurchaseReturnWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PurchaseReturnWhereInput | Prisma.PurchaseReturnWhereInput[]
   OR?: Prisma.PurchaseReturnWhereInput[]
   NOT?: Prisma.PurchaseReturnWhereInput | Prisma.PurchaseReturnWhereInput[]
-  tenantId?: Prisma.UuidFilter<"PurchaseReturn"> | string
-  companyId?: Prisma.UuidFilter<"PurchaseReturn"> | string
-  purchaseOrderId?: Prisma.UuidFilter<"PurchaseReturn"> | string
+  tenantId?: Prisma.StringFilter<"PurchaseReturn"> | string
+  companyId?: Prisma.StringFilter<"PurchaseReturn"> | string
+  purchaseOrderId?: Prisma.StringFilter<"PurchaseReturn"> | string
   reason?: Prisma.StringFilter<"PurchaseReturn"> | string
   refundAmount?: Prisma.DecimalFilter<"PurchaseReturn"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   returnDate?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
-  actorUserId?: Prisma.UuidNullableFilter<"PurchaseReturn"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"PurchaseReturn"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -307,14 +308,14 @@ export type PurchaseReturnScalarWhereWithAggregatesInput = {
   AND?: Prisma.PurchaseReturnScalarWhereWithAggregatesInput | Prisma.PurchaseReturnScalarWhereWithAggregatesInput[]
   OR?: Prisma.PurchaseReturnScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PurchaseReturnScalarWhereWithAggregatesInput | Prisma.PurchaseReturnScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"PurchaseReturn"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"PurchaseReturn"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"PurchaseReturn"> | string
-  purchaseOrderId?: Prisma.UuidWithAggregatesFilter<"PurchaseReturn"> | string
+  id?: Prisma.StringWithAggregatesFilter<"PurchaseReturn"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"PurchaseReturn"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"PurchaseReturn"> | string
+  purchaseOrderId?: Prisma.StringWithAggregatesFilter<"PurchaseReturn"> | string
   reason?: Prisma.StringWithAggregatesFilter<"PurchaseReturn"> | string
   refundAmount?: Prisma.DecimalWithAggregatesFilter<"PurchaseReturn"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   returnDate?: Prisma.DateTimeWithAggregatesFilter<"PurchaseReturn"> | Date | string
-  actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"PurchaseReturn"> | string | null
+  actorUserId?: Prisma.StringNullableWithAggregatesFilter<"PurchaseReturn"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PurchaseReturn"> | Date | string
 }
 
@@ -407,6 +408,12 @@ export type PurchaseReturnListRelationFilter = {
 
 export type PurchaseReturnOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PurchaseReturnOrderByRelevanceInput = {
+  fields: Prisma.PurchaseReturnOrderByRelevanceFieldEnum | Prisma.PurchaseReturnOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PurchaseReturnCountOrderByAggregateInput = {
@@ -631,14 +638,14 @@ export type PurchaseReturnScalarWhereInput = {
   AND?: Prisma.PurchaseReturnScalarWhereInput | Prisma.PurchaseReturnScalarWhereInput[]
   OR?: Prisma.PurchaseReturnScalarWhereInput[]
   NOT?: Prisma.PurchaseReturnScalarWhereInput | Prisma.PurchaseReturnScalarWhereInput[]
-  id?: Prisma.UuidFilter<"PurchaseReturn"> | string
-  tenantId?: Prisma.UuidFilter<"PurchaseReturn"> | string
-  companyId?: Prisma.UuidFilter<"PurchaseReturn"> | string
-  purchaseOrderId?: Prisma.UuidFilter<"PurchaseReturn"> | string
+  id?: Prisma.StringFilter<"PurchaseReturn"> | string
+  tenantId?: Prisma.StringFilter<"PurchaseReturn"> | string
+  companyId?: Prisma.StringFilter<"PurchaseReturn"> | string
+  purchaseOrderId?: Prisma.StringFilter<"PurchaseReturn"> | string
   reason?: Prisma.StringFilter<"PurchaseReturn"> | string
   refundAmount?: Prisma.DecimalFilter<"PurchaseReturn"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   returnDate?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
-  actorUserId?: Prisma.UuidNullableFilter<"PurchaseReturn"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"PurchaseReturn"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PurchaseReturn"> | Date | string
 }
 
@@ -887,35 +894,7 @@ export type PurchaseReturnSelect<ExtArgs extends runtime.Types.Extensions.Intern
   purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseReturn"]>
 
-export type PurchaseReturnSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  purchaseOrderId?: boolean
-  reason?: boolean
-  refundAmount?: boolean
-  returnDate?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["purchaseReturn"]>
 
-export type PurchaseReturnSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  purchaseOrderId?: boolean
-  reason?: boolean
-  refundAmount?: boolean
-  returnDate?: boolean
-  actorUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["purchaseReturn"]>
 
 export type PurchaseReturnSelectScalar = {
   id?: boolean
@@ -931,16 +910,6 @@ export type PurchaseReturnSelectScalar = {
 
 export type PurchaseReturnOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "purchaseOrderId" | "reason" | "refundAmount" | "returnDate" | "actorUserId" | "createdAt", ExtArgs["result"]["purchaseReturn"]>
 export type PurchaseReturnInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
-}
-export type PurchaseReturnIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
-}
-export type PurchaseReturnIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
@@ -1081,30 +1050,6 @@ export interface PurchaseReturnDelegate<ExtArgs extends runtime.Types.Extensions
   createMany<T extends PurchaseReturnCreateManyArgs>(args?: Prisma.SelectSubset<T, PurchaseReturnCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PurchaseReturns and returns the data saved in the database.
-   * @param {PurchaseReturnCreateManyAndReturnArgs} args - Arguments to create many PurchaseReturns.
-   * @example
-   * // Create many PurchaseReturns
-   * const purchaseReturn = await prisma.purchaseReturn.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PurchaseReturns and only return the `id`
-   * const purchaseReturnWithIdOnly = await prisma.purchaseReturn.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PurchaseReturnCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PurchaseReturnCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PurchaseReturn.
    * @param {PurchaseReturnDeleteArgs} args - Arguments to delete one PurchaseReturn.
    * @example
@@ -1167,36 +1112,6 @@ export interface PurchaseReturnDelegate<ExtArgs extends runtime.Types.Extensions
    * 
    */
   updateMany<T extends PurchaseReturnUpdateManyArgs>(args: Prisma.SelectSubset<T, PurchaseReturnUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PurchaseReturns and returns the data updated in the database.
-   * @param {PurchaseReturnUpdateManyAndReturnArgs} args - Arguments to update many PurchaseReturns.
-   * @example
-   * // Update many PurchaseReturns
-   * const purchaseReturn = await prisma.purchaseReturn.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PurchaseReturns and only return the `id`
-   * const purchaseReturnWithIdOnly = await prisma.purchaseReturn.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PurchaseReturnUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PurchaseReturnUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReturnPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PurchaseReturn.
@@ -1636,29 +1551,6 @@ export type PurchaseReturnCreateManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
- * PurchaseReturn createManyAndReturn
- */
-export type PurchaseReturnCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PurchaseReturn
-   */
-  select?: Prisma.PurchaseReturnSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PurchaseReturn
-   */
-  omit?: Prisma.PurchaseReturnOmit<ExtArgs> | null
-  /**
-   * The data used to create many PurchaseReturns.
-   */
-  data: Prisma.PurchaseReturnCreateManyInput | Prisma.PurchaseReturnCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PurchaseReturnIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PurchaseReturn update
  */
 export type PurchaseReturnUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1700,36 +1592,6 @@ export type PurchaseReturnUpdateManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many PurchaseReturns to update.
    */
   limit?: number
-}
-
-/**
- * PurchaseReturn updateManyAndReturn
- */
-export type PurchaseReturnUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PurchaseReturn
-   */
-  select?: Prisma.PurchaseReturnSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PurchaseReturn
-   */
-  omit?: Prisma.PurchaseReturnOmit<ExtArgs> | null
-  /**
-   * The data used to update PurchaseReturns.
-   */
-  data: Prisma.XOR<Prisma.PurchaseReturnUpdateManyMutationInput, Prisma.PurchaseReturnUncheckedUpdateManyInput>
-  /**
-   * Filter which PurchaseReturns to update
-   */
-  where?: Prisma.PurchaseReturnWhereInput
-  /**
-   * Limit how many PurchaseReturns to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PurchaseReturnIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

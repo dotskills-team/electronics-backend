@@ -7,6 +7,7 @@ import {
 import type { Request } from 'express';
 
 import { SubscriptionStatus } from '../../generated/phase-1-prisma/enums';
+import { isSingleCompanyMode } from '../../config/single-company-mode';
 import { PrismaService } from '../../prisma/prisma.service';
 import type { AuthenticatedUser } from '../types/authenticated-user.type';
 import type { CompanyContext } from '../types/company-context.type';
@@ -42,6 +43,11 @@ export class SubscriptionStatusGuard implements CanActivate {
       throw new ForbiddenException(
         'Company context is required before subscription status can be checked.',
       );
+    }
+
+    // One-company installation: there is no plan to buy or renew, so never block.
+    if (isSingleCompanyMode()) {
+      return true;
     }
 
     const subscription = await this.prisma.subscription.findFirst({

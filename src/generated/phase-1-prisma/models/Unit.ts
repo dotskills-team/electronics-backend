@@ -246,10 +246,10 @@ export type UnitWhereInput = {
   AND?: Prisma.UnitWhereInput | Prisma.UnitWhereInput[]
   OR?: Prisma.UnitWhereInput[]
   NOT?: Prisma.UnitWhereInput | Prisma.UnitWhereInput[]
-  id?: Prisma.UuidFilter<"Unit"> | string
-  tenantId?: Prisma.UuidFilter<"Unit"> | string
-  companyId?: Prisma.UuidFilter<"Unit"> | string
-  baseUnitId?: Prisma.UuidNullableFilter<"Unit"> | string | null
+  id?: Prisma.StringFilter<"Unit"> | string
+  tenantId?: Prisma.StringFilter<"Unit"> | string
+  companyId?: Prisma.StringFilter<"Unit"> | string
+  baseUnitId?: Prisma.StringNullableFilter<"Unit"> | string | null
   name?: Prisma.StringFilter<"Unit"> | string
   code?: Prisma.StringFilter<"Unit"> | string
   conversionFactor?: Prisma.DecimalFilter<"Unit"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -283,6 +283,7 @@ export type UnitOrderByWithRelationInput = {
   products?: Prisma.ProductOrderByRelationAggregateInput
   purchaseOrderItems?: Prisma.PurchaseOrderItemOrderByRelationAggregateInput
   saleItems?: Prisma.SaleItemOrderByRelationAggregateInput
+  _relevance?: Prisma.UnitOrderByRelevanceInput
 }
 
 export type UnitWhereUniqueInput = Prisma.AtLeast<{
@@ -291,9 +292,9 @@ export type UnitWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UnitWhereInput | Prisma.UnitWhereInput[]
   OR?: Prisma.UnitWhereInput[]
   NOT?: Prisma.UnitWhereInput | Prisma.UnitWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Unit"> | string
-  companyId?: Prisma.UuidFilter<"Unit"> | string
-  baseUnitId?: Prisma.UuidNullableFilter<"Unit"> | string | null
+  tenantId?: Prisma.StringFilter<"Unit"> | string
+  companyId?: Prisma.StringFilter<"Unit"> | string
+  baseUnitId?: Prisma.StringNullableFilter<"Unit"> | string | null
   name?: Prisma.StringFilter<"Unit"> | string
   code?: Prisma.StringFilter<"Unit"> | string
   conversionFactor?: Prisma.DecimalFilter<"Unit"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -331,10 +332,10 @@ export type UnitScalarWhereWithAggregatesInput = {
   AND?: Prisma.UnitScalarWhereWithAggregatesInput | Prisma.UnitScalarWhereWithAggregatesInput[]
   OR?: Prisma.UnitScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UnitScalarWhereWithAggregatesInput | Prisma.UnitScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Unit"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Unit"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"Unit"> | string
-  baseUnitId?: Prisma.UuidNullableWithAggregatesFilter<"Unit"> | string | null
+  id?: Prisma.StringWithAggregatesFilter<"Unit"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Unit"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"Unit"> | string
+  baseUnitId?: Prisma.StringNullableWithAggregatesFilter<"Unit"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"Unit"> | string
   code?: Prisma.StringWithAggregatesFilter<"Unit"> | string
   conversionFactor?: Prisma.DecimalWithAggregatesFilter<"Unit"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -460,6 +461,12 @@ export type UnitOrderByRelationAggregateInput = {
 export type UnitNullableScalarRelationFilter = {
   is?: Prisma.UnitWhereInput | null
   isNot?: Prisma.UnitWhereInput | null
+}
+
+export type UnitOrderByRelevanceInput = {
+  fields: Prisma.UnitOrderByRelevanceFieldEnum | Prisma.UnitOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type UnitTenantIdCompanyIdCodeCompoundUniqueInput = {
@@ -774,10 +781,10 @@ export type UnitScalarWhereInput = {
   AND?: Prisma.UnitScalarWhereInput | Prisma.UnitScalarWhereInput[]
   OR?: Prisma.UnitScalarWhereInput[]
   NOT?: Prisma.UnitScalarWhereInput | Prisma.UnitScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Unit"> | string
-  tenantId?: Prisma.UuidFilter<"Unit"> | string
-  companyId?: Prisma.UuidFilter<"Unit"> | string
-  baseUnitId?: Prisma.UuidNullableFilter<"Unit"> | string | null
+  id?: Prisma.StringFilter<"Unit"> | string
+  tenantId?: Prisma.StringFilter<"Unit"> | string
+  companyId?: Prisma.StringFilter<"Unit"> | string
+  baseUnitId?: Prisma.StringNullableFilter<"Unit"> | string | null
   name?: Prisma.StringFilter<"Unit"> | string
   code?: Prisma.StringFilter<"Unit"> | string
   conversionFactor?: Prisma.DecimalFilter<"Unit"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1469,37 +1476,7 @@ export type UnitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   _count?: boolean | Prisma.UnitCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["unit"]>
 
-export type UnitSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  baseUnitId?: boolean
-  name?: boolean
-  code?: boolean
-  conversionFactor?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  baseUnit?: boolean | Prisma.Unit$baseUnitArgs<ExtArgs>
-}, ExtArgs["result"]["unit"]>
 
-export type UnitSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  baseUnitId?: boolean
-  name?: boolean
-  code?: boolean
-  conversionFactor?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  baseUnit?: boolean | Prisma.Unit$baseUnitArgs<ExtArgs>
-}, ExtArgs["result"]["unit"]>
 
 export type UnitSelectScalar = {
   id?: boolean
@@ -1524,16 +1501,6 @@ export type UnitInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   purchaseOrderItems?: boolean | Prisma.Unit$purchaseOrderItemsArgs<ExtArgs>
   saleItems?: boolean | Prisma.Unit$saleItemsArgs<ExtArgs>
   _count?: boolean | Prisma.UnitCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type UnitIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  baseUnit?: boolean | Prisma.Unit$baseUnitArgs<ExtArgs>
-}
-export type UnitIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  baseUnit?: boolean | Prisma.Unit$baseUnitArgs<ExtArgs>
 }
 
 export type $UnitPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1676,30 +1643,6 @@ export interface UnitDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
   createMany<T extends UnitCreateManyArgs>(args?: Prisma.SelectSubset<T, UnitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Units and returns the data saved in the database.
-   * @param {UnitCreateManyAndReturnArgs} args - Arguments to create many Units.
-   * @example
-   * // Create many Units
-   * const unit = await prisma.unit.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Units and only return the `id`
-   * const unitWithIdOnly = await prisma.unit.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends UnitCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, UnitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Unit.
    * @param {UnitDeleteArgs} args - Arguments to delete one Unit.
    * @example
@@ -1762,36 +1705,6 @@ export interface UnitDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * 
    */
   updateMany<T extends UnitUpdateManyArgs>(args: Prisma.SelectSubset<T, UnitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Units and returns the data updated in the database.
-   * @param {UnitUpdateManyAndReturnArgs} args - Arguments to update many Units.
-   * @example
-   * // Update many Units
-   * const unit = await prisma.unit.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Units and only return the `id`
-   * const unitWithIdOnly = await prisma.unit.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends UnitUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, UnitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Unit.
@@ -2236,29 +2149,6 @@ export type UnitCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Unit createManyAndReturn
- */
-export type UnitCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Unit
-   */
-  select?: Prisma.UnitSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Unit
-   */
-  omit?: Prisma.UnitOmit<ExtArgs> | null
-  /**
-   * The data used to create many Units.
-   */
-  data: Prisma.UnitCreateManyInput | Prisma.UnitCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UnitIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Unit update
  */
 export type UnitUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2300,36 +2190,6 @@ export type UnitUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Units to update.
    */
   limit?: number
-}
-
-/**
- * Unit updateManyAndReturn
- */
-export type UnitUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Unit
-   */
-  select?: Prisma.UnitSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Unit
-   */
-  omit?: Prisma.UnitOmit<ExtArgs> | null
-  /**
-   * The data used to update Units.
-   */
-  data: Prisma.XOR<Prisma.UnitUpdateManyMutationInput, Prisma.UnitUncheckedUpdateManyInput>
-  /**
-   * Filter which Units to update
-   */
-  where?: Prisma.UnitWhereInput
-  /**
-   * Limit how many Units to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UnitIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

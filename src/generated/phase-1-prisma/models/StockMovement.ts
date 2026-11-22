@@ -289,19 +289,19 @@ export type StockMovementWhereInput = {
   AND?: Prisma.StockMovementWhereInput | Prisma.StockMovementWhereInput[]
   OR?: Prisma.StockMovementWhereInput[]
   NOT?: Prisma.StockMovementWhereInput | Prisma.StockMovementWhereInput[]
-  id?: Prisma.UuidFilter<"StockMovement"> | string
-  tenantId?: Prisma.UuidFilter<"StockMovement"> | string
-  companyId?: Prisma.UuidFilter<"StockMovement"> | string
-  productId?: Prisma.UuidFilter<"StockMovement"> | string
-  variantId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
-  locationId?: Prisma.UuidFilter<"StockMovement"> | string
+  id?: Prisma.StringFilter<"StockMovement"> | string
+  tenantId?: Prisma.StringFilter<"StockMovement"> | string
+  companyId?: Prisma.StringFilter<"StockMovement"> | string
+  productId?: Prisma.StringFilter<"StockMovement"> | string
+  variantId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
+  locationId?: Prisma.StringFilter<"StockMovement"> | string
   movementType?: Prisma.EnumStockMovementTypeFilter<"StockMovement"> | $Enums.StockMovementType
   changeQty?: Prisma.DecimalFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalNullableFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.EnumStockAdjustmentReasonNullableFilter<"StockMovement"> | $Enums.StockAdjustmentReason | null
-  referenceId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
   note?: Prisma.StringNullableFilter<"StockMovement"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockMovement"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
@@ -332,6 +332,7 @@ export type StockMovementOrderByWithRelationInput = {
   product?: Prisma.ProductOrderByWithRelationInput
   variant?: Prisma.ProductVariantOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
+  _relevance?: Prisma.StockMovementOrderByRelevanceInput
 }
 
 export type StockMovementWhereUniqueInput = Prisma.AtLeast<{
@@ -339,18 +340,18 @@ export type StockMovementWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.StockMovementWhereInput | Prisma.StockMovementWhereInput[]
   OR?: Prisma.StockMovementWhereInput[]
   NOT?: Prisma.StockMovementWhereInput | Prisma.StockMovementWhereInput[]
-  tenantId?: Prisma.UuidFilter<"StockMovement"> | string
-  companyId?: Prisma.UuidFilter<"StockMovement"> | string
-  productId?: Prisma.UuidFilter<"StockMovement"> | string
-  variantId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
-  locationId?: Prisma.UuidFilter<"StockMovement"> | string
+  tenantId?: Prisma.StringFilter<"StockMovement"> | string
+  companyId?: Prisma.StringFilter<"StockMovement"> | string
+  productId?: Prisma.StringFilter<"StockMovement"> | string
+  variantId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
+  locationId?: Prisma.StringFilter<"StockMovement"> | string
   movementType?: Prisma.EnumStockMovementTypeFilter<"StockMovement"> | $Enums.StockMovementType
   changeQty?: Prisma.DecimalFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalNullableFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.EnumStockAdjustmentReasonNullableFilter<"StockMovement"> | $Enums.StockAdjustmentReason | null
-  referenceId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
   note?: Prisma.StringNullableFilter<"StockMovement"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockMovement"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
@@ -387,19 +388,19 @@ export type StockMovementScalarWhereWithAggregatesInput = {
   AND?: Prisma.StockMovementScalarWhereWithAggregatesInput | Prisma.StockMovementScalarWhereWithAggregatesInput[]
   OR?: Prisma.StockMovementScalarWhereWithAggregatesInput[]
   NOT?: Prisma.StockMovementScalarWhereWithAggregatesInput | Prisma.StockMovementScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"StockMovement"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"StockMovement"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"StockMovement"> | string
-  productId?: Prisma.UuidWithAggregatesFilter<"StockMovement"> | string
-  variantId?: Prisma.UuidNullableWithAggregatesFilter<"StockMovement"> | string | null
-  locationId?: Prisma.UuidWithAggregatesFilter<"StockMovement"> | string
+  id?: Prisma.StringWithAggregatesFilter<"StockMovement"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"StockMovement"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"StockMovement"> | string
+  productId?: Prisma.StringWithAggregatesFilter<"StockMovement"> | string
+  variantId?: Prisma.StringNullableWithAggregatesFilter<"StockMovement"> | string | null
+  locationId?: Prisma.StringWithAggregatesFilter<"StockMovement"> | string
   movementType?: Prisma.EnumStockMovementTypeWithAggregatesFilter<"StockMovement"> | $Enums.StockMovementType
   changeQty?: Prisma.DecimalWithAggregatesFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalWithAggregatesFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalNullableWithAggregatesFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.EnumStockAdjustmentReasonNullableWithAggregatesFilter<"StockMovement"> | $Enums.StockAdjustmentReason | null
-  referenceId?: Prisma.UuidNullableWithAggregatesFilter<"StockMovement"> | string | null
-  actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"StockMovement"> | string | null
+  referenceId?: Prisma.StringNullableWithAggregatesFilter<"StockMovement"> | string | null
+  actorUserId?: Prisma.StringNullableWithAggregatesFilter<"StockMovement"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"StockMovement"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StockMovement"> | Date | string
 }
@@ -533,6 +534,12 @@ export type StockMovementListRelationFilter = {
 
 export type StockMovementOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type StockMovementOrderByRelevanceInput = {
+  fields: Prisma.StockMovementOrderByRelevanceFieldEnum | Prisma.StockMovementOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type StockMovementCountOrderByAggregateInput = {
@@ -891,19 +898,19 @@ export type StockMovementScalarWhereInput = {
   AND?: Prisma.StockMovementScalarWhereInput | Prisma.StockMovementScalarWhereInput[]
   OR?: Prisma.StockMovementScalarWhereInput[]
   NOT?: Prisma.StockMovementScalarWhereInput | Prisma.StockMovementScalarWhereInput[]
-  id?: Prisma.UuidFilter<"StockMovement"> | string
-  tenantId?: Prisma.UuidFilter<"StockMovement"> | string
-  companyId?: Prisma.UuidFilter<"StockMovement"> | string
-  productId?: Prisma.UuidFilter<"StockMovement"> | string
-  variantId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
-  locationId?: Prisma.UuidFilter<"StockMovement"> | string
+  id?: Prisma.StringFilter<"StockMovement"> | string
+  tenantId?: Prisma.StringFilter<"StockMovement"> | string
+  companyId?: Prisma.StringFilter<"StockMovement"> | string
+  productId?: Prisma.StringFilter<"StockMovement"> | string
+  variantId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
+  locationId?: Prisma.StringFilter<"StockMovement"> | string
   movementType?: Prisma.EnumStockMovementTypeFilter<"StockMovement"> | $Enums.StockMovementType
   changeQty?: Prisma.DecimalFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalNullableFilter<"StockMovement"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.EnumStockAdjustmentReasonNullableFilter<"StockMovement"> | $Enums.StockAdjustmentReason | null
-  referenceId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"StockMovement"> | string | null
+  referenceId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"StockMovement"> | string | null
   note?: Prisma.StringNullableFilter<"StockMovement"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockMovement"> | Date | string
 }
@@ -1513,51 +1520,7 @@ export type StockMovementSelect<ExtArgs extends runtime.Types.Extensions.Interna
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockMovement"]>
 
-export type StockMovementSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  productId?: boolean
-  variantId?: boolean
-  locationId?: boolean
-  movementType?: boolean
-  changeQty?: boolean
-  balanceAfter?: boolean
-  unitCost?: boolean
-  reason?: boolean
-  referenceId?: boolean
-  actorUserId?: boolean
-  note?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.StockMovement$variantArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["stockMovement"]>
 
-export type StockMovementSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  productId?: boolean
-  variantId?: boolean
-  locationId?: boolean
-  movementType?: boolean
-  changeQty?: boolean
-  balanceAfter?: boolean
-  unitCost?: boolean
-  reason?: boolean
-  referenceId?: boolean
-  actorUserId?: boolean
-  note?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.StockMovement$variantArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["stockMovement"]>
 
 export type StockMovementSelectScalar = {
   id?: boolean
@@ -1579,20 +1542,6 @@ export type StockMovementSelectScalar = {
 
 export type StockMovementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "productId" | "variantId" | "locationId" | "movementType" | "changeQty" | "balanceAfter" | "unitCost" | "reason" | "referenceId" | "actorUserId" | "note" | "createdAt", ExtArgs["result"]["stockMovement"]>
 export type StockMovementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.StockMovement$variantArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}
-export type StockMovementIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-  variant?: boolean | Prisma.StockMovement$variantArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}
-export type StockMovementIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -1621,7 +1570,8 @@ export type $StockMovementPayload<ExtArgs extends runtime.Types.Extensions.Inter
     balanceAfter: runtime.Decimal
     unitCost: runtime.Decimal | null
     /**
-     * * Only ever populated for ADJUSTMENT-type rows — null for every other movement type.
+     * *
+     *    * Only ever populated for ADJUSTMENT-type rows — null for every other movement type.
      */
     reason: $Enums.StockAdjustmentReason | null
     referenceId: string | null
@@ -1746,30 +1696,6 @@ export interface StockMovementDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends StockMovementCreateManyArgs>(args?: Prisma.SelectSubset<T, StockMovementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many StockMovements and returns the data saved in the database.
-   * @param {StockMovementCreateManyAndReturnArgs} args - Arguments to create many StockMovements.
-   * @example
-   * // Create many StockMovements
-   * const stockMovement = await prisma.stockMovement.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many StockMovements and only return the `id`
-   * const stockMovementWithIdOnly = await prisma.stockMovement.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends StockMovementCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, StockMovementCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a StockMovement.
    * @param {StockMovementDeleteArgs} args - Arguments to delete one StockMovement.
    * @example
@@ -1832,36 +1758,6 @@ export interface StockMovementDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends StockMovementUpdateManyArgs>(args: Prisma.SelectSubset<T, StockMovementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more StockMovements and returns the data updated in the database.
-   * @param {StockMovementUpdateManyAndReturnArgs} args - Arguments to update many StockMovements.
-   * @example
-   * // Update many StockMovements
-   * const stockMovement = await prisma.stockMovement.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more StockMovements and only return the `id`
-   * const stockMovementWithIdOnly = await prisma.stockMovement.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends StockMovementUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, StockMovementUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one StockMovement.
@@ -2309,29 +2205,6 @@ export type StockMovementCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * StockMovement createManyAndReturn
- */
-export type StockMovementCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StockMovement
-   */
-  select?: Prisma.StockMovementSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the StockMovement
-   */
-  omit?: Prisma.StockMovementOmit<ExtArgs> | null
-  /**
-   * The data used to create many StockMovements.
-   */
-  data: Prisma.StockMovementCreateManyInput | Prisma.StockMovementCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StockMovementIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * StockMovement update
  */
 export type StockMovementUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2373,36 +2246,6 @@ export type StockMovementUpdateManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many StockMovements to update.
    */
   limit?: number
-}
-
-/**
- * StockMovement updateManyAndReturn
- */
-export type StockMovementUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StockMovement
-   */
-  select?: Prisma.StockMovementSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the StockMovement
-   */
-  omit?: Prisma.StockMovementOmit<ExtArgs> | null
-  /**
-   * The data used to update StockMovements.
-   */
-  data: Prisma.XOR<Prisma.StockMovementUpdateManyMutationInput, Prisma.StockMovementUncheckedUpdateManyInput>
-  /**
-   * Filter which StockMovements to update
-   */
-  where?: Prisma.StockMovementWhereInput
-  /**
-   * Limit how many StockMovements to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StockMovementIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -180,8 +180,8 @@ export type PlanFeatureWhereInput = {
   AND?: Prisma.PlanFeatureWhereInput | Prisma.PlanFeatureWhereInput[]
   OR?: Prisma.PlanFeatureWhereInput[]
   NOT?: Prisma.PlanFeatureWhereInput | Prisma.PlanFeatureWhereInput[]
-  planId?: Prisma.UuidFilter<"PlanFeature"> | string
-  featureId?: Prisma.UuidFilter<"PlanFeature"> | string
+  planId?: Prisma.StringFilter<"PlanFeature"> | string
+  featureId?: Prisma.StringFilter<"PlanFeature"> | string
   enabled?: Prisma.BoolFilter<"PlanFeature"> | boolean
   limits?: Prisma.JsonNullableFilter<"PlanFeature">
   createdAt?: Prisma.DateTimeFilter<"PlanFeature"> | Date | string
@@ -199,6 +199,7 @@ export type PlanFeatureOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   plan?: Prisma.PlanOrderByWithRelationInput
   feature?: Prisma.FeatureOrderByWithRelationInput
+  _relevance?: Prisma.PlanFeatureOrderByRelevanceInput
 }
 
 export type PlanFeatureWhereUniqueInput = Prisma.AtLeast<{
@@ -206,8 +207,8 @@ export type PlanFeatureWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PlanFeatureWhereInput | Prisma.PlanFeatureWhereInput[]
   OR?: Prisma.PlanFeatureWhereInput[]
   NOT?: Prisma.PlanFeatureWhereInput | Prisma.PlanFeatureWhereInput[]
-  planId?: Prisma.UuidFilter<"PlanFeature"> | string
-  featureId?: Prisma.UuidFilter<"PlanFeature"> | string
+  planId?: Prisma.StringFilter<"PlanFeature"> | string
+  featureId?: Prisma.StringFilter<"PlanFeature"> | string
   enabled?: Prisma.BoolFilter<"PlanFeature"> | boolean
   limits?: Prisma.JsonNullableFilter<"PlanFeature">
   createdAt?: Prisma.DateTimeFilter<"PlanFeature"> | Date | string
@@ -232,8 +233,8 @@ export type PlanFeatureScalarWhereWithAggregatesInput = {
   AND?: Prisma.PlanFeatureScalarWhereWithAggregatesInput | Prisma.PlanFeatureScalarWhereWithAggregatesInput[]
   OR?: Prisma.PlanFeatureScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PlanFeatureScalarWhereWithAggregatesInput | Prisma.PlanFeatureScalarWhereWithAggregatesInput[]
-  planId?: Prisma.UuidWithAggregatesFilter<"PlanFeature"> | string
-  featureId?: Prisma.UuidWithAggregatesFilter<"PlanFeature"> | string
+  planId?: Prisma.StringWithAggregatesFilter<"PlanFeature"> | string
+  featureId?: Prisma.StringWithAggregatesFilter<"PlanFeature"> | string
   enabled?: Prisma.BoolWithAggregatesFilter<"PlanFeature"> | boolean
   limits?: Prisma.JsonNullableWithAggregatesFilter<"PlanFeature">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PlanFeature"> | Date | string
@@ -309,6 +310,12 @@ export type PlanFeatureListRelationFilter = {
 
 export type PlanFeatureOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PlanFeatureOrderByRelevanceInput = {
+  fields: Prisma.PlanFeatureOrderByRelevanceFieldEnum | Prisma.PlanFeatureOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PlanFeaturePlanIdFeatureIdCompoundUniqueInput = {
@@ -471,8 +478,8 @@ export type PlanFeatureScalarWhereInput = {
   AND?: Prisma.PlanFeatureScalarWhereInput | Prisma.PlanFeatureScalarWhereInput[]
   OR?: Prisma.PlanFeatureScalarWhereInput[]
   NOT?: Prisma.PlanFeatureScalarWhereInput | Prisma.PlanFeatureScalarWhereInput[]
-  planId?: Prisma.UuidFilter<"PlanFeature"> | string
-  featureId?: Prisma.UuidFilter<"PlanFeature"> | string
+  planId?: Prisma.StringFilter<"PlanFeature"> | string
+  featureId?: Prisma.StringFilter<"PlanFeature"> | string
   enabled?: Prisma.BoolFilter<"PlanFeature"> | boolean
   limits?: Prisma.JsonNullableFilter<"PlanFeature">
   createdAt?: Prisma.DateTimeFilter<"PlanFeature"> | Date | string
@@ -598,27 +605,7 @@ export type PlanFeatureSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   feature?: boolean | Prisma.FeatureDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["planFeature"]>
 
-export type PlanFeatureSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  planId?: boolean
-  featureId?: boolean
-  enabled?: boolean
-  limits?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-  feature?: boolean | Prisma.FeatureDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["planFeature"]>
 
-export type PlanFeatureSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  planId?: boolean
-  featureId?: boolean
-  enabled?: boolean
-  limits?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-  feature?: boolean | Prisma.FeatureDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["planFeature"]>
 
 export type PlanFeatureSelectScalar = {
   planId?: boolean
@@ -631,14 +618,6 @@ export type PlanFeatureSelectScalar = {
 
 export type PlanFeatureOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"planId" | "featureId" | "enabled" | "limits" | "createdAt" | "updatedAt", ExtArgs["result"]["planFeature"]>
 export type PlanFeatureInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-  feature?: boolean | Prisma.FeatureDefaultArgs<ExtArgs>
-}
-export type PlanFeatureIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-  feature?: boolean | Prisma.FeatureDefaultArgs<ExtArgs>
-}
-export type PlanFeatureIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
   feature?: boolean | Prisma.FeatureDefaultArgs<ExtArgs>
 }
@@ -774,30 +753,6 @@ export interface PlanFeatureDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends PlanFeatureCreateManyArgs>(args?: Prisma.SelectSubset<T, PlanFeatureCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PlanFeatures and returns the data saved in the database.
-   * @param {PlanFeatureCreateManyAndReturnArgs} args - Arguments to create many PlanFeatures.
-   * @example
-   * // Create many PlanFeatures
-   * const planFeature = await prisma.planFeature.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PlanFeatures and only return the `planId`
-   * const planFeatureWithPlanIdOnly = await prisma.planFeature.createManyAndReturn({
-   *   select: { planId: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PlanFeatureCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PlanFeatureCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanFeaturePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PlanFeature.
    * @param {PlanFeatureDeleteArgs} args - Arguments to delete one PlanFeature.
    * @example
@@ -860,36 +815,6 @@ export interface PlanFeatureDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends PlanFeatureUpdateManyArgs>(args: Prisma.SelectSubset<T, PlanFeatureUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PlanFeatures and returns the data updated in the database.
-   * @param {PlanFeatureUpdateManyAndReturnArgs} args - Arguments to update many PlanFeatures.
-   * @example
-   * // Update many PlanFeatures
-   * const planFeature = await prisma.planFeature.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PlanFeatures and only return the `planId`
-   * const planFeatureWithPlanIdOnly = await prisma.planFeature.updateManyAndReturn({
-   *   select: { planId: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PlanFeatureUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PlanFeatureUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanFeaturePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PlanFeature.
@@ -1325,29 +1250,6 @@ export type PlanFeatureCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * PlanFeature createManyAndReturn
- */
-export type PlanFeatureCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlanFeature
-   */
-  select?: Prisma.PlanFeatureSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlanFeature
-   */
-  omit?: Prisma.PlanFeatureOmit<ExtArgs> | null
-  /**
-   * The data used to create many PlanFeatures.
-   */
-  data: Prisma.PlanFeatureCreateManyInput | Prisma.PlanFeatureCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlanFeatureIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PlanFeature update
  */
 export type PlanFeatureUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1389,36 +1291,6 @@ export type PlanFeatureUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many PlanFeatures to update.
    */
   limit?: number
-}
-
-/**
- * PlanFeature updateManyAndReturn
- */
-export type PlanFeatureUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlanFeature
-   */
-  select?: Prisma.PlanFeatureSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlanFeature
-   */
-  omit?: Prisma.PlanFeatureOmit<ExtArgs> | null
-  /**
-   * The data used to update PlanFeatures.
-   */
-  data: Prisma.XOR<Prisma.PlanFeatureUpdateManyMutationInput, Prisma.PlanFeatureUncheckedUpdateManyInput>
-  /**
-   * Filter which PlanFeatures to update
-   */
-  where?: Prisma.PlanFeatureWhereInput
-  /**
-   * Limit how many PlanFeatures to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlanFeatureIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

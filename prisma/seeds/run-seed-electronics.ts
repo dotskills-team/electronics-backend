@@ -6,7 +6,7 @@
  */
 import 'dotenv/config';
 
-import { PrismaPg } from '@prisma/adapter-pg';
+import { createMySqlAdapter } from '../../src/prisma/mysql-adapter';
 
 import { PrismaClient } from '../../src/generated/phase-1-prisma/client';
 import { readElectronicsSeedConfig, seedElectronicsCompany } from './seed-electronics-company';
@@ -14,7 +14,7 @@ import { readElectronicsSeedConfig, seedElectronicsCompany } from './seed-electr
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error('DATABASE_URL is missing');
 
-const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: databaseUrl }) });
+const prisma = new PrismaClient({ adapter: createMySqlAdapter(databaseUrl) });
 
 async function main() {
   // Running this command is an explicit request, so the opt-in flag is not required here.

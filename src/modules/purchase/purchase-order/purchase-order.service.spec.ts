@@ -49,6 +49,8 @@ describe('PurchaseOrderService', () => {
     supplier: { update: jest.fn(), findUnique: jest.fn() },
     auditLog: { create: jest.fn() },
     $queryRaw: jest.fn(),
+    // the sequence counter is bumped with an upsert, then read back
+    $executeRaw: jest.fn().mockResolvedValue(1),
   };
 
   const mockPrisma = {

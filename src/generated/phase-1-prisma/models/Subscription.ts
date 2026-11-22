@@ -278,10 +278,10 @@ export type SubscriptionWhereInput = {
   AND?: Prisma.SubscriptionWhereInput | Prisma.SubscriptionWhereInput[]
   OR?: Prisma.SubscriptionWhereInput[]
   NOT?: Prisma.SubscriptionWhereInput | Prisma.SubscriptionWhereInput[]
-  id?: Prisma.UuidFilter<"Subscription"> | string
-  tenantId?: Prisma.UuidFilter<"Subscription"> | string
-  companyId?: Prisma.UuidNullableFilter<"Subscription"> | string | null
-  planId?: Prisma.UuidFilter<"Subscription"> | string
+  id?: Prisma.StringFilter<"Subscription"> | string
+  tenantId?: Prisma.StringFilter<"Subscription"> | string
+  companyId?: Prisma.StringNullableFilter<"Subscription"> | string | null
+  planId?: Prisma.StringFilter<"Subscription"> | string
   status?: Prisma.EnumSubscriptionStatusFilter<"Subscription"> | $Enums.SubscriptionStatus
   billingCycle?: Prisma.EnumBillingCycleFilter<"Subscription"> | $Enums.BillingCycle
   startsAt?: Prisma.DateTimeFilter<"Subscription"> | Date | string
@@ -335,6 +335,7 @@ export type SubscriptionOrderByWithRelationInput = {
   billings?: Prisma.BillingOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
+  _relevance?: Prisma.SubscriptionOrderByRelevanceInput
 }
 
 export type SubscriptionWhereUniqueInput = Prisma.AtLeast<{
@@ -342,9 +343,9 @@ export type SubscriptionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SubscriptionWhereInput | Prisma.SubscriptionWhereInput[]
   OR?: Prisma.SubscriptionWhereInput[]
   NOT?: Prisma.SubscriptionWhereInput | Prisma.SubscriptionWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Subscription"> | string
-  companyId?: Prisma.UuidNullableFilter<"Subscription"> | string | null
-  planId?: Prisma.UuidFilter<"Subscription"> | string
+  tenantId?: Prisma.StringFilter<"Subscription"> | string
+  companyId?: Prisma.StringNullableFilter<"Subscription"> | string | null
+  planId?: Prisma.StringFilter<"Subscription"> | string
   status?: Prisma.EnumSubscriptionStatusFilter<"Subscription"> | $Enums.SubscriptionStatus
   billingCycle?: Prisma.EnumBillingCycleFilter<"Subscription"> | $Enums.BillingCycle
   startsAt?: Prisma.DateTimeFilter<"Subscription"> | Date | string
@@ -400,10 +401,10 @@ export type SubscriptionScalarWhereWithAggregatesInput = {
   AND?: Prisma.SubscriptionScalarWhereWithAggregatesInput | Prisma.SubscriptionScalarWhereWithAggregatesInput[]
   OR?: Prisma.SubscriptionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SubscriptionScalarWhereWithAggregatesInput | Prisma.SubscriptionScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Subscription"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Subscription"> | string
-  companyId?: Prisma.UuidNullableWithAggregatesFilter<"Subscription"> | string | null
-  planId?: Prisma.UuidWithAggregatesFilter<"Subscription"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Subscription"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Subscription"> | string
+  companyId?: Prisma.StringNullableWithAggregatesFilter<"Subscription"> | string | null
+  planId?: Prisma.StringWithAggregatesFilter<"Subscription"> | string
   status?: Prisma.EnumSubscriptionStatusWithAggregatesFilter<"Subscription"> | $Enums.SubscriptionStatus
   billingCycle?: Prisma.EnumBillingCycleWithAggregatesFilter<"Subscription"> | $Enums.BillingCycle
   startsAt?: Prisma.DateTimeWithAggregatesFilter<"Subscription"> | Date | string
@@ -604,6 +605,12 @@ export type SubscriptionListRelationFilter = {
 
 export type SubscriptionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SubscriptionOrderByRelevanceInput = {
+  fields: Prisma.SubscriptionOrderByRelevanceFieldEnum | Prisma.SubscriptionOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type SubscriptionCountOrderByAggregateInput = {
@@ -946,10 +953,10 @@ export type SubscriptionScalarWhereInput = {
   AND?: Prisma.SubscriptionScalarWhereInput | Prisma.SubscriptionScalarWhereInput[]
   OR?: Prisma.SubscriptionScalarWhereInput[]
   NOT?: Prisma.SubscriptionScalarWhereInput | Prisma.SubscriptionScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Subscription"> | string
-  tenantId?: Prisma.UuidFilter<"Subscription"> | string
-  companyId?: Prisma.UuidNullableFilter<"Subscription"> | string | null
-  planId?: Prisma.UuidFilter<"Subscription"> | string
+  id?: Prisma.StringFilter<"Subscription"> | string
+  tenantId?: Prisma.StringFilter<"Subscription"> | string
+  companyId?: Prisma.StringNullableFilter<"Subscription"> | string | null
+  planId?: Prisma.StringFilter<"Subscription"> | string
   status?: Prisma.EnumSubscriptionStatusFilter<"Subscription"> | $Enums.SubscriptionStatus
   billingCycle?: Prisma.EnumBillingCycleFilter<"Subscription"> | $Enums.BillingCycle
   startsAt?: Prisma.DateTimeFilter<"Subscription"> | Date | string
@@ -1981,57 +1988,7 @@ export type SubscriptionSelect<ExtArgs extends runtime.Types.Extensions.Internal
   _count?: boolean | Prisma.SubscriptionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subscription"]>
 
-export type SubscriptionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  planId?: boolean
-  status?: boolean
-  billingCycle?: boolean
-  startsAt?: boolean
-  trialEndsAt?: boolean
-  currentPeriodStart?: boolean
-  currentPeriodEnd?: boolean
-  graceEndsAt?: boolean
-  cancelledAt?: boolean
-  autoRenew?: boolean
-  priceSnapshot?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  suspendedAt?: boolean
-  pastDueEndsAt?: boolean
-  suspensionExpiresAt?: boolean
-  isComplimentary?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Subscription$companyArgs<ExtArgs>
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["subscription"]>
 
-export type SubscriptionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  planId?: boolean
-  status?: boolean
-  billingCycle?: boolean
-  startsAt?: boolean
-  trialEndsAt?: boolean
-  currentPeriodStart?: boolean
-  currentPeriodEnd?: boolean
-  graceEndsAt?: boolean
-  cancelledAt?: boolean
-  autoRenew?: boolean
-  priceSnapshot?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  suspendedAt?: boolean
-  pastDueEndsAt?: boolean
-  suspensionExpiresAt?: boolean
-  isComplimentary?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Subscription$companyArgs<ExtArgs>
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["subscription"]>
 
 export type SubscriptionSelectScalar = {
   id?: boolean
@@ -2066,16 +2023,6 @@ export type SubscriptionInclude<ExtArgs extends runtime.Types.Extensions.Interna
   invoices?: boolean | Prisma.Subscription$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Subscription$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.SubscriptionCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type SubscriptionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Subscription$companyArgs<ExtArgs>
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-}
-export type SubscriptionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Subscription$companyArgs<ExtArgs>
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }
 
 export type $SubscriptionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2228,30 +2175,6 @@ export interface SubscriptionDelegate<ExtArgs extends runtime.Types.Extensions.I
   createMany<T extends SubscriptionCreateManyArgs>(args?: Prisma.SelectSubset<T, SubscriptionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Subscriptions and returns the data saved in the database.
-   * @param {SubscriptionCreateManyAndReturnArgs} args - Arguments to create many Subscriptions.
-   * @example
-   * // Create many Subscriptions
-   * const subscription = await prisma.subscription.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Subscriptions and only return the `id`
-   * const subscriptionWithIdOnly = await prisma.subscription.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends SubscriptionCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SubscriptionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Subscription.
    * @param {SubscriptionDeleteArgs} args - Arguments to delete one Subscription.
    * @example
@@ -2314,36 +2237,6 @@ export interface SubscriptionDelegate<ExtArgs extends runtime.Types.Extensions.I
    * 
    */
   updateMany<T extends SubscriptionUpdateManyArgs>(args: Prisma.SelectSubset<T, SubscriptionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Subscriptions and returns the data updated in the database.
-   * @param {SubscriptionUpdateManyAndReturnArgs} args - Arguments to update many Subscriptions.
-   * @example
-   * // Update many Subscriptions
-   * const subscription = await prisma.subscription.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Subscriptions and only return the `id`
-   * const subscriptionWithIdOnly = await prisma.subscription.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends SubscriptionUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SubscriptionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Subscription.
@@ -2798,29 +2691,6 @@ export type SubscriptionCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * Subscription createManyAndReturn
- */
-export type SubscriptionCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Subscription
-   */
-  select?: Prisma.SubscriptionSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Subscription
-   */
-  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
-  /**
-   * The data used to create many Subscriptions.
-   */
-  data: Prisma.SubscriptionCreateManyInput | Prisma.SubscriptionCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SubscriptionIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Subscription update
  */
 export type SubscriptionUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2862,36 +2732,6 @@ export type SubscriptionUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many Subscriptions to update.
    */
   limit?: number
-}
-
-/**
- * Subscription updateManyAndReturn
- */
-export type SubscriptionUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Subscription
-   */
-  select?: Prisma.SubscriptionSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Subscription
-   */
-  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
-  /**
-   * The data used to update Subscriptions.
-   */
-  data: Prisma.XOR<Prisma.SubscriptionUpdateManyMutationInput, Prisma.SubscriptionUncheckedUpdateManyInput>
-  /**
-   * Filter which Subscriptions to update
-   */
-  where?: Prisma.SubscriptionWhereInput
-  /**
-   * Limit how many Subscriptions to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SubscriptionIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

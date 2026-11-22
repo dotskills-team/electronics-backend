@@ -212,7 +212,7 @@ export type TenantWhereInput = {
   AND?: Prisma.TenantWhereInput | Prisma.TenantWhereInput[]
   OR?: Prisma.TenantWhereInput[]
   NOT?: Prisma.TenantWhereInput | Prisma.TenantWhereInput[]
-  id?: Prisma.UuidFilter<"Tenant"> | string
+  id?: Prisma.StringFilter<"Tenant"> | string
   code?: Prisma.StringFilter<"Tenant"> | string
   name?: Prisma.StringFilter<"Tenant"> | string
   slug?: Prisma.StringFilter<"Tenant"> | string
@@ -301,6 +301,7 @@ export type TenantOrderByWithRelationInput = {
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   variantAttributes?: Prisma.VariantAttributeOrderByRelationAggregateInput
   productVariants?: Prisma.ProductVariantOrderByRelationAggregateInput
+  _relevance?: Prisma.TenantOrderByRelevanceInput
 }
 
 export type TenantWhereUniqueInput = Prisma.AtLeast<{
@@ -372,7 +373,7 @@ export type TenantScalarWhereWithAggregatesInput = {
   AND?: Prisma.TenantScalarWhereWithAggregatesInput | Prisma.TenantScalarWhereWithAggregatesInput[]
   OR?: Prisma.TenantScalarWhereWithAggregatesInput[]
   NOT?: Prisma.TenantScalarWhereWithAggregatesInput | Prisma.TenantScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Tenant"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Tenant"> | string
   code?: Prisma.StringWithAggregatesFilter<"Tenant"> | string
   name?: Prisma.StringWithAggregatesFilter<"Tenant"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Tenant"> | string
@@ -605,6 +606,12 @@ export type TenantUncheckedUpdateManyInput = {
   suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TenantOrderByRelevanceInput = {
+  fields: Prisma.TenantOrderByRelevanceFieldEnum | Prisma.TenantOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type TenantCountOrderByAggregateInput = {
@@ -7960,31 +7967,7 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenant"]>
 
-export type TenantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  code?: boolean
-  name?: boolean
-  slug?: boolean
-  status?: boolean
-  trialEndsAt?: boolean
-  activatedAt?: boolean
-  suspendedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["tenant"]>
 
-export type TenantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  code?: boolean
-  name?: boolean
-  slug?: boolean
-  status?: boolean
-  trialEndsAt?: boolean
-  activatedAt?: boolean
-  suspendedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["tenant"]>
 
 export type TenantSelectScalar = {
   id?: boolean
@@ -8036,8 +8019,6 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   productVariants?: boolean | Prisma.Tenant$productVariantsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type TenantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type TenantIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Tenant"
@@ -8205,30 +8186,6 @@ export interface TenantDelegate<ExtArgs extends runtime.Types.Extensions.Interna
   createMany<T extends TenantCreateManyArgs>(args?: Prisma.SelectSubset<T, TenantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Tenants and returns the data saved in the database.
-   * @param {TenantCreateManyAndReturnArgs} args - Arguments to create many Tenants.
-   * @example
-   * // Create many Tenants
-   * const tenant = await prisma.tenant.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Tenants and only return the `id`
-   * const tenantWithIdOnly = await prisma.tenant.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends TenantCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, TenantCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Tenant.
    * @param {TenantDeleteArgs} args - Arguments to delete one Tenant.
    * @example
@@ -8291,36 +8248,6 @@ export interface TenantDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * 
    */
   updateMany<T extends TenantUpdateManyArgs>(args: Prisma.SelectSubset<T, TenantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Tenants and returns the data updated in the database.
-   * @param {TenantUpdateManyAndReturnArgs} args - Arguments to update many Tenants.
-   * @example
-   * // Update many Tenants
-   * const tenant = await prisma.tenant.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Tenants and only return the `id`
-   * const tenantWithIdOnly = await prisma.tenant.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends TenantUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, TenantUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Tenant.
@@ -8791,25 +8718,6 @@ export type TenantCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
- * Tenant createManyAndReturn
- */
-export type TenantCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Tenant
-   */
-  select?: Prisma.TenantSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Tenant
-   */
-  omit?: Prisma.TenantOmit<ExtArgs> | null
-  /**
-   * The data used to create many Tenants.
-   */
-  data: Prisma.TenantCreateManyInput | Prisma.TenantCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * Tenant update
  */
 export type TenantUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8839,32 +8747,6 @@ export type TenantUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
  * Tenant updateMany
  */
 export type TenantUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update Tenants.
-   */
-  data: Prisma.XOR<Prisma.TenantUpdateManyMutationInput, Prisma.TenantUncheckedUpdateManyInput>
-  /**
-   * Filter which Tenants to update
-   */
-  where?: Prisma.TenantWhereInput
-  /**
-   * Limit how many Tenants to update.
-   */
-  limit?: number
-}
-
-/**
- * Tenant updateManyAndReturn
- */
-export type TenantUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Tenant
-   */
-  select?: Prisma.TenantSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Tenant
-   */
-  omit?: Prisma.TenantOmit<ExtArgs> | null
   /**
    * The data used to update Tenants.
    */

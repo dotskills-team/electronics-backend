@@ -12,7 +12,7 @@ import {
 
 /** "Red / S" for one variant, built the same way the Stock Report builds it (attribute-name order). */
 const VARIANT_LABEL_SQL = Prisma.sql`(
-  SELECT string_agg(vav.value, ' / ' ORDER BY va.name)
+  SELECT GROUP_CONCAT(vav.value ORDER BY va.name SEPARATOR ' / ')
   FROM product_variant_attribute_values pvav
   JOIN variant_attribute_values vav ON vav.id = pvav."attributeValueId"
   JOIN variant_attributes va ON va.id = vav."attributeId"
@@ -72,12 +72,12 @@ export class PosInsightsService {
   private itemsCte(context: CompanyContext, locationId: string) {
     return Prisma.sql`
       items AS (
-        SELECT p.id AS product_id, NULL::uuid AS variant_id, p.name AS name,
-               p.sku AS sku, NULL::text AS variant_label, p.barcode AS barcode,
+        SELECT p.id AS product_id, CAST(NULL AS CHAR(36)) AS variant_id, p.name AS name,
+               p.sku AS sku, CAST(NULL AS CHAR) AS variant_label, p.barcode AS barcode,
                p."reorderLevel" AS reorder_level, p."baseUnitId" AS base_unit_id
         FROM products p
-        WHERE p."tenantId" = ${context.tenantId}::uuid
-          AND p."companyId" = ${context.companyId}::uuid
+        WHERE p."tenantId" = ${context.tenantId}
+          AND p."companyId" = ${context.companyId}
           AND p."status" = 'ACTIVE'
           AND p."hasVariants" = false
         UNION ALL
@@ -85,8 +85,8 @@ export class PosInsightsService {
                p."reorderLevel", p."baseUnitId"
         FROM product_variants v
         JOIN products p ON p.id = v."productId"
-        WHERE v."tenantId" = ${context.tenantId}::uuid
-          AND v."companyId" = ${context.companyId}::uuid
+        WHERE v."tenantId" = ${context.tenantId}
+          AND v."companyId" = ${context.companyId}
           AND v."status" = 'ACTIVE'
           AND p."status" = 'ACTIVE'
       ),
@@ -95,10 +95,11 @@ export class PosInsightsService {
         FROM items it
         LEFT JOIN inventory inv
           ON inv."productId" = it.product_id
-         AND inv."variantId" IS NOT DISTINCT FROM it.variant_id
-         AND inv."locationId" = ${locationId}::uuid
-         AND inv."tenantId" = ${context.tenantId}::uuid
-         AND inv."companyId" = ${context.companyId}::uuid
+         -- <=> is MySQL's NULL-safe equals (NULL <=> NULL is true).
+         AND inv."variantId" <=> it.variant_id
+         AND inv."locationId" = ${locationId}
+         AND inv."tenantId" = ${context.tenantId}
+         AND inv."companyId" = ${context.companyId}
       )`;
   }
 
@@ -112,9 +113,9 @@ export class PosInsightsService {
       { total: number; low: number; out: number }[]
     >(Prisma.sql`
       WITH ${this.itemsCte(context, locationId)}
-      SELECT COUNT(*)::int AS total,
-             COUNT(*) FILTER (WHERE quantity < reorder_level)::int AS low,
-             COUNT(*) FILTER (WHERE quantity <= 0)::int AS out
+      SELECT CAST(COUNT(*) AS DOUBLE) AS total,
+             CAST(SUM(CASE WHEN quantity < reorder_level THEN 1 ELSE 0 END) AS DOUBLE) AS low,
+             CAST(SUM(CASE WHEN quantity <= 0 THEN 1 ELSE 0 END) AS DOUBLE) AS "out"
       FROM stock
     `);
     const row = rows[0];
@@ -142,15 +143,17 @@ export class PosInsightsService {
     // Every column is qualified with `s.` — the page query also joins `units`
     // (which has its own `name`), so a bare `name` would be ambiguous.
     const searchFilter = search
-      ? Prisma.sql`AND (s.name ILIKE ${`%${escapeLike(search)}%`} OR s.sku ILIKE ${`%${escapeLike(search)}%`} OR s.barcode ILIKE ${`%${escapeLike(search)}%`})`
+      ? Prisma.sql`AND (s.name LIKE ${`%${escapeLike(search)}%`} OR s.sku LIKE ${`%${escapeLike(search)}%`} OR s.barcode LIKE ${`%${escapeLike(search)}%`})`
       : Prisma.empty;
     const lowFilter = query.lowOnly
       ? Prisma.sql`AND s.quantity < s.reorder_level`
       : Prisma.empty;
     // Low list: most urgent first (biggest shortfall); full list: A-Z.
+    // MySQL already sorts NULL first in ascending order, so a plain product
+    // (no variant label) comes before its variants without NULLS FIRST.
     const order = query.lowOnly
-      ? Prisma.sql`ORDER BY (s.reorder_level - s.quantity) DESC, s.name ASC, s.variant_label ASC NULLS FIRST`
-      : Prisma.sql`ORDER BY s.name ASC, s.variant_label ASC NULLS FIRST`;
+      ? Prisma.sql`ORDER BY (s.reorder_level - s.quantity) DESC, s.name ASC, s.variant_label ASC`
+      : Prisma.sql`ORDER BY s.name ASC, s.variant_label ASC`;
 
     const [rows, totals] = await Promise.all([
       this.prisma.$queryRaw<StockRow[]>(Prisma.sql`
@@ -167,7 +170,7 @@ export class PosInsightsService {
       `),
       this.prisma.$queryRaw<{ count: number }[]>(Prisma.sql`
         WITH ${this.itemsCte(context, query.locationId)}
-        SELECT COUNT(*)::int AS count FROM stock s
+        SELECT CAST(COUNT(*) AS DOUBLE) AS count FROM stock s
         WHERE TRUE ${searchFilter} ${lowFilter}
       `),
     ]);
@@ -181,7 +184,9 @@ export class PosInsightsService {
         return {
           productId: row.productId,
           variantId: row.variantId,
-          name: row.variantLabel ? `${row.name} — ${row.variantLabel}` : row.name,
+          name: row.variantLabel
+            ? `${row.name} — ${row.variantLabel}`
+            : row.name,
           sku: row.sku,
           quantity,
           reorderLevel,
@@ -220,7 +225,7 @@ export class PosInsightsService {
              COALESCE(v.sku, p.sku) AS sku,
              CASE WHEN v.id IS NULL THEN NULL ELSE ${VARIANT_LABEL_SQL} END AS "variantLabel",
              SUM(si.quantity * COALESCE(su."conversionFactor", 1)) AS "soldQuantity",
-             COUNT(DISTINCT si."saleId")::int AS "saleCount",
+             CAST(COUNT(DISTINCT si."saleId") AS DOUBLE) AS "saleCount",
              bu.code AS "unitCode", bu.name AS "unitName"
       FROM sale_items si
       JOIN sales s ON s.id = si."saleId"
@@ -228,9 +233,9 @@ export class PosInsightsService {
       LEFT JOIN product_variants v ON v.id = si."variantId"
       LEFT JOIN units su ON su.id = si."unitId"
       LEFT JOIN units bu ON bu.id = p."baseUnitId"
-      WHERE s."tenantId" = ${context.tenantId}::uuid
-        AND s."companyId" = ${context.companyId}::uuid
-        AND s."locationId" = ${query.locationId}::uuid
+      WHERE s."tenantId" = ${context.tenantId}
+        AND s."companyId" = ${context.companyId}
+        AND s."locationId" = ${query.locationId}
         AND s."status" = 'COMPLETED'
         AND s."saleDate" >= ${from}
         AND s."saleDate" <= ${to}
@@ -256,7 +261,11 @@ export class PosInsightsService {
   }
 }
 
-/** A user typing "50%" or "a_b" must match literally, not as LIKE wildcards. */
+/**
+ * A user typing "50%" or "a_b" must match literally, not as LIKE wildcards.
+ * LIKE ignores letter case here because the tables use the case-insensitive
+ * utf8mb4_0900_as_ci collation (the PostgreSQL version used ILIKE).
+ */
 function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, (c) => `\\${c}`);
 }

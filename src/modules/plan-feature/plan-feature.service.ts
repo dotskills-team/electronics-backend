@@ -252,19 +252,16 @@ export class PlanFeatureService {
               {
                 code: {
                   contains: search,
-                  mode: 'insensitive',
                 },
               },
               {
                 name: {
                   contains: search,
-                  mode: 'insensitive',
                 },
               },
               {
                 module: {
                   contains: search,
-                  mode: 'insensitive',
                 },
               },
             ],

@@ -44,8 +44,12 @@ function normalizeWarranty(
   months: number | null | undefined,
   type: WarrantyType | null | undefined,
 ): { warrantyMonths: number | null; warrantyType: WarrantyType | null } {
-  if (!months || months <= 0) return { warrantyMonths: null, warrantyType: null };
-  return { warrantyMonths: months, warrantyType: type ?? WarrantyType.WARRANTY };
+  if (!months || months <= 0)
+    return { warrantyMonths: null, warrantyType: null };
+  return {
+    warrantyMonths: months,
+    warrantyType: type ?? WarrantyType.WARRANTY,
+  };
 }
 
 /** Mirrors `ProductVariantService`'s own `VARIANT_SELECT` exactly — kept as a separate local copy rather than a cross-service import, since this is the only variant read `ProductService` ever does. */
@@ -86,9 +90,9 @@ export class ProductService {
       ...(query.search
         ? {
             OR: [
-              { name: { contains: query.search, mode: 'insensitive' } },
-              { sku: { contains: query.search, mode: 'insensitive' } },
-              { barcode: { contains: query.search, mode: 'insensitive' } },
+              { name: { contains: query.search } },
+              { sku: { contains: query.search } },
+              { barcode: { contains: query.search } },
             ],
           }
         : {}),
@@ -118,7 +122,7 @@ export class ProductService {
    * first and `ProductVariant.barcode` second (a variant-tracked product
    * can carry its own distinct barcode per variant, e.g. one per T-Shirt
    * size/color). Both checks are `tenantId+companyId+barcode` equality —
-   * exactly the columns Postgres already backs with a unique index via
+   * exactly the columns the database already backs with a unique index via
    * each model's own `@@unique([tenantId, companyId, barcode])`, so this
    * is a genuine indexed point lookup, not a table scan.
    *

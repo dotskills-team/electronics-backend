@@ -66,11 +66,12 @@ export class InventoryService {
     } = input;
     const variantId = input.variantId ?? null;
 
-    // No compound @@unique exists on Inventory any more (variantId is
-    // nullable and Postgres unique indexes treat NULL as distinct from
-    // every other NULL — see the two partial unique indexes added by the
-    // product_variants_and_flag_removal migration), so `upsert` can no
-    // longer target a generated compound-unique key here — a plain
+    // No compound @@unique exists on Inventory (variantId is nullable and
+    // unique indexes treat NULL as distinct from every other NULL — the
+    // real one-row-per-product/variant/location rule is the functional
+    // unique index inventory_location_product_variant_unique in the init
+    // migration), so `upsert` can't target a generated compound-unique key
+    // here — a plain
     // findFirst-then-create/update instead. Scoped by variantId (null for a
     // non-variant product) so each variant tracks its own balance row.
     const existing = await tx.inventory.findFirst({
@@ -128,8 +129,8 @@ export class InventoryService {
   /**
    * The atomic conditional-decrement primitive — one UPDATE statement,
    * `WHERE quantity >= X` (skipped when `allowNegative` is true), never a
-   * separate check-then-update. Postgres's row lock on UPDATE plus its
-   * WHERE-clause re-check on a blocked/retried update (READ COMMITTED)
+   * separate check-then-update. InnoDB's row lock on UPDATE plus its
+   * WHERE-clause re-check against the latest committed row (READ COMMITTED)
    * makes this safe under concurrent callers without any raw SQL or
    * explicit `SELECT ... FOR UPDATE` — the same idiom already proven in
    * this codebase by SubscriptionLifecycleService.transition()'s

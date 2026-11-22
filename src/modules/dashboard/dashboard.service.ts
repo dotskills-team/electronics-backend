@@ -221,18 +221,18 @@ export class DashboardService {
     const [valueRows, totalProducts, lowStockRows, outOfStock] =
       await Promise.all([
         this.prisma.$queryRaw<{ value: unknown }[]>(Prisma.sql`
-          SELECT COALESCE(SUM(i.quantity * p."costPrice"), 0)::numeric(20,4) AS value
+          SELECT CAST(COALESCE(SUM(i.quantity * p."costPrice"), 0) AS DECIMAL(20,4)) AS value
           FROM inventory i
           JOIN products p ON p.id = i."productId"
-          WHERE i."tenantId" = ${context.tenantId}::uuid
-            AND i."companyId" = ${context.companyId}::uuid
+          WHERE i."tenantId" = ${context.tenantId}
+            AND i."companyId" = ${context.companyId}
             ${
               locationFilter.locationId
                 ? typeof locationFilter.locationId === 'string'
-                  ? Prisma.sql`AND i."locationId" = ${locationFilter.locationId}::uuid`
+                  ? Prisma.sql`AND i."locationId" = ${locationFilter.locationId}`
                   : Prisma.sql`AND i."locationId" IN (${Prisma.join(
                       locationFilter.locationId.in.map(
-                        (id) => Prisma.sql`${id}::uuid`,
+                        (id) => Prisma.sql`${id}`,
                       ),
                     )})`
                 : Prisma.empty
@@ -246,21 +246,21 @@ export class DashboardService {
           },
         }),
         this.prisma.$queryRaw<{ count: number }[]>(Prisma.sql`
-          SELECT COUNT(*)::int AS count
+          SELECT CAST(COUNT(*) AS DOUBLE) AS count
           FROM inventory i
           JOIN products p ON p.id = i."productId"
-          WHERE i."tenantId" = ${context.tenantId}::uuid
-            AND i."companyId" = ${context.companyId}::uuid
+          WHERE i."tenantId" = ${context.tenantId}
+            AND i."companyId" = ${context.companyId}
             AND p.status = 'ACTIVE'
             AND i.quantity > 0
             AND i.quantity < p."reorderLevel"
             ${
               locationFilter.locationId
                 ? typeof locationFilter.locationId === 'string'
-                  ? Prisma.sql`AND i."locationId" = ${locationFilter.locationId}::uuid`
+                  ? Prisma.sql`AND i."locationId" = ${locationFilter.locationId}`
                   : Prisma.sql`AND i."locationId" IN (${Prisma.join(
                       locationFilter.locationId.in.map(
-                        (id) => Prisma.sql`${id}::uuid`,
+                        (id) => Prisma.sql`${id}`,
                       ),
                     )})`
                 : Prisma.empty
@@ -494,7 +494,7 @@ export class DashboardService {
         : assigned.length === 0
           ? Prisma.sql`AND FALSE`
           : Prisma.sql`AND s."locationId" IN (${Prisma.join(
-              assigned.map((id) => Prisma.sql`${id}::uuid`),
+              assigned.map((id) => Prisma.sql`${id}`),
             )})`;
 
     const rows = await this.prisma.$queryRaw<
@@ -514,14 +514,14 @@ export class DashboardService {
       SELECT
         s."locationId" AS "locationId",
         l.name AS "locationName",
-        COUNT(*)::int AS "saleCount",
-        COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0)::numeric(20,4) AS revenue,
-        COALESCE(SUM(sc.cogs), 0)::numeric(20,4) AS cogs
+        CAST(COUNT(*) AS DOUBLE) AS "saleCount",
+        CAST(COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0) AS DECIMAL(20,4)) AS revenue,
+        CAST(COALESCE(SUM(sc.cogs), 0) AS DECIMAL(20,4)) AS cogs
       FROM sales s
       JOIN locations l ON l.id = s."locationId"
       LEFT JOIN sale_cogs sc ON sc.sale_id = s.id
-      WHERE s."tenantId" = ${context.tenantId}::uuid
-        AND s."companyId" = ${context.companyId}::uuid
+      WHERE s."tenantId" = ${context.tenantId}
+        AND s."companyId" = ${context.companyId}
         AND s.status = 'COMPLETED'
         AND s."saleDate" >= ${from}
         AND s."saleDate" <= ${to}

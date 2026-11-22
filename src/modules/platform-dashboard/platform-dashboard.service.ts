@@ -8,6 +8,7 @@ import {
   SubscriptionStatus,
 } from '../../generated/phase-1-prisma/enums';
 import { PrismaService } from '../../prisma/prisma.service';
+import { utcDayStart } from '../../prisma/mysql-sql';
 import { companyWithOwnerSelect } from '../../common/prisma/company-with-owner.select';
 import { parseReportDateRange } from '../reporting/report-date-range.util';
 import { PlatformDashboardQueryDto } from './dto/platform-dashboard-query.dto';
@@ -745,7 +746,7 @@ export class PlatformDashboardService {
 
   /**
    * Daily-bucketed successful-payment revenue for the Revenue chart —
-   * same `DATE_TRUNC('day', ...)` raw-SQL pattern already used by
+   * same `utcDayStart()` day-bucketing raw-SQL pattern already used by
    * `ProfitReportService` (Prisma has no date-bucketing query-builder
    * equivalent). Days with no successful payment simply don't appear in
    * the result — the frontend renders only real points, never a
@@ -756,14 +757,14 @@ export class PlatformDashboardService {
       { day: Date; revenue: string }[]
     >(Prisma.sql`
       SELECT
-        DATE_TRUNC('day', "succeededAt") AS day,
-        COALESCE(SUM("amount"), 0)::numeric(20, 4) AS revenue
+        ${utcDayStart('"succeededAt"')} AS day,
+        CAST(COALESCE(SUM("amount"), 0) AS DECIMAL(20,4)) AS revenue
       FROM payments
       WHERE "status" = 'SUCCEEDED'
         AND "currencyCode" = ${currencyCode}
         AND "succeededAt" >= ${from}
         AND "succeededAt" <= ${to}
-      GROUP BY DATE_TRUNC('day', "succeededAt")
+      GROUP BY ${utcDayStart('"succeededAt"')}
       ORDER BY day ASC
     `);
 
@@ -779,12 +780,12 @@ export class PlatformDashboardService {
       { day: Date; new_companies: number }[]
     >(Prisma.sql`
       SELECT
-        DATE_TRUNC('day', "createdAt") AS day,
-        COUNT(*)::int AS new_companies
+        ${utcDayStart('"createdAt"')} AS day,
+        CAST(COUNT(*) AS DOUBLE) AS new_companies
       FROM companies
       WHERE "createdAt" >= ${from}
         AND "createdAt" <= ${to}
-      GROUP BY DATE_TRUNC('day', "createdAt")
+      GROUP BY ${utcDayStart('"createdAt"')}
       ORDER BY day ASC
     `);
 

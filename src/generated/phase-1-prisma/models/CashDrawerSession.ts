@@ -301,11 +301,11 @@ export type CashDrawerSessionWhereInput = {
   AND?: Prisma.CashDrawerSessionWhereInput | Prisma.CashDrawerSessionWhereInput[]
   OR?: Prisma.CashDrawerSessionWhereInput[]
   NOT?: Prisma.CashDrawerSessionWhereInput | Prisma.CashDrawerSessionWhereInput[]
-  id?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  tenantId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  companyId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  locationId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  cashierId?: Prisma.UuidFilter<"CashDrawerSession"> | string
+  id?: Prisma.StringFilter<"CashDrawerSession"> | string
+  tenantId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  companyId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  locationId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  cashierId?: Prisma.StringFilter<"CashDrawerSession"> | string
   status?: Prisma.EnumCashDrawerSessionStatusFilter<"CashDrawerSession"> | $Enums.CashDrawerSessionStatus
   shiftStart?: Prisma.DateTimeFilter<"CashDrawerSession"> | Date | string
   shiftEnd?: Prisma.DateTimeNullableFilter<"CashDrawerSession"> | Date | string | null
@@ -342,18 +342,18 @@ export type CashDrawerSessionOrderByWithRelationInput = {
   company?: Prisma.CompanyOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
   sales?: Prisma.SaleOrderByRelationAggregateInput
+  _relevance?: Prisma.CashDrawerSessionOrderByRelevanceInput
 }
 
 export type CashDrawerSessionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  tenantId_companyId_cashierId?: Prisma.CashDrawerSessionTenantIdCompanyIdCashierIdCompoundUniqueInput
   AND?: Prisma.CashDrawerSessionWhereInput | Prisma.CashDrawerSessionWhereInput[]
   OR?: Prisma.CashDrawerSessionWhereInput[]
   NOT?: Prisma.CashDrawerSessionWhereInput | Prisma.CashDrawerSessionWhereInput[]
-  tenantId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  companyId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  locationId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  cashierId?: Prisma.UuidFilter<"CashDrawerSession"> | string
+  tenantId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  companyId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  locationId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  cashierId?: Prisma.StringFilter<"CashDrawerSession"> | string
   status?: Prisma.EnumCashDrawerSessionStatusFilter<"CashDrawerSession"> | $Enums.CashDrawerSessionStatus
   shiftStart?: Prisma.DateTimeFilter<"CashDrawerSession"> | Date | string
   shiftEnd?: Prisma.DateTimeNullableFilter<"CashDrawerSession"> | Date | string | null
@@ -368,7 +368,7 @@ export type CashDrawerSessionWhereUniqueInput = Prisma.AtLeast<{
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
   sales?: Prisma.SaleListRelationFilter
-}, "id" | "tenantId_companyId_cashierId">
+}, "id">
 
 export type CashDrawerSessionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -397,11 +397,11 @@ export type CashDrawerSessionScalarWhereWithAggregatesInput = {
   AND?: Prisma.CashDrawerSessionScalarWhereWithAggregatesInput | Prisma.CashDrawerSessionScalarWhereWithAggregatesInput[]
   OR?: Prisma.CashDrawerSessionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CashDrawerSessionScalarWhereWithAggregatesInput | Prisma.CashDrawerSessionScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"CashDrawerSession"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"CashDrawerSession"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"CashDrawerSession"> | string
-  locationId?: Prisma.UuidWithAggregatesFilter<"CashDrawerSession"> | string
-  cashierId?: Prisma.UuidWithAggregatesFilter<"CashDrawerSession"> | string
+  id?: Prisma.StringWithAggregatesFilter<"CashDrawerSession"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"CashDrawerSession"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"CashDrawerSession"> | string
+  locationId?: Prisma.StringWithAggregatesFilter<"CashDrawerSession"> | string
+  cashierId?: Prisma.StringWithAggregatesFilter<"CashDrawerSession"> | string
   status?: Prisma.EnumCashDrawerSessionStatusWithAggregatesFilter<"CashDrawerSession"> | $Enums.CashDrawerSessionStatus
   shiftStart?: Prisma.DateTimeWithAggregatesFilter<"CashDrawerSession"> | Date | string
   shiftEnd?: Prisma.DateTimeNullableWithAggregatesFilter<"CashDrawerSession"> | Date | string | null
@@ -556,10 +556,10 @@ export type CashDrawerSessionNullableScalarRelationFilter = {
   isNot?: Prisma.CashDrawerSessionWhereInput | null
 }
 
-export type CashDrawerSessionTenantIdCompanyIdCashierIdCompoundUniqueInput = {
-  tenantId: string
-  companyId: string
-  cashierId: string
+export type CashDrawerSessionOrderByRelevanceInput = {
+  fields: Prisma.CashDrawerSessionOrderByRelevanceFieldEnum | Prisma.CashDrawerSessionOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CashDrawerSessionCountOrderByAggregateInput = {
@@ -842,11 +842,11 @@ export type CashDrawerSessionScalarWhereInput = {
   AND?: Prisma.CashDrawerSessionScalarWhereInput | Prisma.CashDrawerSessionScalarWhereInput[]
   OR?: Prisma.CashDrawerSessionScalarWhereInput[]
   NOT?: Prisma.CashDrawerSessionScalarWhereInput | Prisma.CashDrawerSessionScalarWhereInput[]
-  id?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  tenantId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  companyId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  locationId?: Prisma.UuidFilter<"CashDrawerSession"> | string
-  cashierId?: Prisma.UuidFilter<"CashDrawerSession"> | string
+  id?: Prisma.StringFilter<"CashDrawerSession"> | string
+  tenantId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  companyId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  locationId?: Prisma.StringFilter<"CashDrawerSession"> | string
+  cashierId?: Prisma.StringFilter<"CashDrawerSession"> | string
   status?: Prisma.EnumCashDrawerSessionStatusFilter<"CashDrawerSession"> | $Enums.CashDrawerSessionStatus
   shiftStart?: Prisma.DateTimeFilter<"CashDrawerSession"> | Date | string
   shiftEnd?: Prisma.DateTimeNullableFilter<"CashDrawerSession"> | Date | string | null
@@ -1335,47 +1335,7 @@ export type CashDrawerSessionSelect<ExtArgs extends runtime.Types.Extensions.Int
   _count?: boolean | Prisma.CashDrawerSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cashDrawerSession"]>
 
-export type CashDrawerSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  locationId?: boolean
-  cashierId?: boolean
-  status?: boolean
-  shiftStart?: boolean
-  shiftEnd?: boolean
-  openingBalance?: boolean
-  expectedClosingBalance?: boolean
-  actualClosingBalance?: boolean
-  variance?: boolean
-  note?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["cashDrawerSession"]>
 
-export type CashDrawerSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  locationId?: boolean
-  cashierId?: boolean
-  status?: boolean
-  shiftStart?: boolean
-  shiftEnd?: boolean
-  openingBalance?: boolean
-  expectedClosingBalance?: boolean
-  actualClosingBalance?: boolean
-  variance?: boolean
-  note?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["cashDrawerSession"]>
 
 export type CashDrawerSessionSelectScalar = {
   id?: boolean
@@ -1402,16 +1362,6 @@ export type CashDrawerSessionInclude<ExtArgs extends runtime.Types.Extensions.In
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   sales?: boolean | Prisma.CashDrawerSession$salesArgs<ExtArgs>
   _count?: boolean | Prisma.CashDrawerSessionCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type CashDrawerSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}
-export type CashDrawerSessionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
 }
 
 export type $CashDrawerSessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1556,30 +1506,6 @@ export interface CashDrawerSessionDelegate<ExtArgs extends runtime.Types.Extensi
   createMany<T extends CashDrawerSessionCreateManyArgs>(args?: Prisma.SelectSubset<T, CashDrawerSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many CashDrawerSessions and returns the data saved in the database.
-   * @param {CashDrawerSessionCreateManyAndReturnArgs} args - Arguments to create many CashDrawerSessions.
-   * @example
-   * // Create many CashDrawerSessions
-   * const cashDrawerSession = await prisma.cashDrawerSession.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many CashDrawerSessions and only return the `id`
-   * const cashDrawerSessionWithIdOnly = await prisma.cashDrawerSession.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CashDrawerSessionCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CashDrawerSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashDrawerSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a CashDrawerSession.
    * @param {CashDrawerSessionDeleteArgs} args - Arguments to delete one CashDrawerSession.
    * @example
@@ -1642,36 +1568,6 @@ export interface CashDrawerSessionDelegate<ExtArgs extends runtime.Types.Extensi
    * 
    */
   updateMany<T extends CashDrawerSessionUpdateManyArgs>(args: Prisma.SelectSubset<T, CashDrawerSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more CashDrawerSessions and returns the data updated in the database.
-   * @param {CashDrawerSessionUpdateManyAndReturnArgs} args - Arguments to update many CashDrawerSessions.
-   * @example
-   * // Update many CashDrawerSessions
-   * const cashDrawerSession = await prisma.cashDrawerSession.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more CashDrawerSessions and only return the `id`
-   * const cashDrawerSessionWithIdOnly = await prisma.cashDrawerSession.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CashDrawerSessionUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CashDrawerSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashDrawerSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CashDrawerSession.
@@ -2118,29 +2014,6 @@ export type CashDrawerSessionCreateManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * CashDrawerSession createManyAndReturn
- */
-export type CashDrawerSessionCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CashDrawerSession
-   */
-  select?: Prisma.CashDrawerSessionSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CashDrawerSession
-   */
-  omit?: Prisma.CashDrawerSessionOmit<ExtArgs> | null
-  /**
-   * The data used to create many CashDrawerSessions.
-   */
-  data: Prisma.CashDrawerSessionCreateManyInput | Prisma.CashDrawerSessionCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CashDrawerSessionIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * CashDrawerSession update
  */
 export type CashDrawerSessionUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2182,36 +2055,6 @@ export type CashDrawerSessionUpdateManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many CashDrawerSessions to update.
    */
   limit?: number
-}
-
-/**
- * CashDrawerSession updateManyAndReturn
- */
-export type CashDrawerSessionUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CashDrawerSession
-   */
-  select?: Prisma.CashDrawerSessionSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CashDrawerSession
-   */
-  omit?: Prisma.CashDrawerSessionOmit<ExtArgs> | null
-  /**
-   * The data used to update CashDrawerSessions.
-   */
-  data: Prisma.XOR<Prisma.CashDrawerSessionUpdateManyMutationInput, Prisma.CashDrawerSessionUncheckedUpdateManyInput>
-  /**
-   * Filter which CashDrawerSessions to update
-   */
-  where?: Prisma.CashDrawerSessionWhereInput
-  /**
-   * Limit how many CashDrawerSessions to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CashDrawerSessionIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

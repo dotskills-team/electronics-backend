@@ -27,15 +27,18 @@ export type AggregateSalePayment = {
 }
 
 export type SalePaymentAvgAggregateOutputType = {
+  position: number | null
   amount: runtime.Decimal | null
 }
 
 export type SalePaymentSumAggregateOutputType = {
+  position: number | null
   amount: runtime.Decimal | null
 }
 
 export type SalePaymentMinAggregateOutputType = {
   id: string | null
+  position: number | null
   saleId: string | null
   method: $Enums.SalePaymentMethod | null
   amount: runtime.Decimal | null
@@ -44,6 +47,7 @@ export type SalePaymentMinAggregateOutputType = {
 
 export type SalePaymentMaxAggregateOutputType = {
   id: string | null
+  position: number | null
   saleId: string | null
   method: $Enums.SalePaymentMethod | null
   amount: runtime.Decimal | null
@@ -52,6 +56,7 @@ export type SalePaymentMaxAggregateOutputType = {
 
 export type SalePaymentCountAggregateOutputType = {
   id: number
+  position: number
   saleId: number
   method: number
   amount: number
@@ -61,15 +66,18 @@ export type SalePaymentCountAggregateOutputType = {
 
 
 export type SalePaymentAvgAggregateInputType = {
+  position?: true
   amount?: true
 }
 
 export type SalePaymentSumAggregateInputType = {
+  position?: true
   amount?: true
 }
 
 export type SalePaymentMinAggregateInputType = {
   id?: true
+  position?: true
   saleId?: true
   method?: true
   amount?: true
@@ -78,6 +86,7 @@ export type SalePaymentMinAggregateInputType = {
 
 export type SalePaymentMaxAggregateInputType = {
   id?: true
+  position?: true
   saleId?: true
   method?: true
   amount?: true
@@ -86,6 +95,7 @@ export type SalePaymentMaxAggregateInputType = {
 
 export type SalePaymentCountAggregateInputType = {
   id?: true
+  position?: true
   saleId?: true
   method?: true
   amount?: true
@@ -181,6 +191,7 @@ export type SalePaymentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type SalePaymentGroupByOutputType = {
   id: string
+  position: number
   saleId: string
   method: $Enums.SalePaymentMethod
   amount: runtime.Decimal
@@ -211,8 +222,9 @@ export type SalePaymentWhereInput = {
   AND?: Prisma.SalePaymentWhereInput | Prisma.SalePaymentWhereInput[]
   OR?: Prisma.SalePaymentWhereInput[]
   NOT?: Prisma.SalePaymentWhereInput | Prisma.SalePaymentWhereInput[]
-  id?: Prisma.UuidFilter<"SalePayment"> | string
-  saleId?: Prisma.UuidFilter<"SalePayment"> | string
+  id?: Prisma.StringFilter<"SalePayment"> | string
+  position?: Prisma.IntFilter<"SalePayment"> | number
+  saleId?: Prisma.StringFilter<"SalePayment"> | string
   method?: Prisma.EnumSalePaymentMethodFilter<"SalePayment"> | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFilter<"SalePayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"SalePayment"> | Date | string
@@ -221,11 +233,13 @@ export type SalePaymentWhereInput = {
 
 export type SalePaymentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sale?: Prisma.SaleOrderByWithRelationInput
+  _relevance?: Prisma.SalePaymentOrderByRelevanceInput
 }
 
 export type SalePaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -233,7 +247,8 @@ export type SalePaymentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SalePaymentWhereInput | Prisma.SalePaymentWhereInput[]
   OR?: Prisma.SalePaymentWhereInput[]
   NOT?: Prisma.SalePaymentWhereInput | Prisma.SalePaymentWhereInput[]
-  saleId?: Prisma.UuidFilter<"SalePayment"> | string
+  position?: Prisma.IntFilter<"SalePayment"> | number
+  saleId?: Prisma.StringFilter<"SalePayment"> | string
   method?: Prisma.EnumSalePaymentMethodFilter<"SalePayment"> | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFilter<"SalePayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"SalePayment"> | Date | string
@@ -242,6 +257,7 @@ export type SalePaymentWhereUniqueInput = Prisma.AtLeast<{
 
 export type SalePaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   amount?: Prisma.SortOrder
@@ -257,8 +273,9 @@ export type SalePaymentScalarWhereWithAggregatesInput = {
   AND?: Prisma.SalePaymentScalarWhereWithAggregatesInput | Prisma.SalePaymentScalarWhereWithAggregatesInput[]
   OR?: Prisma.SalePaymentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SalePaymentScalarWhereWithAggregatesInput | Prisma.SalePaymentScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"SalePayment"> | string
-  saleId?: Prisma.UuidWithAggregatesFilter<"SalePayment"> | string
+  id?: Prisma.StringWithAggregatesFilter<"SalePayment"> | string
+  position?: Prisma.IntWithAggregatesFilter<"SalePayment"> | number
+  saleId?: Prisma.StringWithAggregatesFilter<"SalePayment"> | string
   method?: Prisma.EnumSalePaymentMethodWithAggregatesFilter<"SalePayment"> | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalWithAggregatesFilter<"SalePayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SalePayment"> | Date | string
@@ -266,6 +283,7 @@ export type SalePaymentScalarWhereWithAggregatesInput = {
 
 export type SalePaymentCreateInput = {
   id?: string
+  position?: number
   method: $Enums.SalePaymentMethod
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -274,6 +292,7 @@ export type SalePaymentCreateInput = {
 
 export type SalePaymentUncheckedCreateInput = {
   id?: string
+  position?: number
   saleId: string
   method: $Enums.SalePaymentMethod
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -282,6 +301,7 @@ export type SalePaymentUncheckedCreateInput = {
 
 export type SalePaymentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   method?: Prisma.EnumSalePaymentMethodFieldUpdateOperationsInput | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -290,6 +310,7 @@ export type SalePaymentUpdateInput = {
 
 export type SalePaymentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   saleId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumSalePaymentMethodFieldUpdateOperationsInput | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -298,6 +319,7 @@ export type SalePaymentUncheckedUpdateInput = {
 
 export type SalePaymentCreateManyInput = {
   id?: string
+  position?: number
   saleId: string
   method: $Enums.SalePaymentMethod
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -306,6 +328,7 @@ export type SalePaymentCreateManyInput = {
 
 export type SalePaymentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   method?: Prisma.EnumSalePaymentMethodFieldUpdateOperationsInput | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -313,6 +336,7 @@ export type SalePaymentUpdateManyMutationInput = {
 
 export type SalePaymentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   saleId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumSalePaymentMethodFieldUpdateOperationsInput | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -329,8 +353,15 @@ export type SalePaymentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type SalePaymentOrderByRelevanceInput = {
+  fields: Prisma.SalePaymentOrderByRelevanceFieldEnum | Prisma.SalePaymentOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
+}
+
 export type SalePaymentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   amount?: Prisma.SortOrder
@@ -338,11 +369,13 @@ export type SalePaymentCountOrderByAggregateInput = {
 }
 
 export type SalePaymentAvgOrderByAggregateInput = {
+  position?: Prisma.SortOrder
   amount?: Prisma.SortOrder
 }
 
 export type SalePaymentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   amount?: Prisma.SortOrder
@@ -351,6 +384,7 @@ export type SalePaymentMaxOrderByAggregateInput = {
 
 export type SalePaymentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   saleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   amount?: Prisma.SortOrder
@@ -358,6 +392,7 @@ export type SalePaymentMinOrderByAggregateInput = {
 }
 
 export type SalePaymentSumOrderByAggregateInput = {
+  position?: Prisma.SortOrder
   amount?: Prisma.SortOrder
 }
 
@@ -409,6 +444,7 @@ export type EnumSalePaymentMethodFieldUpdateOperationsInput = {
 
 export type SalePaymentCreateWithoutSaleInput = {
   id?: string
+  position?: number
   method: $Enums.SalePaymentMethod
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -416,6 +452,7 @@ export type SalePaymentCreateWithoutSaleInput = {
 
 export type SalePaymentUncheckedCreateWithoutSaleInput = {
   id?: string
+  position?: number
   method: $Enums.SalePaymentMethod
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -451,8 +488,9 @@ export type SalePaymentScalarWhereInput = {
   AND?: Prisma.SalePaymentScalarWhereInput | Prisma.SalePaymentScalarWhereInput[]
   OR?: Prisma.SalePaymentScalarWhereInput[]
   NOT?: Prisma.SalePaymentScalarWhereInput | Prisma.SalePaymentScalarWhereInput[]
-  id?: Prisma.UuidFilter<"SalePayment"> | string
-  saleId?: Prisma.UuidFilter<"SalePayment"> | string
+  id?: Prisma.StringFilter<"SalePayment"> | string
+  position?: Prisma.IntFilter<"SalePayment"> | number
+  saleId?: Prisma.StringFilter<"SalePayment"> | string
   method?: Prisma.EnumSalePaymentMethodFilter<"SalePayment"> | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFilter<"SalePayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"SalePayment"> | Date | string
@@ -460,6 +498,7 @@ export type SalePaymentScalarWhereInput = {
 
 export type SalePaymentCreateManySaleInput = {
   id?: string
+  position?: number
   method: $Enums.SalePaymentMethod
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -467,6 +506,7 @@ export type SalePaymentCreateManySaleInput = {
 
 export type SalePaymentUpdateWithoutSaleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   method?: Prisma.EnumSalePaymentMethodFieldUpdateOperationsInput | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -474,6 +514,7 @@ export type SalePaymentUpdateWithoutSaleInput = {
 
 export type SalePaymentUncheckedUpdateWithoutSaleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   method?: Prisma.EnumSalePaymentMethodFieldUpdateOperationsInput | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -481,6 +522,7 @@ export type SalePaymentUncheckedUpdateWithoutSaleInput = {
 
 export type SalePaymentUncheckedUpdateManyWithoutSaleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
   method?: Prisma.EnumSalePaymentMethodFieldUpdateOperationsInput | $Enums.SalePaymentMethod
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +532,7 @@ export type SalePaymentUncheckedUpdateManyWithoutSaleInput = {
 
 export type SalePaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  position?: boolean
   saleId?: boolean
   method?: boolean
   amount?: boolean
@@ -497,40 +540,19 @@ export type SalePaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salePayment"]>
 
-export type SalePaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  saleId?: boolean
-  method?: boolean
-  amount?: boolean
-  createdAt?: boolean
-  sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["salePayment"]>
 
-export type SalePaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  saleId?: boolean
-  method?: boolean
-  amount?: boolean
-  createdAt?: boolean
-  sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["salePayment"]>
 
 export type SalePaymentSelectScalar = {
   id?: boolean
+  position?: boolean
   saleId?: boolean
   method?: boolean
   amount?: boolean
   createdAt?: boolean
 }
 
-export type SalePaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "saleId" | "method" | "amount" | "createdAt", ExtArgs["result"]["salePayment"]>
+export type SalePaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "position" | "saleId" | "method" | "amount" | "createdAt", ExtArgs["result"]["salePayment"]>
 export type SalePaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
-}
-export type SalePaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
-}
-export type SalePaymentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
 }
 
@@ -541,6 +563,10 @@ export type $SalePaymentPayload<ExtArgs extends runtime.Types.Extensions.Interna
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    /**
+     * Order of the tender lines on the sale (0, 1, 2 …).
+     */
+    position: number
     saleId: string
     method: $Enums.SalePaymentMethod
     amount: runtime.Decimal
@@ -663,30 +689,6 @@ export interface SalePaymentDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends SalePaymentCreateManyArgs>(args?: Prisma.SelectSubset<T, SalePaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many SalePayments and returns the data saved in the database.
-   * @param {SalePaymentCreateManyAndReturnArgs} args - Arguments to create many SalePayments.
-   * @example
-   * // Create many SalePayments
-   * const salePayment = await prisma.salePayment.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many SalePayments and only return the `id`
-   * const salePaymentWithIdOnly = await prisma.salePayment.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends SalePaymentCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SalePaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalePaymentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a SalePayment.
    * @param {SalePaymentDeleteArgs} args - Arguments to delete one SalePayment.
    * @example
@@ -749,36 +751,6 @@ export interface SalePaymentDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends SalePaymentUpdateManyArgs>(args: Prisma.SelectSubset<T, SalePaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more SalePayments and returns the data updated in the database.
-   * @param {SalePaymentUpdateManyAndReturnArgs} args - Arguments to update many SalePayments.
-   * @example
-   * // Update many SalePayments
-   * const salePayment = await prisma.salePayment.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more SalePayments and only return the `id`
-   * const salePaymentWithIdOnly = await prisma.salePayment.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends SalePaymentUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SalePaymentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalePaymentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one SalePayment.
@@ -970,6 +942,7 @@ export interface Prisma__SalePaymentClient<T, Null = never, ExtArgs extends runt
  */
 export interface SalePaymentFieldRefs {
   readonly id: Prisma.FieldRef<"SalePayment", 'String'>
+  readonly position: Prisma.FieldRef<"SalePayment", 'Int'>
   readonly saleId: Prisma.FieldRef<"SalePayment", 'String'>
   readonly method: Prisma.FieldRef<"SalePayment", 'SalePaymentMethod'>
   readonly amount: Prisma.FieldRef<"SalePayment", 'Decimal'>
@@ -1212,29 +1185,6 @@ export type SalePaymentCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * SalePayment createManyAndReturn
- */
-export type SalePaymentCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SalePayment
-   */
-  select?: Prisma.SalePaymentSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the SalePayment
-   */
-  omit?: Prisma.SalePaymentOmit<ExtArgs> | null
-  /**
-   * The data used to create many SalePayments.
-   */
-  data: Prisma.SalePaymentCreateManyInput | Prisma.SalePaymentCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SalePaymentIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * SalePayment update
  */
 export type SalePaymentUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1276,36 +1226,6 @@ export type SalePaymentUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many SalePayments to update.
    */
   limit?: number
-}
-
-/**
- * SalePayment updateManyAndReturn
- */
-export type SalePaymentUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SalePayment
-   */
-  select?: Prisma.SalePaymentSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the SalePayment
-   */
-  omit?: Prisma.SalePaymentOmit<ExtArgs> | null
-  /**
-   * The data used to update SalePayments.
-   */
-  data: Prisma.XOR<Prisma.SalePaymentUpdateManyMutationInput, Prisma.SalePaymentUncheckedUpdateManyInput>
-  /**
-   * Filter which SalePayments to update
-   */
-  where?: Prisma.SalePaymentWhereInput
-  /**
-   * Limit how many SalePayments to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SalePaymentIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

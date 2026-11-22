@@ -177,9 +177,9 @@ export type VariantAttributeWhereInput = {
   AND?: Prisma.VariantAttributeWhereInput | Prisma.VariantAttributeWhereInput[]
   OR?: Prisma.VariantAttributeWhereInput[]
   NOT?: Prisma.VariantAttributeWhereInput | Prisma.VariantAttributeWhereInput[]
-  id?: Prisma.UuidFilter<"VariantAttribute"> | string
-  tenantId?: Prisma.UuidFilter<"VariantAttribute"> | string
-  companyId?: Prisma.UuidFilter<"VariantAttribute"> | string
+  id?: Prisma.StringFilter<"VariantAttribute"> | string
+  tenantId?: Prisma.StringFilter<"VariantAttribute"> | string
+  companyId?: Prisma.StringFilter<"VariantAttribute"> | string
   name?: Prisma.StringFilter<"VariantAttribute"> | string
   createdAt?: Prisma.DateTimeFilter<"VariantAttribute"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
@@ -196,6 +196,7 @@ export type VariantAttributeOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   company?: Prisma.CompanyOrderByWithRelationInput
   values?: Prisma.VariantAttributeValueOrderByRelationAggregateInput
+  _relevance?: Prisma.VariantAttributeOrderByRelevanceInput
 }
 
 export type VariantAttributeWhereUniqueInput = Prisma.AtLeast<{
@@ -204,8 +205,8 @@ export type VariantAttributeWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.VariantAttributeWhereInput | Prisma.VariantAttributeWhereInput[]
   OR?: Prisma.VariantAttributeWhereInput[]
   NOT?: Prisma.VariantAttributeWhereInput | Prisma.VariantAttributeWhereInput[]
-  tenantId?: Prisma.UuidFilter<"VariantAttribute"> | string
-  companyId?: Prisma.UuidFilter<"VariantAttribute"> | string
+  tenantId?: Prisma.StringFilter<"VariantAttribute"> | string
+  companyId?: Prisma.StringFilter<"VariantAttribute"> | string
   name?: Prisma.StringFilter<"VariantAttribute"> | string
   createdAt?: Prisma.DateTimeFilter<"VariantAttribute"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
@@ -228,9 +229,9 @@ export type VariantAttributeScalarWhereWithAggregatesInput = {
   AND?: Prisma.VariantAttributeScalarWhereWithAggregatesInput | Prisma.VariantAttributeScalarWhereWithAggregatesInput[]
   OR?: Prisma.VariantAttributeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.VariantAttributeScalarWhereWithAggregatesInput | Prisma.VariantAttributeScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"VariantAttribute"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"VariantAttribute"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"VariantAttribute"> | string
+  id?: Prisma.StringWithAggregatesFilter<"VariantAttribute"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"VariantAttribute"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"VariantAttribute"> | string
   name?: Prisma.StringWithAggregatesFilter<"VariantAttribute"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"VariantAttribute"> | Date | string
 }
@@ -301,6 +302,12 @@ export type VariantAttributeListRelationFilter = {
 
 export type VariantAttributeOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type VariantAttributeOrderByRelevanceInput = {
+  fields: Prisma.VariantAttributeOrderByRelevanceFieldEnum | Prisma.VariantAttributeOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type VariantAttributeTenantIdCompanyIdNameCompoundUniqueInput = {
@@ -482,9 +489,9 @@ export type VariantAttributeScalarWhereInput = {
   AND?: Prisma.VariantAttributeScalarWhereInput | Prisma.VariantAttributeScalarWhereInput[]
   OR?: Prisma.VariantAttributeScalarWhereInput[]
   NOT?: Prisma.VariantAttributeScalarWhereInput | Prisma.VariantAttributeScalarWhereInput[]
-  id?: Prisma.UuidFilter<"VariantAttribute"> | string
-  tenantId?: Prisma.UuidFilter<"VariantAttribute"> | string
-  companyId?: Prisma.UuidFilter<"VariantAttribute"> | string
+  id?: Prisma.StringFilter<"VariantAttribute"> | string
+  tenantId?: Prisma.StringFilter<"VariantAttribute"> | string
+  companyId?: Prisma.StringFilter<"VariantAttribute"> | string
   name?: Prisma.StringFilter<"VariantAttribute"> | string
   createdAt?: Prisma.DateTimeFilter<"VariantAttribute"> | Date | string
 }
@@ -682,25 +689,7 @@ export type VariantAttributeSelect<ExtArgs extends runtime.Types.Extensions.Inte
   _count?: boolean | Prisma.VariantAttributeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["variantAttribute"]>
 
-export type VariantAttributeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  name?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["variantAttribute"]>
 
-export type VariantAttributeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  name?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["variantAttribute"]>
 
 export type VariantAttributeSelectScalar = {
   id?: boolean
@@ -716,14 +705,6 @@ export type VariantAttributeInclude<ExtArgs extends runtime.Types.Extensions.Int
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   values?: boolean | Prisma.VariantAttribute$valuesArgs<ExtArgs>
   _count?: boolean | Prisma.VariantAttributeCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type VariantAttributeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}
-export type VariantAttributeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }
 
 export type $VariantAttributePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -857,30 +838,6 @@ export interface VariantAttributeDelegate<ExtArgs extends runtime.Types.Extensio
   createMany<T extends VariantAttributeCreateManyArgs>(args?: Prisma.SelectSubset<T, VariantAttributeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many VariantAttributes and returns the data saved in the database.
-   * @param {VariantAttributeCreateManyAndReturnArgs} args - Arguments to create many VariantAttributes.
-   * @example
-   * // Create many VariantAttributes
-   * const variantAttribute = await prisma.variantAttribute.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many VariantAttributes and only return the `id`
-   * const variantAttributeWithIdOnly = await prisma.variantAttribute.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends VariantAttributeCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, VariantAttributeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VariantAttributePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a VariantAttribute.
    * @param {VariantAttributeDeleteArgs} args - Arguments to delete one VariantAttribute.
    * @example
@@ -943,36 +900,6 @@ export interface VariantAttributeDelegate<ExtArgs extends runtime.Types.Extensio
    * 
    */
   updateMany<T extends VariantAttributeUpdateManyArgs>(args: Prisma.SelectSubset<T, VariantAttributeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more VariantAttributes and returns the data updated in the database.
-   * @param {VariantAttributeUpdateManyAndReturnArgs} args - Arguments to update many VariantAttributes.
-   * @example
-   * // Update many VariantAttributes
-   * const variantAttribute = await prisma.variantAttribute.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more VariantAttributes and only return the `id`
-   * const variantAttributeWithIdOnly = await prisma.variantAttribute.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends VariantAttributeUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, VariantAttributeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VariantAttributePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one VariantAttribute.
@@ -1408,29 +1335,6 @@ export type VariantAttributeCreateManyArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
- * VariantAttribute createManyAndReturn
- */
-export type VariantAttributeCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the VariantAttribute
-   */
-  select?: Prisma.VariantAttributeSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the VariantAttribute
-   */
-  omit?: Prisma.VariantAttributeOmit<ExtArgs> | null
-  /**
-   * The data used to create many VariantAttributes.
-   */
-  data: Prisma.VariantAttributeCreateManyInput | Prisma.VariantAttributeCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.VariantAttributeIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * VariantAttribute update
  */
 export type VariantAttributeUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1472,36 +1376,6 @@ export type VariantAttributeUpdateManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many VariantAttributes to update.
    */
   limit?: number
-}
-
-/**
- * VariantAttribute updateManyAndReturn
- */
-export type VariantAttributeUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the VariantAttribute
-   */
-  select?: Prisma.VariantAttributeSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the VariantAttribute
-   */
-  omit?: Prisma.VariantAttributeOmit<ExtArgs> | null
-  /**
-   * The data used to update VariantAttributes.
-   */
-  data: Prisma.XOR<Prisma.VariantAttributeUpdateManyMutationInput, Prisma.VariantAttributeUncheckedUpdateManyInput>
-  /**
-   * Filter which VariantAttributes to update
-   */
-  where?: Prisma.VariantAttributeWhereInput
-  /**
-   * Limit how many VariantAttributes to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.VariantAttributeIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

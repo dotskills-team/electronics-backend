@@ -319,10 +319,10 @@ export type BillingWhereInput = {
   AND?: Prisma.BillingWhereInput | Prisma.BillingWhereInput[]
   OR?: Prisma.BillingWhereInput[]
   NOT?: Prisma.BillingWhereInput | Prisma.BillingWhereInput[]
-  id?: Prisma.UuidFilter<"Billing"> | string
-  tenantId?: Prisma.UuidFilter<"Billing"> | string
-  companyId?: Prisma.UuidNullableFilter<"Billing"> | string | null
-  subscriptionId?: Prisma.UuidFilter<"Billing"> | string
+  id?: Prisma.StringFilter<"Billing"> | string
+  tenantId?: Prisma.StringFilter<"Billing"> | string
+  companyId?: Prisma.StringNullableFilter<"Billing"> | string | null
+  subscriptionId?: Prisma.StringFilter<"Billing"> | string
   status?: Prisma.EnumBillingStatusFilter<"Billing"> | $Enums.BillingStatus
   billingCycle?: Prisma.EnumBillingCycleFilter<"Billing"> | $Enums.BillingCycle
   currencyCode?: Prisma.StringFilter<"Billing"> | string
@@ -374,6 +374,7 @@ export type BillingOrderByWithRelationInput = {
   subscription?: Prisma.SubscriptionOrderByWithRelationInput
   attempts?: Prisma.BillingAttemptOrderByRelationAggregateInput
   invoice?: Prisma.InvoiceOrderByWithRelationInput
+  _relevance?: Prisma.BillingOrderByRelevanceInput
 }
 
 export type BillingWhereUniqueInput = Prisma.AtLeast<{
@@ -383,9 +384,9 @@ export type BillingWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.BillingWhereInput | Prisma.BillingWhereInput[]
   OR?: Prisma.BillingWhereInput[]
   NOT?: Prisma.BillingWhereInput | Prisma.BillingWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Billing"> | string
-  companyId?: Prisma.UuidNullableFilter<"Billing"> | string | null
-  subscriptionId?: Prisma.UuidFilter<"Billing"> | string
+  tenantId?: Prisma.StringFilter<"Billing"> | string
+  companyId?: Prisma.StringNullableFilter<"Billing"> | string | null
+  subscriptionId?: Prisma.StringFilter<"Billing"> | string
   status?: Prisma.EnumBillingStatusFilter<"Billing"> | $Enums.BillingStatus
   billingCycle?: Prisma.EnumBillingCycleFilter<"Billing"> | $Enums.BillingCycle
   currencyCode?: Prisma.StringFilter<"Billing"> | string
@@ -442,10 +443,10 @@ export type BillingScalarWhereWithAggregatesInput = {
   AND?: Prisma.BillingScalarWhereWithAggregatesInput | Prisma.BillingScalarWhereWithAggregatesInput[]
   OR?: Prisma.BillingScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BillingScalarWhereWithAggregatesInput | Prisma.BillingScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Billing"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Billing"> | string
-  companyId?: Prisma.UuidNullableWithAggregatesFilter<"Billing"> | string | null
-  subscriptionId?: Prisma.UuidWithAggregatesFilter<"Billing"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Billing"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Billing"> | string
+  companyId?: Prisma.StringNullableWithAggregatesFilter<"Billing"> | string | null
+  subscriptionId?: Prisma.StringWithAggregatesFilter<"Billing"> | string
   status?: Prisma.EnumBillingStatusWithAggregatesFilter<"Billing"> | $Enums.BillingStatus
   billingCycle?: Prisma.EnumBillingCycleWithAggregatesFilter<"Billing"> | $Enums.BillingCycle
   currencyCode?: Prisma.StringWithAggregatesFilter<"Billing"> | string
@@ -646,6 +647,12 @@ export type BillingListRelationFilter = {
 
 export type BillingOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type BillingOrderByRelevanceInput = {
+  fields: Prisma.BillingOrderByRelevanceFieldEnum | Prisma.BillingOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type BillingSubscriptionIdPeriodStartPeriodEndCompoundUniqueInput = {
@@ -975,10 +982,10 @@ export type BillingScalarWhereInput = {
   AND?: Prisma.BillingScalarWhereInput | Prisma.BillingScalarWhereInput[]
   OR?: Prisma.BillingScalarWhereInput[]
   NOT?: Prisma.BillingScalarWhereInput | Prisma.BillingScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Billing"> | string
-  tenantId?: Prisma.UuidFilter<"Billing"> | string
-  companyId?: Prisma.UuidNullableFilter<"Billing"> | string | null
-  subscriptionId?: Prisma.UuidFilter<"Billing"> | string
+  id?: Prisma.StringFilter<"Billing"> | string
+  tenantId?: Prisma.StringFilter<"Billing"> | string
+  companyId?: Prisma.StringNullableFilter<"Billing"> | string | null
+  subscriptionId?: Prisma.StringFilter<"Billing"> | string
   status?: Prisma.EnumBillingStatusFilter<"Billing"> | $Enums.BillingStatus
   billingCycle?: Prisma.EnumBillingCycleFilter<"Billing"> | $Enums.BillingCycle
   currencyCode?: Prisma.StringFilter<"Billing"> | string
@@ -1731,59 +1738,7 @@ export type BillingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   _count?: boolean | Prisma.BillingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["billing"]>
 
-export type BillingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  subscriptionId?: boolean
-  status?: boolean
-  billingCycle?: boolean
-  currencyCode?: boolean
-  amount?: boolean
-  periodStart?: boolean
-  periodEnd?: boolean
-  dueAt?: boolean
-  processedAt?: boolean
-  failedAt?: boolean
-  cancelledAt?: boolean
-  attemptCount?: boolean
-  nextAttemptAt?: boolean
-  idempotencyKey?: boolean
-  priceSnapshot?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Billing$companyArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["billing"]>
 
-export type BillingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  subscriptionId?: boolean
-  status?: boolean
-  billingCycle?: boolean
-  currencyCode?: boolean
-  amount?: boolean
-  periodStart?: boolean
-  periodEnd?: boolean
-  dueAt?: boolean
-  processedAt?: boolean
-  failedAt?: boolean
-  cancelledAt?: boolean
-  attemptCount?: boolean
-  nextAttemptAt?: boolean
-  idempotencyKey?: boolean
-  priceSnapshot?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Billing$companyArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["billing"]>
 
 export type BillingSelectScalar = {
   id?: boolean
@@ -1817,16 +1772,6 @@ export type BillingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   attempts?: boolean | Prisma.Billing$attemptsArgs<ExtArgs>
   invoice?: boolean | Prisma.Billing$invoiceArgs<ExtArgs>
   _count?: boolean | Prisma.BillingCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type BillingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Billing$companyArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-}
-export type BillingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.Billing$companyArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
 }
 
 export type $BillingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1978,30 +1923,6 @@ export interface BillingDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   createMany<T extends BillingCreateManyArgs>(args?: Prisma.SelectSubset<T, BillingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Billings and returns the data saved in the database.
-   * @param {BillingCreateManyAndReturnArgs} args - Arguments to create many Billings.
-   * @example
-   * // Create many Billings
-   * const billing = await prisma.billing.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Billings and only return the `id`
-   * const billingWithIdOnly = await prisma.billing.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends BillingCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, BillingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Billing.
    * @param {BillingDeleteArgs} args - Arguments to delete one Billing.
    * @example
@@ -2064,36 +1985,6 @@ export interface BillingDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateMany<T extends BillingUpdateManyArgs>(args: Prisma.SelectSubset<T, BillingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Billings and returns the data updated in the database.
-   * @param {BillingUpdateManyAndReturnArgs} args - Arguments to update many Billings.
-   * @example
-   * // Update many Billings
-   * const billing = await prisma.billing.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Billings and only return the `id`
-   * const billingWithIdOnly = await prisma.billing.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends BillingUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, BillingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Billing.
@@ -2547,29 +2438,6 @@ export type BillingCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Billing createManyAndReturn
- */
-export type BillingCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Billing
-   */
-  select?: Prisma.BillingSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Billing
-   */
-  omit?: Prisma.BillingOmit<ExtArgs> | null
-  /**
-   * The data used to create many Billings.
-   */
-  data: Prisma.BillingCreateManyInput | Prisma.BillingCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.BillingIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Billing update
  */
 export type BillingUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2611,36 +2479,6 @@ export type BillingUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Billings to update.
    */
   limit?: number
-}
-
-/**
- * Billing updateManyAndReturn
- */
-export type BillingUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Billing
-   */
-  select?: Prisma.BillingSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Billing
-   */
-  omit?: Prisma.BillingOmit<ExtArgs> | null
-  /**
-   * The data used to update Billings.
-   */
-  data: Prisma.XOR<Prisma.BillingUpdateManyMutationInput, Prisma.BillingUncheckedUpdateManyInput>
-  /**
-   * Filter which Billings to update
-   */
-  where?: Prisma.BillingWhereInput
-  /**
-   * Limit how many Billings to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.BillingIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -1,9 +1,14 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import {
+  isSingleCompanyMode,
+  SINGLE_COMPANY_LIMIT_MESSAGE,
+} from '../../config/single-company-mode';
 
 import { PrismaService } from '../../prisma/prisma.service';
 
@@ -60,6 +65,11 @@ export class TenantManagementService {
    * race or not.
    */
   async create(dto: CreateTenantDto, actorUserId: string) {
+    // One-company installation: the first tenant may be created, a second may not.
+    if (isSingleCompanyMode() && (await this.prisma.tenant.count()) > 0) {
+      throw new ForbiddenException(SINGLE_COMPANY_LIMIT_MESSAGE);
+    }
+
     const name = dto.name.trim();
 
     if (!name) {
@@ -147,7 +157,10 @@ export class TenantManagementService {
       .split(/[\s-]+/)
       .filter(Boolean);
 
-    while (tokens.length > 1 && CODE_SUFFIX_STOPWORDS.has(tokens[tokens.length - 1])) {
+    while (
+      tokens.length > 1 &&
+      CODE_SUFFIX_STOPWORDS.has(tokens[tokens.length - 1])
+    ) {
       tokens.pop();
     }
 
@@ -184,7 +197,10 @@ export class TenantManagementService {
 
   private async generateUniqueSlug(base: string): Promise<string> {
     const [baseTaken, numberedRows] = await Promise.all([
-      this.prisma.tenant.findFirst({ where: { slug: base }, select: { id: true } }),
+      this.prisma.tenant.findFirst({
+        where: { slug: base },
+        select: { id: true },
+      }),
       this.prisma.tenant.findMany({
         where: { slug: { startsWith: `${base}-` } },
         select: { slug: true },
@@ -233,19 +249,16 @@ export class TenantManagementService {
         {
           code: {
             contains: search,
-            mode: 'insensitive',
           },
         },
         {
           name: {
             contains: search,
-            mode: 'insensitive',
           },
         },
         {
           slug: {
             contains: search,
-            mode: 'insensitive',
           },
         },
       ];

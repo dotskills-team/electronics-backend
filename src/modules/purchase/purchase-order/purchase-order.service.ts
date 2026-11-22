@@ -41,6 +41,7 @@ const PO_SELECT = {
   createdAt: true,
   updatedAt: true,
   items: {
+    orderBy: [{ position: 'asc' }, { id: 'asc' }],
     select: {
       id: true,
       productId: true,
@@ -127,7 +128,8 @@ export class PurchaseOrderService {
           totalAmount,
           note: dto.note?.trim(),
           items: {
-            create: dto.items.map((item) => ({
+            create: dto.items.map((item, position) => ({
+              position,
               productId: item.productId,
               variantId: item.variantId,
               unitId: item.unitId,
@@ -200,7 +202,8 @@ export class PurchaseOrderService {
           ...(dto.items
             ? {
                 items: {
-                  create: dto.items.map((item) => ({
+                  create: dto.items.map((item, position) => ({
+                    position,
                     productId: item.productId,
                     variantId: item.variantId,
                     unitId: item.unitId,
@@ -688,12 +691,19 @@ export class PurchaseOrderService {
   ): Promise<string> {
     const yearKey = String(new Date().getFullYear());
 
-    const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
+    // MySQL has no RETURNING: bump the counter (the upsert row-locks it
+    // until this transaction ends), then read the value back in the same
+    // transaction.
+    await tx.$executeRaw`
       INSERT INTO purchase_order_sequences ("tenantId", "companyId", "yearKey", "lastNumber")
-      VALUES (${context.tenantId}::uuid, ${context.companyId}::uuid, ${yearKey}, 1)
-      ON CONFLICT ("tenantId", "companyId", "yearKey")
-      DO UPDATE SET "lastNumber" = purchase_order_sequences."lastNumber" + 1
-      RETURNING "lastNumber"
+      VALUES (${context.tenantId}, ${context.companyId}, ${yearKey}, 1)
+      ON DUPLICATE KEY UPDATE "lastNumber" = "lastNumber" + 1
+    `;
+    const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
+      SELECT "lastNumber" FROM purchase_order_sequences
+      WHERE "tenantId" = ${context.tenantId}
+        AND "companyId" = ${context.companyId}
+        AND "yearKey" = ${yearKey}
     `;
 
     const lastNumber = rows[0]?.lastNumber;

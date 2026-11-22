@@ -8,7 +8,7 @@ import type { CompanyContext } from '../../common/types/company-context.type';
 import { StockReportQueryDto } from './dto/report-query.dto';
 import { createCsvStream } from './csv-stream.util';
 
-import { BadRequestException} from '@nestjs/common';
+import { BadRequestException } from '@nestjs/common';
 import { parseReportDateRange } from './report-date-range.util';
 
 interface SalesStatsRaw {
@@ -104,7 +104,7 @@ function formatDisplayNameFromRawLabel(
  * has no equivalent of Prisma's nested-select-then-map-in-JS approach.
  */
 const VARIANT_ATTRIBUTES_SUBQUERY = Prisma.sql`(
-  SELECT string_agg(vav.value, ' / ' ORDER BY va.name)
+  SELECT GROUP_CONCAT(vav.value ORDER BY va.name SEPARATOR ' / ')
   FROM product_variant_attribute_values pvav
   JOIN variant_attribute_values vav ON vav.id = pvav."attributeValueId"
   JOIN variant_attributes va ON va.id = vav."attributeId"
@@ -149,7 +149,7 @@ export class StockReportService {
    * Same rule as `resolveLocationFilter`, as a raw SQL fragment for the
    * belowReorderOnly path (Prisma's query builder can't filter one column
    * against another joined column). An actor assigned to zero Locations
-   * must match zero rows — `IN ()` is invalid Postgres syntax, so that
+   * must match zero rows — `IN ()` is invalid SQL, so that
    * case is a literal `AND FALSE` rather than an empty IN-list.
    */
   private async resolveLocationSql(
@@ -161,14 +161,14 @@ export class StockReportService {
         context,
         explicitLocationId,
       );
-      return Prisma.sql`AND i."locationId" = ${explicitLocationId}::uuid`;
+      return Prisma.sql`AND i."locationId" = ${explicitLocationId}`;
     }
     const assigned =
       await this.locationAccessService.getAssignedLocationIds(context);
     if (assigned === 'ALL') return Prisma.empty;
     if (assigned.length === 0) return Prisma.sql`AND FALSE`;
     return Prisma.sql`AND i."locationId" IN (${Prisma.join(
-      assigned.map((id) => Prisma.sql`${id}::uuid`),
+      assigned.map((id) => Prisma.sql`${id}`),
     )})`;
   }
   /** null = no sales window requested. */
@@ -208,19 +208,19 @@ export class StockReportService {
         si."productId" AS "productId",
         si."variantId" AS "variantId",
         s."locationId" AS "locationId",
-        SUM(si.quantity * COALESCE(u."conversionFactor", 1))::text AS "soldQuantity",
-        SUM(si.subtotal)::text AS "soldAmount",
-        COUNT(DISTINCT si."saleId")::int AS "saleCount"
+        CAST(SUM(si.quantity * COALESCE(u."conversionFactor", 1)) AS CHAR) AS "soldQuantity",
+        CAST(SUM(si.subtotal) AS CHAR) AS "soldAmount",
+        CAST(COUNT(DISTINCT si."saleId") AS DOUBLE) AS "saleCount"
       FROM sale_items si
       JOIN sales s ON s.id = si."saleId"
       LEFT JOIN units u ON u.id = si."unitId"
-      WHERE s."tenantId" = ${context.tenantId}::uuid
-        AND s."companyId" = ${context.companyId}::uuid
+      WHERE s."tenantId" = ${context.tenantId}
+        AND s."companyId" = ${context.companyId}
         AND s."status" = 'COMPLETED'
         AND s."saleDate" >= ${range.from}
         AND s."saleDate" <= ${range.to}
-        AND si."productId" IN (${Prisma.join(productIds.map((id) => Prisma.sql`${id}::uuid`))})
-        AND s."locationId" IN (${Prisma.join(locationIds.map((id) => Prisma.sql`${id}::uuid`))})
+        AND si."productId" IN (${Prisma.join(productIds.map((id) => Prisma.sql`${id}`))})
+        AND s."locationId" IN (${Prisma.join(locationIds.map((id) => Prisma.sql`${id}`))})
       GROUP BY si."productId", si."variantId", s."locationId"
     `);
 
@@ -299,7 +299,7 @@ export class StockReportService {
     //   })),
     //   pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
     // };
-        const itemsWithSales = await this.attachSalesStats(context, query, items);
+    const itemsWithSales = await this.attachSalesStats(context, query, items);
 
     return {
       success: true,
@@ -324,12 +324,12 @@ export class StockReportService {
       query.locationId,
     );
     const baseWhere = Prisma.sql`
-      i."tenantId" = ${context.tenantId}::uuid
-      AND i."companyId" = ${context.companyId}::uuid
-      AND p."status" = ${ProductStatus.ACTIVE}::"ProductStatus"
+      i."tenantId" = ${context.tenantId}
+      AND i."companyId" = ${context.companyId}
+      AND p."status" = ${ProductStatus.ACTIVE}
       AND i.quantity < p."reorderLevel"
       ${locationFilter}
-      ${query.variantId ? Prisma.sql`AND i."variantId" = ${query.variantId}::uuid` : Prisma.empty}
+      ${query.variantId ? Prisma.sql`AND i."variantId" = ${query.variantId}` : Prisma.empty}
     `;
 
     const [rows, countRows] = await Promise.all([
@@ -355,7 +355,7 @@ export class StockReportService {
         LIMIT ${limit} OFFSET ${skip}
       `),
       this.prisma.$queryRaw<{ count: number }[]>(Prisma.sql`
-        SELECT COUNT(*)::int AS count
+        SELECT CAST(COUNT(*) AS DOUBLE) AS count
         FROM inventory i
         JOIN products p ON p.id = i."productId"
         WHERE ${baseWhere}
@@ -460,19 +460,18 @@ export class StockReportService {
   //     : [];
   //   const columns = [...baseColumns, ...salesColumns];
 
-
   //   if (query.belowReorderOnly) {
   //     const locationFilter = await this.resolveLocationSql(
   //       context,
   //       query.locationId,
   //     );
   //     const baseWhere = Prisma.sql`
-  //       i."tenantId" = ${context.tenantId}::uuid
-  //       AND i."companyId" = ${context.companyId}::uuid
-  //       AND p."status" = ${ProductStatus.ACTIVE}::"ProductStatus"
+  //       i."tenantId" = ${context.tenantId}
+  //       AND i."companyId" = ${context.companyId}
+  //       AND p."status" = ${ProductStatus.ACTIVE}
   //       AND i.quantity < p."reorderLevel"
   //       ${locationFilter}
-  //       ${query.variantId ? Prisma.sql`AND i."variantId" = ${query.variantId}::uuid` : Prisma.empty}
+  //       ${query.variantId ? Prisma.sql`AND i."variantId" = ${query.variantId}` : Prisma.empty}
   //     `;
   //     return createCsvStream(columns, (skip, take) =>
   //       this.prisma
@@ -531,7 +530,7 @@ export class StockReportService {
   //       ),
   //   );
   // }
-    async streamStockReportCsv(
+  async streamStockReportCsv(
     context: CompanyContext,
     query: StockReportQueryDto,
   ) {
@@ -593,12 +592,12 @@ export class StockReportService {
         query.locationId,
       );
       const baseWhere = Prisma.sql`
-        i."tenantId" = ${context.tenantId}::uuid
-        AND i."companyId" = ${context.companyId}::uuid
-        AND p."status" = ${ProductStatus.ACTIVE}::"ProductStatus"
+        i."tenantId" = ${context.tenantId}
+        AND i."companyId" = ${context.companyId}
+        AND p."status" = ${ProductStatus.ACTIVE}
         AND i.quantity < p."reorderLevel"
         ${locationFilter}
-        ${query.variantId ? Prisma.sql`AND i."variantId" = ${query.variantId}::uuid` : Prisma.empty}
+        ${query.variantId ? Prisma.sql`AND i."variantId" = ${query.variantId}` : Prisma.empty}
       `;
       return createCsvStream(columns, (skip, take) =>
         this.prisma

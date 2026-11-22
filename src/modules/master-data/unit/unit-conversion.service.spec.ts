@@ -81,7 +81,7 @@ describe('UnitConversionService', () => {
       const baseUnitCost = service.toBaseUnitCost(100, factor);
       // Full decimal.js working precision (20 significant digits), not
       // truncated here — rounding to the DB column's 4 decimal places
-      // happens only when Postgres actually stores it, exactly like
+      // happens only when the database actually stores it, exactly like
       // every other cost figure in this codebase.
       expect(baseUnitCost.toString()).toBe('33.333333333333333333');
       // Multiplying back by the factor recovers arbitrarily close to

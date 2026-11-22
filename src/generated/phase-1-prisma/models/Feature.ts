@@ -201,7 +201,7 @@ export type FeatureWhereInput = {
   AND?: Prisma.FeatureWhereInput | Prisma.FeatureWhereInput[]
   OR?: Prisma.FeatureWhereInput[]
   NOT?: Prisma.FeatureWhereInput | Prisma.FeatureWhereInput[]
-  id?: Prisma.UuidFilter<"Feature"> | string
+  id?: Prisma.StringFilter<"Feature"> | string
   code?: Prisma.StringFilter<"Feature"> | string
   name?: Prisma.StringFilter<"Feature"> | string
   module?: Prisma.StringFilter<"Feature"> | string
@@ -224,6 +224,7 @@ export type FeatureOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   planFeatures?: Prisma.PlanFeatureOrderByRelationAggregateInput
+  _relevance?: Prisma.FeatureOrderByRelevanceInput
 }
 
 export type FeatureWhereUniqueInput = Prisma.AtLeast<{
@@ -261,7 +262,7 @@ export type FeatureScalarWhereWithAggregatesInput = {
   AND?: Prisma.FeatureScalarWhereWithAggregatesInput | Prisma.FeatureScalarWhereWithAggregatesInput[]
   OR?: Prisma.FeatureScalarWhereWithAggregatesInput[]
   NOT?: Prisma.FeatureScalarWhereWithAggregatesInput | Prisma.FeatureScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Feature"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Feature"> | string
   code?: Prisma.StringWithAggregatesFilter<"Feature"> | string
   name?: Prisma.StringWithAggregatesFilter<"Feature"> | string
   module?: Prisma.StringWithAggregatesFilter<"Feature"> | string
@@ -358,6 +359,12 @@ export type FeatureUncheckedUpdateManyInput = {
   configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FeatureOrderByRelevanceInput = {
+  fields: Prisma.FeatureOrderByRelevanceFieldEnum | Prisma.FeatureOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type FeatureCountOrderByAggregateInput = {
@@ -526,29 +533,7 @@ export type FeatureSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   _count?: boolean | Prisma.FeatureCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["feature"]>
 
-export type FeatureSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  code?: boolean
-  name?: boolean
-  module?: boolean
-  description?: boolean
-  status?: boolean
-  configSchema?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["feature"]>
 
-export type FeatureSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  code?: boolean
-  name?: boolean
-  module?: boolean
-  description?: boolean
-  status?: boolean
-  configSchema?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["feature"]>
 
 export type FeatureSelectScalar = {
   id?: boolean
@@ -567,8 +552,6 @@ export type FeatureInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   planFeatures?: boolean | Prisma.Feature$planFeaturesArgs<ExtArgs>
   _count?: boolean | Prisma.FeatureCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type FeatureIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type FeatureIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $FeaturePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Feature"
@@ -703,30 +686,6 @@ export interface FeatureDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   createMany<T extends FeatureCreateManyArgs>(args?: Prisma.SelectSubset<T, FeatureCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Features and returns the data saved in the database.
-   * @param {FeatureCreateManyAndReturnArgs} args - Arguments to create many Features.
-   * @example
-   * // Create many Features
-   * const feature = await prisma.feature.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Features and only return the `id`
-   * const featureWithIdOnly = await prisma.feature.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends FeatureCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, FeatureCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeaturePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Feature.
    * @param {FeatureDeleteArgs} args - Arguments to delete one Feature.
    * @example
@@ -789,36 +748,6 @@ export interface FeatureDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateMany<T extends FeatureUpdateManyArgs>(args: Prisma.SelectSubset<T, FeatureUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Features and returns the data updated in the database.
-   * @param {FeatureUpdateManyAndReturnArgs} args - Arguments to update many Features.
-   * @example
-   * // Update many Features
-   * const feature = await prisma.feature.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Features and only return the `id`
-   * const featureWithIdOnly = await prisma.feature.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends FeatureUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, FeatureUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeaturePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Feature.
@@ -1256,25 +1185,6 @@ export type FeatureCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Feature createManyAndReturn
- */
-export type FeatureCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Feature
-   */
-  select?: Prisma.FeatureSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Feature
-   */
-  omit?: Prisma.FeatureOmit<ExtArgs> | null
-  /**
-   * The data used to create many Features.
-   */
-  data: Prisma.FeatureCreateManyInput | Prisma.FeatureCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * Feature update
  */
 export type FeatureUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1304,32 +1214,6 @@ export type FeatureUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
  * Feature updateMany
  */
 export type FeatureUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update Features.
-   */
-  data: Prisma.XOR<Prisma.FeatureUpdateManyMutationInput, Prisma.FeatureUncheckedUpdateManyInput>
-  /**
-   * Filter which Features to update
-   */
-  where?: Prisma.FeatureWhereInput
-  /**
-   * Limit how many Features to update.
-   */
-  limit?: number
-}
-
-/**
- * Feature updateManyAndReturn
- */
-export type FeatureUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Feature
-   */
-  select?: Prisma.FeatureSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Feature
-   */
-  omit?: Prisma.FeatureOmit<ExtArgs> | null
   /**
    * The data used to update Features.
    */

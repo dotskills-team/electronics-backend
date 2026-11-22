@@ -268,10 +268,10 @@ export type CompanyWhereInput = {
   AND?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
   OR?: Prisma.CompanyWhereInput[]
   NOT?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
-  id?: Prisma.UuidFilter<"Company"> | string
-  tenantId?: Prisma.UuidFilter<"Company"> | string
-  industryId?: Prisma.UuidFilter<"Company"> | string
-  createdByUserId?: Prisma.UuidNullableFilter<"Company"> | string | null
+  id?: Prisma.StringFilter<"Company"> | string
+  tenantId?: Prisma.StringFilter<"Company"> | string
+  industryId?: Prisma.StringFilter<"Company"> | string
+  createdByUserId?: Prisma.StringNullableFilter<"Company"> | string | null
   code?: Prisma.StringFilter<"Company"> | string
   legalName?: Prisma.StringFilter<"Company"> | string
   tradeName?: Prisma.StringNullableFilter<"Company"> | string | null
@@ -377,6 +377,7 @@ export type CompanyOrderByWithRelationInput = {
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   variantAttributes?: Prisma.VariantAttributeOrderByRelationAggregateInput
   productVariants?: Prisma.ProductVariantOrderByRelationAggregateInput
+  _relevance?: Prisma.CompanyOrderByRelevanceInput
 }
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -386,9 +387,9 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
   OR?: Prisma.CompanyWhereInput[]
   NOT?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Company"> | string
-  industryId?: Prisma.UuidFilter<"Company"> | string
-  createdByUserId?: Prisma.UuidNullableFilter<"Company"> | string | null
+  tenantId?: Prisma.StringFilter<"Company"> | string
+  industryId?: Prisma.StringFilter<"Company"> | string
+  createdByUserId?: Prisma.StringNullableFilter<"Company"> | string | null
   code?: Prisma.StringFilter<"Company"> | string
   legalName?: Prisma.StringFilter<"Company"> | string
   tradeName?: Prisma.StringNullableFilter<"Company"> | string | null
@@ -468,10 +469,10 @@ export type CompanyScalarWhereWithAggregatesInput = {
   AND?: Prisma.CompanyScalarWhereWithAggregatesInput | Prisma.CompanyScalarWhereWithAggregatesInput[]
   OR?: Prisma.CompanyScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CompanyScalarWhereWithAggregatesInput | Prisma.CompanyScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Company"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Company"> | string
-  industryId?: Prisma.UuidWithAggregatesFilter<"Company"> | string
-  createdByUserId?: Prisma.UuidNullableWithAggregatesFilter<"Company"> | string | null
+  id?: Prisma.StringWithAggregatesFilter<"Company"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Company"> | string
+  industryId?: Prisma.StringWithAggregatesFilter<"Company"> | string
+  createdByUserId?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   code?: Prisma.StringWithAggregatesFilter<"Company"> | string
   legalName?: Prisma.StringWithAggregatesFilter<"Company"> | string
   tradeName?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
@@ -768,6 +769,12 @@ export type CompanyListRelationFilter = {
 
 export type CompanyOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CompanyOrderByRelevanceInput = {
+  fields: Prisma.CompanyOrderByRelevanceFieldEnum | Prisma.CompanyOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CompanyTenantIdCodeCompoundUniqueInput = {
@@ -1577,10 +1584,10 @@ export type CompanyScalarWhereInput = {
   AND?: Prisma.CompanyScalarWhereInput | Prisma.CompanyScalarWhereInput[]
   OR?: Prisma.CompanyScalarWhereInput[]
   NOT?: Prisma.CompanyScalarWhereInput | Prisma.CompanyScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Company"> | string
-  tenantId?: Prisma.UuidFilter<"Company"> | string
-  industryId?: Prisma.UuidFilter<"Company"> | string
-  createdByUserId?: Prisma.UuidNullableFilter<"Company"> | string | null
+  id?: Prisma.StringFilter<"Company"> | string
+  tenantId?: Prisma.StringFilter<"Company"> | string
+  industryId?: Prisma.StringFilter<"Company"> | string
+  createdByUserId?: Prisma.StringNullableFilter<"Company"> | string | null
   code?: Prisma.StringFilter<"Company"> | string
   legalName?: Prisma.StringFilter<"Company"> | string
   tradeName?: Prisma.StringNullableFilter<"Company"> | string | null
@@ -9815,53 +9822,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
-export type CompanySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  industryId?: boolean
-  createdByUserId?: boolean
-  code?: boolean
-  legalName?: boolean
-  tradeName?: boolean
-  logoUrl?: boolean
-  email?: boolean
-  phone?: boolean
-  taxId?: boolean
-  registrationNo?: boolean
-  baseCurrencyCode?: boolean
-  timezone?: boolean
-  status?: boolean
-  goLiveAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  createdBy?: boolean | Prisma.Company$createdByArgs<ExtArgs>
-}, ExtArgs["result"]["company"]>
 
-export type CompanySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  industryId?: boolean
-  createdByUserId?: boolean
-  code?: boolean
-  legalName?: boolean
-  tradeName?: boolean
-  logoUrl?: boolean
-  email?: boolean
-  phone?: boolean
-  taxId?: boolean
-  registrationNo?: boolean
-  baseCurrencyCode?: boolean
-  timezone?: boolean
-  status?: boolean
-  goLiveAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  createdBy?: boolean | Prisma.Company$createdByArgs<ExtArgs>
-}, ExtArgs["result"]["company"]>
 
 export type CompanySelectScalar = {
   id?: boolean
@@ -9922,16 +9883,6 @@ export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   variantAttributes?: boolean | Prisma.Company$variantAttributesArgs<ExtArgs>
   productVariants?: boolean | Prisma.Company$productVariantsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type CompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  createdBy?: boolean | Prisma.Company$createdByArgs<ExtArgs>
-}
-export type CompanyIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  createdBy?: boolean | Prisma.Company$createdByArgs<ExtArgs>
 }
 
 export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10110,30 +10061,6 @@ export interface CompanyDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   createMany<T extends CompanyCreateManyArgs>(args?: Prisma.SelectSubset<T, CompanyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Companies and returns the data saved in the database.
-   * @param {CompanyCreateManyAndReturnArgs} args - Arguments to create many Companies.
-   * @example
-   * // Create many Companies
-   * const company = await prisma.company.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Companies and only return the `id`
-   * const companyWithIdOnly = await prisma.company.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CompanyCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CompanyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Company.
    * @param {CompanyDeleteArgs} args - Arguments to delete one Company.
    * @example
@@ -10196,36 +10123,6 @@ export interface CompanyDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateMany<T extends CompanyUpdateManyArgs>(args: Prisma.SelectSubset<T, CompanyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Companies and returns the data updated in the database.
-   * @param {CompanyUpdateManyAndReturnArgs} args - Arguments to update many Companies.
-   * @example
-   * // Update many Companies
-   * const company = await prisma.company.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Companies and only return the `id`
-   * const companyWithIdOnly = await prisma.company.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CompanyUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CompanyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Company.
@@ -10706,29 +10603,6 @@ export type CompanyCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Company createManyAndReturn
- */
-export type CompanyCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Company
-   */
-  select?: Prisma.CompanySelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Company
-   */
-  omit?: Prisma.CompanyOmit<ExtArgs> | null
-  /**
-   * The data used to create many Companies.
-   */
-  data: Prisma.CompanyCreateManyInput | Prisma.CompanyCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Company update
  */
 export type CompanyUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10770,36 +10644,6 @@ export type CompanyUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Companies to update.
    */
   limit?: number
-}
-
-/**
- * Company updateManyAndReturn
- */
-export type CompanyUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Company
-   */
-  select?: Prisma.CompanySelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Company
-   */
-  omit?: Prisma.CompanyOmit<ExtArgs> | null
-  /**
-   * The data used to update Companies.
-   */
-  data: Prisma.XOR<Prisma.CompanyUpdateManyMutationInput, Prisma.CompanyUncheckedUpdateManyInput>
-  /**
-   * Filter which Companies to update
-   */
-  where?: Prisma.CompanyWhereInput
-  /**
-   * Limit how many Companies to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -40,6 +40,13 @@ const TENANT_SLUG = 'electrohub-electronics';
 const INDUSTRY_CODE = 'ELECTRONICS';
 const SNAPSHOT_FILE = resolve(__dirname, 'data/electronics-company.json');
 
+/** Document-line tables with a `position` column, and the parent each position counts within. */
+const LINE_POSITION_PARENT: Record<string, string> = {
+  sale_items: 'saleId',
+  sale_payments: 'saleId',
+  purchase_order_items: 'purchaseOrderId',
+};
+
 type Tx = Prisma.TransactionClient;
 
 export interface ElectronicsSeedConfig {
@@ -330,6 +337,18 @@ export async function seedElectronicsCompany(
       for (const { table, model } of SNAPSHOT_TABLES) {
         const tableRows = rows[table];
         if (!tableRows || tableRows.length === 0) continue;
+        // Document lines keep their order on the receipt / purchase order: a
+        // snapshot that predates the `position` column gets it from the
+        // order the lines appear in the snapshot.
+        const positionParent = LINE_POSITION_PARENT[table];
+        if (positionParent) {
+          const next = new Map<unknown, number>();
+          for (const row of tableRows) {
+            const n = next.get(row[positionParent]) ?? 0;
+            next.set(row[positionParent], n + 1);
+            if (row.position == null) row.position = n;
+          }
+        }
         const delegate = (tx as unknown as Record<string, { createMany: (a: { data: Row[] }) => Promise<unknown> }>)[model];
         if (table === 'units') {
           // Derived units (Dozen, Gram…) point at their base unit — insert base units first.
@@ -396,8 +415,8 @@ export async function verifyCompanyData(
   for (const spec of SNAPSHOT_TABLES) {
     const sql =
       spec.scope.kind === 'company'
-        ? `SELECT count(*)::int AS n FROM "${spec.table}" WHERE "companyId" = $1::uuid`
-        : `SELECT count(*)::int AS n FROM "${spec.table}" c WHERE c."${spec.scope.fk}" IN (SELECT id FROM "${spec.scope.parentTable}" WHERE "companyId" = $1::uuid)`;
+        ? `SELECT count(*) AS n FROM "${spec.table}" WHERE "companyId" = ?`
+        : `SELECT count(*) AS n FROM "${spec.table}" c WHERE c."${spec.scope.fk}" IN (SELECT id FROM "${spec.scope.parentTable}" WHERE "companyId" = ?)`;
     const [row] = await tx.$queryRawUnsafe<{ n: number }[]>(sql, companyId);
     const expected = expectedCounts[spec.table] ?? 0;
     if (num(row.n) !== expected) problems.push(`${spec.table}: ${row.n} rows, expected ${expected}`);
@@ -405,63 +424,73 @@ export async function verifyCompanyData(
 
   const one = async (query: Prisma.Sql) => num((await tx.$queryRaw<{ n: number }[]>(query))[0]?.n ?? 0);
 
-  // 2. every stock balance == sum of its movements (both directions)
+  // 2. every stock balance == sum of its movements (both directions).
+  // MySQL has no FULL JOIN, so: stock rows vs. their movements, plus
+  // movements that have no stock row at all.
+  const movementSums = Prisma.sql`(SELECT "productId", "variantId", "locationId", SUM("changeQty") s
+                 FROM stock_movements WHERE "companyId" = ${companyId} GROUP BY 1, 2, 3)`;
   const stockOff = await one(Prisma.sql`
-    SELECT count(*)::int AS n FROM (
-      SELECT COALESCE(i."productId", m."productId") AS p, COALESCE(i."locationId", m."locationId") AS l,
-             COALESCE(i.quantity, 0) AS q, COALESCE(m.s, 0) AS s
-      FROM (SELECT * FROM inventory WHERE "companyId" = ${companyId}::uuid) i
-      FULL JOIN (SELECT "productId", "variantId", "locationId", SUM("changeQty") s
-                 FROM stock_movements WHERE "companyId" = ${companyId}::uuid GROUP BY 1, 2, 3) m
+    SELECT count(*) AS n FROM (
+      SELECT i.quantity AS q, COALESCE(m.s, 0) AS s
+      FROM inventory i
+      LEFT JOIN ${movementSums} m
         ON m."productId" = i."productId" AND m."locationId" = i."locationId"
-       AND m."variantId" IS NOT DISTINCT FROM i."variantId"
+       AND m."variantId" <=> i."variantId"
+      WHERE i."companyId" = ${companyId}
+      UNION ALL
+      SELECT 0 AS q, m.s AS s
+      FROM ${movementSums} m
+      WHERE NOT EXISTS (SELECT 1 FROM inventory i
+                        WHERE i."companyId" = ${companyId}
+                          AND i."productId" = m."productId" AND i."locationId" = m."locationId"
+                          AND i."variantId" <=> m."variantId")
     ) x WHERE ABS(x.q - x.s) > 0.0005`);
   if (stockOff > 0) problems.push(`${stockOff} stock balances differ from the sum of their movements`);
 
   // 3. the latest movement of every stock row reports the current balance
   const balanceOff = await one(Prisma.sql`
-    SELECT count(*)::int AS n FROM inventory i
-    WHERE i."companyId" = ${companyId}::uuid AND NOT EXISTS (
+    SELECT count(*) AS n FROM inventory i
+    WHERE i."companyId" = ${companyId} AND NOT EXISTS (
       SELECT 1 FROM stock_movements m
       WHERE m."productId" = i."productId" AND m."locationId" = i."locationId"
-        AND m."variantId" IS NOT DISTINCT FROM i."variantId"
+        AND m."variantId" <=> i."variantId"
         AND m."createdAt" = (SELECT MAX(m2."createdAt") FROM stock_movements m2
                              WHERE m2."productId" = i."productId" AND m2."locationId" = i."locationId"
-                               AND m2."variantId" IS NOT DISTINCT FROM i."variantId")
+                               AND m2."variantId" <=> i."variantId")
         AND ABS(m."balanceAfter" - i.quantity) <= 0.0005)`);
   if (balanceOff > 0) problems.push(`${balanceOff} stock rows whose latest movement balance differs`);
 
   // 4. customer due / supplier payable balances == their ledgers
   const dueOff = await one(Prisma.sql`
-    SELECT count(*)::int AS n FROM customers c WHERE c."companyId" = ${companyId}::uuid
+    SELECT count(*) AS n FROM customers c WHERE c."companyId" = ${companyId}
       AND ABS(c."dueBalance" - COALESCE((SELECT SUM(CASE WHEN l."entryType" = 'DUE' THEN l.amount ELSE -l.amount END)
                                          FROM customer_due_ledger l WHERE l."customerId" = c.id), 0)) > 0.01`);
   if (dueOff > 0) problems.push(`${dueOff} customers whose due balance differs from their ledger`);
   const payableOff = await one(Prisma.sql`
-    SELECT count(*)::int AS n FROM suppliers s WHERE s."companyId" = ${companyId}::uuid
+    SELECT count(*) AS n FROM suppliers s WHERE s."companyId" = ${companyId}
       AND ABS(s."payableBalance" - COALESCE((SELECT SUM(CASE WHEN l."entryType" = 'PAYABLE' THEN l.amount ELSE -l.amount END)
                                              FROM supplier_payable_ledger l WHERE l."supplierId" = s.id), 0)) > 0.01`);
   if (payableOff > 0) problems.push(`${payableOff} suppliers whose payable balance differs from their ledger`);
 
   // 5. sales add up: payments == total, items == subtotal
   const salePayOff = await one(Prisma.sql`
-    SELECT count(*)::int AS n FROM sales s WHERE s."companyId" = ${companyId}::uuid
+    SELECT count(*) AS n FROM sales s WHERE s."companyId" = ${companyId}
       AND ABS(s."totalAmount" - COALESCE((SELECT SUM(p.amount) FROM sale_payments p WHERE p."saleId" = s.id), 0)) > 0.01`);
   if (salePayOff > 0) problems.push(`${salePayOff} sales whose payments differ from their total`);
   const saleSubOff = await one(Prisma.sql`
-    SELECT count(*)::int AS n FROM sales s WHERE s."companyId" = ${companyId}::uuid
+    SELECT count(*) AS n FROM sales s WHERE s."companyId" = ${companyId}
       AND ABS(s.subtotal - COALESCE((SELECT SUM(i.quantity * i."unitPrice") FROM sale_items i WHERE i."saleId" = s.id), 0)) > 0.01`);
   if (saleSubOff > 0) problems.push(`${saleSubOff} sales whose subtotal differs from their items`);
   const poOff = await one(Prisma.sql`
-    SELECT count(*)::int AS n FROM purchase_orders o WHERE o."companyId" = ${companyId}::uuid
+    SELECT count(*) AS n FROM purchase_orders o WHERE o."companyId" = ${companyId}
       AND ABS(o."totalAmount" - COALESCE((SELECT SUM(i."orderedQty" * i."unitCost") FROM purchase_order_items i WHERE i."purchaseOrderId" = o.id), 0)) > 0.01`);
   if (poOff > 0) problems.push(`${poOff} purchase orders whose total differs from their items`);
 
   // 6. nothing negative
   const negative = await one(Prisma.sql`
-    SELECT ((SELECT count(*) FROM inventory WHERE "companyId" = ${companyId}::uuid AND quantity < 0)
-          + (SELECT count(*) FROM customers WHERE "companyId" = ${companyId}::uuid AND "dueBalance" < 0)
-          + (SELECT count(*) FROM suppliers WHERE "companyId" = ${companyId}::uuid AND "payableBalance" < 0))::int AS n`);
+    SELECT ((SELECT count(*) FROM inventory WHERE "companyId" = ${companyId} AND quantity < 0)
+          + (SELECT count(*) FROM customers WHERE "companyId" = ${companyId} AND "dueBalance" < 0)
+          + (SELECT count(*) FROM suppliers WHERE "companyId" = ${companyId} AND "payableBalance" < 0)) AS n`);
   if (negative > 0) problems.push(`${negative} negative stock / due / payable balances`);
 
   return problems;

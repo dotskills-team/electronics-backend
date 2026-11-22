@@ -201,12 +201,12 @@ export type CompanyMemberLocationWhereInput = {
   AND?: Prisma.CompanyMemberLocationWhereInput | Prisma.CompanyMemberLocationWhereInput[]
   OR?: Prisma.CompanyMemberLocationWhereInput[]
   NOT?: Prisma.CompanyMemberLocationWhereInput | Prisma.CompanyMemberLocationWhereInput[]
-  id?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  tenantId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  companyId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  companyMemberId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  locationId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyMemberLocation"> | string | null
+  id?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  tenantId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  companyId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  locationId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyMemberLocation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CompanyMemberLocation"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -226,6 +226,7 @@ export type CompanyMemberLocationOrderByWithRelationInput = {
   company?: Prisma.CompanyOrderByWithRelationInput
   companyMember?: Prisma.CompanyMemberOrderByWithRelationInput
   location?: Prisma.LocationOrderByWithRelationInput
+  _relevance?: Prisma.CompanyMemberLocationOrderByRelevanceInput
 }
 
 export type CompanyMemberLocationWhereUniqueInput = Prisma.AtLeast<{
@@ -234,11 +235,11 @@ export type CompanyMemberLocationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CompanyMemberLocationWhereInput | Prisma.CompanyMemberLocationWhereInput[]
   OR?: Prisma.CompanyMemberLocationWhereInput[]
   NOT?: Prisma.CompanyMemberLocationWhereInput | Prisma.CompanyMemberLocationWhereInput[]
-  tenantId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  companyId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  companyMemberId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  locationId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyMemberLocation"> | string | null
+  tenantId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  companyId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  locationId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyMemberLocation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CompanyMemberLocation"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -263,12 +264,12 @@ export type CompanyMemberLocationScalarWhereWithAggregatesInput = {
   AND?: Prisma.CompanyMemberLocationScalarWhereWithAggregatesInput | Prisma.CompanyMemberLocationScalarWhereWithAggregatesInput[]
   OR?: Prisma.CompanyMemberLocationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CompanyMemberLocationScalarWhereWithAggregatesInput | Prisma.CompanyMemberLocationScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"CompanyMemberLocation"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"CompanyMemberLocation"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"CompanyMemberLocation"> | string
-  companyMemberId?: Prisma.UuidWithAggregatesFilter<"CompanyMemberLocation"> | string
-  locationId?: Prisma.UuidWithAggregatesFilter<"CompanyMemberLocation"> | string
-  assignedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"CompanyMemberLocation"> | string | null
+  id?: Prisma.StringWithAggregatesFilter<"CompanyMemberLocation"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"CompanyMemberLocation"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"CompanyMemberLocation"> | string
+  companyMemberId?: Prisma.StringWithAggregatesFilter<"CompanyMemberLocation"> | string
+  locationId?: Prisma.StringWithAggregatesFilter<"CompanyMemberLocation"> | string
+  assignedByUserId?: Prisma.StringNullableWithAggregatesFilter<"CompanyMemberLocation"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CompanyMemberLocation"> | Date | string
 }
 
@@ -346,6 +347,12 @@ export type CompanyMemberLocationListRelationFilter = {
 
 export type CompanyMemberLocationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CompanyMemberLocationOrderByRelevanceInput = {
+  fields: Prisma.CompanyMemberLocationOrderByRelevanceFieldEnum | Prisma.CompanyMemberLocationOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CompanyMemberLocationCompanyMemberIdLocationIdCompoundUniqueInput = {
@@ -599,12 +606,12 @@ export type CompanyMemberLocationScalarWhereInput = {
   AND?: Prisma.CompanyMemberLocationScalarWhereInput | Prisma.CompanyMemberLocationScalarWhereInput[]
   OR?: Prisma.CompanyMemberLocationScalarWhereInput[]
   NOT?: Prisma.CompanyMemberLocationScalarWhereInput | Prisma.CompanyMemberLocationScalarWhereInput[]
-  id?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  tenantId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  companyId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  companyMemberId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  locationId?: Prisma.UuidFilter<"CompanyMemberLocation"> | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyMemberLocation"> | string | null
+  id?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  tenantId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  companyId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  locationId?: Prisma.StringFilter<"CompanyMemberLocation"> | string
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyMemberLocation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CompanyMemberLocation"> | Date | string
 }
 
@@ -900,33 +907,7 @@ export type CompanyMemberLocationSelect<ExtArgs extends runtime.Types.Extensions
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["companyMemberLocation"]>
 
-export type CompanyMemberLocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  companyMemberId?: boolean
-  locationId?: boolean
-  assignedByUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyMemberLocation"]>
 
-export type CompanyMemberLocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  companyMemberId?: boolean
-  locationId?: boolean
-  assignedByUserId?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyMemberLocation"]>
 
 export type CompanyMemberLocationSelectScalar = {
   id?: boolean
@@ -940,18 +921,6 @@ export type CompanyMemberLocationSelectScalar = {
 
 export type CompanyMemberLocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "companyMemberId" | "locationId" | "assignedByUserId" | "createdAt", ExtArgs["result"]["companyMemberLocation"]>
 export type CompanyMemberLocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}
-export type CompanyMemberLocationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-}
-export type CompanyMemberLocationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
@@ -1092,30 +1061,6 @@ export interface CompanyMemberLocationDelegate<ExtArgs extends runtime.Types.Ext
   createMany<T extends CompanyMemberLocationCreateManyArgs>(args?: Prisma.SelectSubset<T, CompanyMemberLocationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many CompanyMemberLocations and returns the data saved in the database.
-   * @param {CompanyMemberLocationCreateManyAndReturnArgs} args - Arguments to create many CompanyMemberLocations.
-   * @example
-   * // Create many CompanyMemberLocations
-   * const companyMemberLocation = await prisma.companyMemberLocation.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many CompanyMemberLocations and only return the `id`
-   * const companyMemberLocationWithIdOnly = await prisma.companyMemberLocation.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CompanyMemberLocationCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CompanyMemberLocationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMemberLocationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a CompanyMemberLocation.
    * @param {CompanyMemberLocationDeleteArgs} args - Arguments to delete one CompanyMemberLocation.
    * @example
@@ -1178,36 +1123,6 @@ export interface CompanyMemberLocationDelegate<ExtArgs extends runtime.Types.Ext
    * 
    */
   updateMany<T extends CompanyMemberLocationUpdateManyArgs>(args: Prisma.SelectSubset<T, CompanyMemberLocationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more CompanyMemberLocations and returns the data updated in the database.
-   * @param {CompanyMemberLocationUpdateManyAndReturnArgs} args - Arguments to update many CompanyMemberLocations.
-   * @example
-   * // Update many CompanyMemberLocations
-   * const companyMemberLocation = await prisma.companyMemberLocation.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more CompanyMemberLocations and only return the `id`
-   * const companyMemberLocationWithIdOnly = await prisma.companyMemberLocation.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CompanyMemberLocationUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CompanyMemberLocationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMemberLocationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CompanyMemberLocation.
@@ -1646,29 +1561,6 @@ export type CompanyMemberLocationCreateManyArgs<ExtArgs extends runtime.Types.Ex
 }
 
 /**
- * CompanyMemberLocation createManyAndReturn
- */
-export type CompanyMemberLocationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyMemberLocation
-   */
-  select?: Prisma.CompanyMemberLocationSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyMemberLocation
-   */
-  omit?: Prisma.CompanyMemberLocationOmit<ExtArgs> | null
-  /**
-   * The data used to create many CompanyMemberLocations.
-   */
-  data: Prisma.CompanyMemberLocationCreateManyInput | Prisma.CompanyMemberLocationCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyMemberLocationIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * CompanyMemberLocation update
  */
 export type CompanyMemberLocationUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1710,36 +1602,6 @@ export type CompanyMemberLocationUpdateManyArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many CompanyMemberLocations to update.
    */
   limit?: number
-}
-
-/**
- * CompanyMemberLocation updateManyAndReturn
- */
-export type CompanyMemberLocationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyMemberLocation
-   */
-  select?: Prisma.CompanyMemberLocationSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyMemberLocation
-   */
-  omit?: Prisma.CompanyMemberLocationOmit<ExtArgs> | null
-  /**
-   * The data used to update CompanyMemberLocations.
-   */
-  data: Prisma.XOR<Prisma.CompanyMemberLocationUpdateManyMutationInput, Prisma.CompanyMemberLocationUncheckedUpdateManyInput>
-  /**
-   * Filter which CompanyMemberLocations to update
-   */
-  where?: Prisma.CompanyMemberLocationWhereInput
-  /**
-   * Limit how many CompanyMemberLocations to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyMemberLocationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

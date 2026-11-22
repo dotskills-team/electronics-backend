@@ -180,12 +180,12 @@ export type PlatformRolePermissionWhereInput = {
   AND?: Prisma.PlatformRolePermissionWhereInput | Prisma.PlatformRolePermissionWhereInput[]
   OR?: Prisma.PlatformRolePermissionWhereInput[]
   NOT?: Prisma.PlatformRolePermissionWhereInput | Prisma.PlatformRolePermissionWhereInput[]
-  platformRoleId?: Prisma.UuidFilter<"PlatformRolePermission"> | string
-  permissionId?: Prisma.UuidFilter<"PlatformRolePermission"> | string
+  platformRoleId?: Prisma.StringFilter<"PlatformRolePermission"> | string
+  permissionId?: Prisma.StringFilter<"PlatformRolePermission"> | string
   effect?: Prisma.EnumPermissionEffectFilter<"PlatformRolePermission"> | $Enums.PermissionEffect
   conditions?: Prisma.JsonNullableFilter<"PlatformRolePermission">
   assignedAt?: Prisma.DateTimeFilter<"PlatformRolePermission"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"PlatformRolePermission"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"PlatformRolePermission"> | string | null
   platformRole?: Prisma.XOR<Prisma.PlatformRoleScalarRelationFilter, Prisma.PlatformRoleWhereInput>
   permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
 }
@@ -199,6 +199,7 @@ export type PlatformRolePermissionOrderByWithRelationInput = {
   assignedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   platformRole?: Prisma.PlatformRoleOrderByWithRelationInput
   permission?: Prisma.PermissionOrderByWithRelationInput
+  _relevance?: Prisma.PlatformRolePermissionOrderByRelevanceInput
 }
 
 export type PlatformRolePermissionWhereUniqueInput = Prisma.AtLeast<{
@@ -206,12 +207,12 @@ export type PlatformRolePermissionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PlatformRolePermissionWhereInput | Prisma.PlatformRolePermissionWhereInput[]
   OR?: Prisma.PlatformRolePermissionWhereInput[]
   NOT?: Prisma.PlatformRolePermissionWhereInput | Prisma.PlatformRolePermissionWhereInput[]
-  platformRoleId?: Prisma.UuidFilter<"PlatformRolePermission"> | string
-  permissionId?: Prisma.UuidFilter<"PlatformRolePermission"> | string
+  platformRoleId?: Prisma.StringFilter<"PlatformRolePermission"> | string
+  permissionId?: Prisma.StringFilter<"PlatformRolePermission"> | string
   effect?: Prisma.EnumPermissionEffectFilter<"PlatformRolePermission"> | $Enums.PermissionEffect
   conditions?: Prisma.JsonNullableFilter<"PlatformRolePermission">
   assignedAt?: Prisma.DateTimeFilter<"PlatformRolePermission"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"PlatformRolePermission"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"PlatformRolePermission"> | string | null
   platformRole?: Prisma.XOR<Prisma.PlatformRoleScalarRelationFilter, Prisma.PlatformRoleWhereInput>
   permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
 }, "platformRoleId_permissionId">
@@ -232,12 +233,12 @@ export type PlatformRolePermissionScalarWhereWithAggregatesInput = {
   AND?: Prisma.PlatformRolePermissionScalarWhereWithAggregatesInput | Prisma.PlatformRolePermissionScalarWhereWithAggregatesInput[]
   OR?: Prisma.PlatformRolePermissionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PlatformRolePermissionScalarWhereWithAggregatesInput | Prisma.PlatformRolePermissionScalarWhereWithAggregatesInput[]
-  platformRoleId?: Prisma.UuidWithAggregatesFilter<"PlatformRolePermission"> | string
-  permissionId?: Prisma.UuidWithAggregatesFilter<"PlatformRolePermission"> | string
+  platformRoleId?: Prisma.StringWithAggregatesFilter<"PlatformRolePermission"> | string
+  permissionId?: Prisma.StringWithAggregatesFilter<"PlatformRolePermission"> | string
   effect?: Prisma.EnumPermissionEffectWithAggregatesFilter<"PlatformRolePermission"> | $Enums.PermissionEffect
   conditions?: Prisma.JsonNullableWithAggregatesFilter<"PlatformRolePermission">
   assignedAt?: Prisma.DateTimeWithAggregatesFilter<"PlatformRolePermission"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"PlatformRolePermission"> | string | null
+  assignedByUserId?: Prisma.StringNullableWithAggregatesFilter<"PlatformRolePermission"> | string | null
 }
 
 export type PlatformRolePermissionCreateInput = {
@@ -309,6 +310,12 @@ export type PlatformRolePermissionListRelationFilter = {
 
 export type PlatformRolePermissionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PlatformRolePermissionOrderByRelevanceInput = {
+  fields: Prisma.PlatformRolePermissionOrderByRelevanceFieldEnum | Prisma.PlatformRolePermissionOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PlatformRolePermissionPlatformRoleIdPermissionIdCompoundUniqueInput = {
@@ -475,12 +482,12 @@ export type PlatformRolePermissionScalarWhereInput = {
   AND?: Prisma.PlatformRolePermissionScalarWhereInput | Prisma.PlatformRolePermissionScalarWhereInput[]
   OR?: Prisma.PlatformRolePermissionScalarWhereInput[]
   NOT?: Prisma.PlatformRolePermissionScalarWhereInput | Prisma.PlatformRolePermissionScalarWhereInput[]
-  platformRoleId?: Prisma.UuidFilter<"PlatformRolePermission"> | string
-  permissionId?: Prisma.UuidFilter<"PlatformRolePermission"> | string
+  platformRoleId?: Prisma.StringFilter<"PlatformRolePermission"> | string
+  permissionId?: Prisma.StringFilter<"PlatformRolePermission"> | string
   effect?: Prisma.EnumPermissionEffectFilter<"PlatformRolePermission"> | $Enums.PermissionEffect
   conditions?: Prisma.JsonNullableFilter<"PlatformRolePermission">
   assignedAt?: Prisma.DateTimeFilter<"PlatformRolePermission"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"PlatformRolePermission"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"PlatformRolePermission"> | string | null
 }
 
 export type PlatformRolePermissionCreateWithoutPermissionInput = {
@@ -602,27 +609,7 @@ export type PlatformRolePermissionSelect<ExtArgs extends runtime.Types.Extension
   permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["platformRolePermission"]>
 
-export type PlatformRolePermissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  platformRoleId?: boolean
-  permissionId?: boolean
-  effect?: boolean
-  conditions?: boolean
-  assignedAt?: boolean
-  assignedByUserId?: boolean
-  platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["platformRolePermission"]>
 
-export type PlatformRolePermissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  platformRoleId?: boolean
-  permissionId?: boolean
-  effect?: boolean
-  conditions?: boolean
-  assignedAt?: boolean
-  assignedByUserId?: boolean
-  platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["platformRolePermission"]>
 
 export type PlatformRolePermissionSelectScalar = {
   platformRoleId?: boolean
@@ -635,14 +622,6 @@ export type PlatformRolePermissionSelectScalar = {
 
 export type PlatformRolePermissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"platformRoleId" | "permissionId" | "effect" | "conditions" | "assignedAt" | "assignedByUserId", ExtArgs["result"]["platformRolePermission"]>
 export type PlatformRolePermissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
-}
-export type PlatformRolePermissionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
-}
-export type PlatformRolePermissionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
   permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }
@@ -778,30 +757,6 @@ export interface PlatformRolePermissionDelegate<ExtArgs extends runtime.Types.Ex
   createMany<T extends PlatformRolePermissionCreateManyArgs>(args?: Prisma.SelectSubset<T, PlatformRolePermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PlatformRolePermissions and returns the data saved in the database.
-   * @param {PlatformRolePermissionCreateManyAndReturnArgs} args - Arguments to create many PlatformRolePermissions.
-   * @example
-   * // Create many PlatformRolePermissions
-   * const platformRolePermission = await prisma.platformRolePermission.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PlatformRolePermissions and only return the `platformRoleId`
-   * const platformRolePermissionWithPlatformRoleIdOnly = await prisma.platformRolePermission.createManyAndReturn({
-   *   select: { platformRoleId: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PlatformRolePermissionCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PlatformRolePermissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformRolePermissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PlatformRolePermission.
    * @param {PlatformRolePermissionDeleteArgs} args - Arguments to delete one PlatformRolePermission.
    * @example
@@ -864,36 +819,6 @@ export interface PlatformRolePermissionDelegate<ExtArgs extends runtime.Types.Ex
    * 
    */
   updateMany<T extends PlatformRolePermissionUpdateManyArgs>(args: Prisma.SelectSubset<T, PlatformRolePermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PlatformRolePermissions and returns the data updated in the database.
-   * @param {PlatformRolePermissionUpdateManyAndReturnArgs} args - Arguments to update many PlatformRolePermissions.
-   * @example
-   * // Update many PlatformRolePermissions
-   * const platformRolePermission = await prisma.platformRolePermission.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PlatformRolePermissions and only return the `platformRoleId`
-   * const platformRolePermissionWithPlatformRoleIdOnly = await prisma.platformRolePermission.updateManyAndReturn({
-   *   select: { platformRoleId: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PlatformRolePermissionUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PlatformRolePermissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformRolePermissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PlatformRolePermission.
@@ -1329,29 +1254,6 @@ export type PlatformRolePermissionCreateManyArgs<ExtArgs extends runtime.Types.E
 }
 
 /**
- * PlatformRolePermission createManyAndReturn
- */
-export type PlatformRolePermissionCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformRolePermission
-   */
-  select?: Prisma.PlatformRolePermissionSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformRolePermission
-   */
-  omit?: Prisma.PlatformRolePermissionOmit<ExtArgs> | null
-  /**
-   * The data used to create many PlatformRolePermissions.
-   */
-  data: Prisma.PlatformRolePermissionCreateManyInput | Prisma.PlatformRolePermissionCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformRolePermissionIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PlatformRolePermission update
  */
 export type PlatformRolePermissionUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1393,36 +1295,6 @@ export type PlatformRolePermissionUpdateManyArgs<ExtArgs extends runtime.Types.E
    * Limit how many PlatformRolePermissions to update.
    */
   limit?: number
-}
-
-/**
- * PlatformRolePermission updateManyAndReturn
- */
-export type PlatformRolePermissionUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformRolePermission
-   */
-  select?: Prisma.PlatformRolePermissionSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformRolePermission
-   */
-  omit?: Prisma.PlatformRolePermissionOmit<ExtArgs> | null
-  /**
-   * The data used to update PlatformRolePermissions.
-   */
-  data: Prisma.XOR<Prisma.PlatformRolePermissionUpdateManyMutationInput, Prisma.PlatformRolePermissionUncheckedUpdateManyInput>
-  /**
-   * Filter which PlatformRolePermissions to update
-   */
-  where?: Prisma.PlatformRolePermissionWhereInput
-  /**
-   * Limit how many PlatformRolePermissions to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformRolePermissionIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

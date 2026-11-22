@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 import { SubscriptionStatus } from '../../generated/phase-1-prisma/enums';
+import { isSingleCompanyMode } from '../../config/single-company-mode';
 import { PrismaService } from '../../prisma/prisma.service';
 import type { CompanyContext } from '../../common/types/company-context.type';
 import type {
@@ -92,6 +93,7 @@ export class SetupStatusService {
    * expected result to report here, not an error.
    */
   private async isSubscriptionReady(companyId: string): Promise<boolean> {
+    if (isSingleCompanyMode()) return true;
     const subscription = await this.prisma.subscription.findFirst({
       where: { companyId },
       orderBy: { createdAt: 'desc' },

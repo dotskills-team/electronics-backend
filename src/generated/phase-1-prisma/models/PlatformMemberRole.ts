@@ -170,10 +170,10 @@ export type PlatformMemberRoleWhereInput = {
   AND?: Prisma.PlatformMemberRoleWhereInput | Prisma.PlatformMemberRoleWhereInput[]
   OR?: Prisma.PlatformMemberRoleWhereInput[]
   NOT?: Prisma.PlatformMemberRoleWhereInput | Prisma.PlatformMemberRoleWhereInput[]
-  platformMemberId?: Prisma.UuidFilter<"PlatformMemberRole"> | string
-  platformRoleId?: Prisma.UuidFilter<"PlatformMemberRole"> | string
+  platformMemberId?: Prisma.StringFilter<"PlatformMemberRole"> | string
+  platformRoleId?: Prisma.StringFilter<"PlatformMemberRole"> | string
   assignedAt?: Prisma.DateTimeFilter<"PlatformMemberRole"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"PlatformMemberRole"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"PlatformMemberRole"> | string | null
   platformMember?: Prisma.XOR<Prisma.PlatformMemberScalarRelationFilter, Prisma.PlatformMemberWhereInput>
   platformRole?: Prisma.XOR<Prisma.PlatformRoleScalarRelationFilter, Prisma.PlatformRoleWhereInput>
 }
@@ -185,6 +185,7 @@ export type PlatformMemberRoleOrderByWithRelationInput = {
   assignedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   platformMember?: Prisma.PlatformMemberOrderByWithRelationInput
   platformRole?: Prisma.PlatformRoleOrderByWithRelationInput
+  _relevance?: Prisma.PlatformMemberRoleOrderByRelevanceInput
 }
 
 export type PlatformMemberRoleWhereUniqueInput = Prisma.AtLeast<{
@@ -192,10 +193,10 @@ export type PlatformMemberRoleWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PlatformMemberRoleWhereInput | Prisma.PlatformMemberRoleWhereInput[]
   OR?: Prisma.PlatformMemberRoleWhereInput[]
   NOT?: Prisma.PlatformMemberRoleWhereInput | Prisma.PlatformMemberRoleWhereInput[]
-  platformMemberId?: Prisma.UuidFilter<"PlatformMemberRole"> | string
-  platformRoleId?: Prisma.UuidFilter<"PlatformMemberRole"> | string
+  platformMemberId?: Prisma.StringFilter<"PlatformMemberRole"> | string
+  platformRoleId?: Prisma.StringFilter<"PlatformMemberRole"> | string
   assignedAt?: Prisma.DateTimeFilter<"PlatformMemberRole"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"PlatformMemberRole"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"PlatformMemberRole"> | string | null
   platformMember?: Prisma.XOR<Prisma.PlatformMemberScalarRelationFilter, Prisma.PlatformMemberWhereInput>
   platformRole?: Prisma.XOR<Prisma.PlatformRoleScalarRelationFilter, Prisma.PlatformRoleWhereInput>
 }, "platformMemberId_platformRoleId">
@@ -214,10 +215,10 @@ export type PlatformMemberRoleScalarWhereWithAggregatesInput = {
   AND?: Prisma.PlatformMemberRoleScalarWhereWithAggregatesInput | Prisma.PlatformMemberRoleScalarWhereWithAggregatesInput[]
   OR?: Prisma.PlatformMemberRoleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PlatformMemberRoleScalarWhereWithAggregatesInput | Prisma.PlatformMemberRoleScalarWhereWithAggregatesInput[]
-  platformMemberId?: Prisma.UuidWithAggregatesFilter<"PlatformMemberRole"> | string
-  platformRoleId?: Prisma.UuidWithAggregatesFilter<"PlatformMemberRole"> | string
+  platformMemberId?: Prisma.StringWithAggregatesFilter<"PlatformMemberRole"> | string
+  platformRoleId?: Prisma.StringWithAggregatesFilter<"PlatformMemberRole"> | string
   assignedAt?: Prisma.DateTimeWithAggregatesFilter<"PlatformMemberRole"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"PlatformMemberRole"> | string | null
+  assignedByUserId?: Prisma.StringNullableWithAggregatesFilter<"PlatformMemberRole"> | string | null
 }
 
 export type PlatformMemberRoleCreateInput = {
@@ -275,6 +276,12 @@ export type PlatformMemberRoleListRelationFilter = {
 
 export type PlatformMemberRoleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PlatformMemberRoleOrderByRelevanceInput = {
+  fields: Prisma.PlatformMemberRoleOrderByRelevanceFieldEnum | Prisma.PlatformMemberRoleOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PlatformMemberRolePlatformMemberIdPlatformRoleIdCompoundUniqueInput = {
@@ -429,10 +436,10 @@ export type PlatformMemberRoleScalarWhereInput = {
   AND?: Prisma.PlatformMemberRoleScalarWhereInput | Prisma.PlatformMemberRoleScalarWhereInput[]
   OR?: Prisma.PlatformMemberRoleScalarWhereInput[]
   NOT?: Prisma.PlatformMemberRoleScalarWhereInput | Prisma.PlatformMemberRoleScalarWhereInput[]
-  platformMemberId?: Prisma.UuidFilter<"PlatformMemberRole"> | string
-  platformRoleId?: Prisma.UuidFilter<"PlatformMemberRole"> | string
+  platformMemberId?: Prisma.StringFilter<"PlatformMemberRole"> | string
+  platformRoleId?: Prisma.StringFilter<"PlatformMemberRole"> | string
   assignedAt?: Prisma.DateTimeFilter<"PlatformMemberRole"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"PlatformMemberRole"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"PlatformMemberRole"> | string | null
 }
 
 export type PlatformMemberRoleCreateWithoutPlatformRoleInput = {
@@ -532,23 +539,7 @@ export type PlatformMemberRoleSelect<ExtArgs extends runtime.Types.Extensions.In
   platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["platformMemberRole"]>
 
-export type PlatformMemberRoleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  platformMemberId?: boolean
-  platformRoleId?: boolean
-  assignedAt?: boolean
-  assignedByUserId?: boolean
-  platformMember?: boolean | Prisma.PlatformMemberDefaultArgs<ExtArgs>
-  platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["platformMemberRole"]>
 
-export type PlatformMemberRoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  platformMemberId?: boolean
-  platformRoleId?: boolean
-  assignedAt?: boolean
-  assignedByUserId?: boolean
-  platformMember?: boolean | Prisma.PlatformMemberDefaultArgs<ExtArgs>
-  platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["platformMemberRole"]>
 
 export type PlatformMemberRoleSelectScalar = {
   platformMemberId?: boolean
@@ -559,14 +550,6 @@ export type PlatformMemberRoleSelectScalar = {
 
 export type PlatformMemberRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"platformMemberId" | "platformRoleId" | "assignedAt" | "assignedByUserId", ExtArgs["result"]["platformMemberRole"]>
 export type PlatformMemberRoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  platformMember?: boolean | Prisma.PlatformMemberDefaultArgs<ExtArgs>
-  platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
-}
-export type PlatformMemberRoleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  platformMember?: boolean | Prisma.PlatformMemberDefaultArgs<ExtArgs>
-  platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
-}
-export type PlatformMemberRoleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   platformMember?: boolean | Prisma.PlatformMemberDefaultArgs<ExtArgs>
   platformRole?: boolean | Prisma.PlatformRoleDefaultArgs<ExtArgs>
 }
@@ -700,30 +683,6 @@ export interface PlatformMemberRoleDelegate<ExtArgs extends runtime.Types.Extens
   createMany<T extends PlatformMemberRoleCreateManyArgs>(args?: Prisma.SelectSubset<T, PlatformMemberRoleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PlatformMemberRoles and returns the data saved in the database.
-   * @param {PlatformMemberRoleCreateManyAndReturnArgs} args - Arguments to create many PlatformMemberRoles.
-   * @example
-   * // Create many PlatformMemberRoles
-   * const platformMemberRole = await prisma.platformMemberRole.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PlatformMemberRoles and only return the `platformMemberId`
-   * const platformMemberRoleWithPlatformMemberIdOnly = await prisma.platformMemberRole.createManyAndReturn({
-   *   select: { platformMemberId: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PlatformMemberRoleCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PlatformMemberRoleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformMemberRolePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PlatformMemberRole.
    * @param {PlatformMemberRoleDeleteArgs} args - Arguments to delete one PlatformMemberRole.
    * @example
@@ -786,36 +745,6 @@ export interface PlatformMemberRoleDelegate<ExtArgs extends runtime.Types.Extens
    * 
    */
   updateMany<T extends PlatformMemberRoleUpdateManyArgs>(args: Prisma.SelectSubset<T, PlatformMemberRoleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PlatformMemberRoles and returns the data updated in the database.
-   * @param {PlatformMemberRoleUpdateManyAndReturnArgs} args - Arguments to update many PlatformMemberRoles.
-   * @example
-   * // Update many PlatformMemberRoles
-   * const platformMemberRole = await prisma.platformMemberRole.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PlatformMemberRoles and only return the `platformMemberId`
-   * const platformMemberRoleWithPlatformMemberIdOnly = await prisma.platformMemberRole.updateManyAndReturn({
-   *   select: { platformMemberId: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PlatformMemberRoleUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PlatformMemberRoleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformMemberRolePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PlatformMemberRole.
@@ -1249,29 +1178,6 @@ export type PlatformMemberRoleCreateManyArgs<ExtArgs extends runtime.Types.Exten
 }
 
 /**
- * PlatformMemberRole createManyAndReturn
- */
-export type PlatformMemberRoleCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformMemberRole
-   */
-  select?: Prisma.PlatformMemberRoleSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformMemberRole
-   */
-  omit?: Prisma.PlatformMemberRoleOmit<ExtArgs> | null
-  /**
-   * The data used to create many PlatformMemberRoles.
-   */
-  data: Prisma.PlatformMemberRoleCreateManyInput | Prisma.PlatformMemberRoleCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformMemberRoleIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PlatformMemberRole update
  */
 export type PlatformMemberRoleUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1313,36 +1219,6 @@ export type PlatformMemberRoleUpdateManyArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many PlatformMemberRoles to update.
    */
   limit?: number
-}
-
-/**
- * PlatformMemberRole updateManyAndReturn
- */
-export type PlatformMemberRoleUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformMemberRole
-   */
-  select?: Prisma.PlatformMemberRoleSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformMemberRole
-   */
-  omit?: Prisma.PlatformMemberRoleOmit<ExtArgs> | null
-  /**
-   * The data used to update PlatformMemberRoles.
-   */
-  data: Prisma.XOR<Prisma.PlatformMemberRoleUpdateManyMutationInput, Prisma.PlatformMemberRoleUncheckedUpdateManyInput>
-  /**
-   * Filter which PlatformMemberRoles to update
-   */
-  where?: Prisma.PlatformMemberRoleWhereInput
-  /**
-   * Limit how many PlatformMemberRoles to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformMemberRoleIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

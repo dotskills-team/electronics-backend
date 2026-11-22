@@ -222,15 +222,15 @@ export type SubscriptionEventWhereInput = {
   AND?: Prisma.SubscriptionEventWhereInput | Prisma.SubscriptionEventWhereInput[]
   OR?: Prisma.SubscriptionEventWhereInput[]
   NOT?: Prisma.SubscriptionEventWhereInput | Prisma.SubscriptionEventWhereInput[]
-  id?: Prisma.UuidFilter<"SubscriptionEvent"> | string
-  subscriptionId?: Prisma.UuidFilter<"SubscriptionEvent"> | string
-  tenantId?: Prisma.UuidFilter<"SubscriptionEvent"> | string
-  companyId?: Prisma.UuidNullableFilter<"SubscriptionEvent"> | string | null
+  id?: Prisma.StringFilter<"SubscriptionEvent"> | string
+  subscriptionId?: Prisma.StringFilter<"SubscriptionEvent"> | string
+  tenantId?: Prisma.StringFilter<"SubscriptionEvent"> | string
+  companyId?: Prisma.StringNullableFilter<"SubscriptionEvent"> | string | null
   fromStatus?: Prisma.EnumSubscriptionStatusNullableFilter<"SubscriptionEvent"> | $Enums.SubscriptionStatus | null
   toStatus?: Prisma.EnumSubscriptionStatusFilter<"SubscriptionEvent"> | $Enums.SubscriptionStatus
   reason?: Prisma.StringFilter<"SubscriptionEvent"> | string
   source?: Prisma.StringFilter<"SubscriptionEvent"> | string
-  actorUserId?: Prisma.UuidNullableFilter<"SubscriptionEvent"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"SubscriptionEvent"> | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"SubscriptionEvent"> | string | null
   metadata?: Prisma.JsonNullableFilter<"SubscriptionEvent">
   createdAt?: Prisma.DateTimeFilter<"SubscriptionEvent"> | Date | string
@@ -251,6 +251,7 @@ export type SubscriptionEventOrderByWithRelationInput = {
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   subscription?: Prisma.SubscriptionOrderByWithRelationInput
+  _relevance?: Prisma.SubscriptionEventOrderByRelevanceInput
 }
 
 export type SubscriptionEventWhereUniqueInput = Prisma.AtLeast<{
@@ -259,14 +260,14 @@ export type SubscriptionEventWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SubscriptionEventWhereInput | Prisma.SubscriptionEventWhereInput[]
   OR?: Prisma.SubscriptionEventWhereInput[]
   NOT?: Prisma.SubscriptionEventWhereInput | Prisma.SubscriptionEventWhereInput[]
-  subscriptionId?: Prisma.UuidFilter<"SubscriptionEvent"> | string
-  tenantId?: Prisma.UuidFilter<"SubscriptionEvent"> | string
-  companyId?: Prisma.UuidNullableFilter<"SubscriptionEvent"> | string | null
+  subscriptionId?: Prisma.StringFilter<"SubscriptionEvent"> | string
+  tenantId?: Prisma.StringFilter<"SubscriptionEvent"> | string
+  companyId?: Prisma.StringNullableFilter<"SubscriptionEvent"> | string | null
   fromStatus?: Prisma.EnumSubscriptionStatusNullableFilter<"SubscriptionEvent"> | $Enums.SubscriptionStatus | null
   toStatus?: Prisma.EnumSubscriptionStatusFilter<"SubscriptionEvent"> | $Enums.SubscriptionStatus
   reason?: Prisma.StringFilter<"SubscriptionEvent"> | string
   source?: Prisma.StringFilter<"SubscriptionEvent"> | string
-  actorUserId?: Prisma.UuidNullableFilter<"SubscriptionEvent"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"SubscriptionEvent"> | string | null
   metadata?: Prisma.JsonNullableFilter<"SubscriptionEvent">
   createdAt?: Prisma.DateTimeFilter<"SubscriptionEvent"> | Date | string
   subscription?: Prisma.XOR<Prisma.SubscriptionScalarRelationFilter, Prisma.SubscriptionWhereInput>
@@ -294,15 +295,15 @@ export type SubscriptionEventScalarWhereWithAggregatesInput = {
   AND?: Prisma.SubscriptionEventScalarWhereWithAggregatesInput | Prisma.SubscriptionEventScalarWhereWithAggregatesInput[]
   OR?: Prisma.SubscriptionEventScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SubscriptionEventScalarWhereWithAggregatesInput | Prisma.SubscriptionEventScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"SubscriptionEvent"> | string
-  subscriptionId?: Prisma.UuidWithAggregatesFilter<"SubscriptionEvent"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"SubscriptionEvent"> | string
-  companyId?: Prisma.UuidNullableWithAggregatesFilter<"SubscriptionEvent"> | string | null
+  id?: Prisma.StringWithAggregatesFilter<"SubscriptionEvent"> | string
+  subscriptionId?: Prisma.StringWithAggregatesFilter<"SubscriptionEvent"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"SubscriptionEvent"> | string
+  companyId?: Prisma.StringNullableWithAggregatesFilter<"SubscriptionEvent"> | string | null
   fromStatus?: Prisma.EnumSubscriptionStatusNullableWithAggregatesFilter<"SubscriptionEvent"> | $Enums.SubscriptionStatus | null
   toStatus?: Prisma.EnumSubscriptionStatusWithAggregatesFilter<"SubscriptionEvent"> | $Enums.SubscriptionStatus
   reason?: Prisma.StringWithAggregatesFilter<"SubscriptionEvent"> | string
   source?: Prisma.StringWithAggregatesFilter<"SubscriptionEvent"> | string
-  actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"SubscriptionEvent"> | string | null
+  actorUserId?: Prisma.StringNullableWithAggregatesFilter<"SubscriptionEvent"> | string | null
   idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"SubscriptionEvent"> | string | null
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"SubscriptionEvent">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SubscriptionEvent"> | Date | string
@@ -420,6 +421,12 @@ export type SubscriptionEventListRelationFilter = {
 
 export type SubscriptionEventOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SubscriptionEventOrderByRelevanceInput = {
+  fields: Prisma.SubscriptionEventOrderByRelevanceFieldEnum | Prisma.SubscriptionEventOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type SubscriptionEventCountOrderByAggregateInput = {
@@ -569,15 +576,15 @@ export type SubscriptionEventScalarWhereInput = {
   AND?: Prisma.SubscriptionEventScalarWhereInput | Prisma.SubscriptionEventScalarWhereInput[]
   OR?: Prisma.SubscriptionEventScalarWhereInput[]
   NOT?: Prisma.SubscriptionEventScalarWhereInput | Prisma.SubscriptionEventScalarWhereInput[]
-  id?: Prisma.UuidFilter<"SubscriptionEvent"> | string
-  subscriptionId?: Prisma.UuidFilter<"SubscriptionEvent"> | string
-  tenantId?: Prisma.UuidFilter<"SubscriptionEvent"> | string
-  companyId?: Prisma.UuidNullableFilter<"SubscriptionEvent"> | string | null
+  id?: Prisma.StringFilter<"SubscriptionEvent"> | string
+  subscriptionId?: Prisma.StringFilter<"SubscriptionEvent"> | string
+  tenantId?: Prisma.StringFilter<"SubscriptionEvent"> | string
+  companyId?: Prisma.StringNullableFilter<"SubscriptionEvent"> | string | null
   fromStatus?: Prisma.EnumSubscriptionStatusNullableFilter<"SubscriptionEvent"> | $Enums.SubscriptionStatus | null
   toStatus?: Prisma.EnumSubscriptionStatusFilter<"SubscriptionEvent"> | $Enums.SubscriptionStatus
   reason?: Prisma.StringFilter<"SubscriptionEvent"> | string
   source?: Prisma.StringFilter<"SubscriptionEvent"> | string
-  actorUserId?: Prisma.UuidNullableFilter<"SubscriptionEvent"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"SubscriptionEvent"> | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"SubscriptionEvent"> | string | null
   metadata?: Prisma.JsonNullableFilter<"SubscriptionEvent">
   createdAt?: Prisma.DateTimeFilter<"SubscriptionEvent"> | Date | string
@@ -657,37 +664,7 @@ export type SubscriptionEventSelect<ExtArgs extends runtime.Types.Extensions.Int
   subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subscriptionEvent"]>
 
-export type SubscriptionEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  subscriptionId?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  fromStatus?: boolean
-  toStatus?: boolean
-  reason?: boolean
-  source?: boolean
-  actorUserId?: boolean
-  idempotencyKey?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["subscriptionEvent"]>
 
-export type SubscriptionEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  subscriptionId?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  fromStatus?: boolean
-  toStatus?: boolean
-  reason?: boolean
-  source?: boolean
-  actorUserId?: boolean
-  idempotencyKey?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["subscriptionEvent"]>
 
 export type SubscriptionEventSelectScalar = {
   id?: boolean
@@ -706,12 +683,6 @@ export type SubscriptionEventSelectScalar = {
 
 export type SubscriptionEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subscriptionId" | "tenantId" | "companyId" | "fromStatus" | "toStatus" | "reason" | "source" | "actorUserId" | "idempotencyKey" | "metadata" | "createdAt", ExtArgs["result"]["subscriptionEvent"]>
 export type SubscriptionEventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-}
-export type SubscriptionEventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
-}
-export type SubscriptionEventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
 }
 
@@ -851,30 +822,6 @@ export interface SubscriptionEventDelegate<ExtArgs extends runtime.Types.Extensi
   createMany<T extends SubscriptionEventCreateManyArgs>(args?: Prisma.SelectSubset<T, SubscriptionEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many SubscriptionEvents and returns the data saved in the database.
-   * @param {SubscriptionEventCreateManyAndReturnArgs} args - Arguments to create many SubscriptionEvents.
-   * @example
-   * // Create many SubscriptionEvents
-   * const subscriptionEvent = await prisma.subscriptionEvent.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many SubscriptionEvents and only return the `id`
-   * const subscriptionEventWithIdOnly = await prisma.subscriptionEvent.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends SubscriptionEventCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SubscriptionEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a SubscriptionEvent.
    * @param {SubscriptionEventDeleteArgs} args - Arguments to delete one SubscriptionEvent.
    * @example
@@ -937,36 +884,6 @@ export interface SubscriptionEventDelegate<ExtArgs extends runtime.Types.Extensi
    * 
    */
   updateMany<T extends SubscriptionEventUpdateManyArgs>(args: Prisma.SelectSubset<T, SubscriptionEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more SubscriptionEvents and returns the data updated in the database.
-   * @param {SubscriptionEventUpdateManyAndReturnArgs} args - Arguments to update many SubscriptionEvents.
-   * @example
-   * // Update many SubscriptionEvents
-   * const subscriptionEvent = await prisma.subscriptionEvent.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more SubscriptionEvents and only return the `id`
-   * const subscriptionEventWithIdOnly = await prisma.subscriptionEvent.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends SubscriptionEventUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SubscriptionEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one SubscriptionEvent.
@@ -1407,29 +1324,6 @@ export type SubscriptionEventCreateManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * SubscriptionEvent createManyAndReturn
- */
-export type SubscriptionEventCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SubscriptionEvent
-   */
-  select?: Prisma.SubscriptionEventSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the SubscriptionEvent
-   */
-  omit?: Prisma.SubscriptionEventOmit<ExtArgs> | null
-  /**
-   * The data used to create many SubscriptionEvents.
-   */
-  data: Prisma.SubscriptionEventCreateManyInput | Prisma.SubscriptionEventCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SubscriptionEventIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * SubscriptionEvent update
  */
 export type SubscriptionEventUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1471,36 +1365,6 @@ export type SubscriptionEventUpdateManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many SubscriptionEvents to update.
    */
   limit?: number
-}
-
-/**
- * SubscriptionEvent updateManyAndReturn
- */
-export type SubscriptionEventUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SubscriptionEvent
-   */
-  select?: Prisma.SubscriptionEventSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the SubscriptionEvent
-   */
-  omit?: Prisma.SubscriptionEventOmit<ExtArgs> | null
-  /**
-   * The data used to update SubscriptionEvents.
-   */
-  data: Prisma.XOR<Prisma.SubscriptionEventUpdateManyMutationInput, Prisma.SubscriptionEventUncheckedUpdateManyInput>
-  /**
-   * Filter which SubscriptionEvents to update
-   */
-  where?: Prisma.SubscriptionEventWhereInput
-  /**
-   * Limit how many SubscriptionEvents to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SubscriptionEventIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

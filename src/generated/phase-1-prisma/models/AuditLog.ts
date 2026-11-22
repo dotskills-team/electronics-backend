@@ -235,15 +235,15 @@ export type AuditLogWhereInput = {
   AND?: Prisma.AuditLogWhereInput | Prisma.AuditLogWhereInput[]
   OR?: Prisma.AuditLogWhereInput[]
   NOT?: Prisma.AuditLogWhereInput | Prisma.AuditLogWhereInput[]
-  id?: Prisma.UuidFilter<"AuditLog"> | string
-  tenantId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  companyId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
+  id?: Prisma.StringFilter<"AuditLog"> | string
+  tenantId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  companyId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   actorType?: Prisma.EnumAuditActorTypeFilter<"AuditLog"> | $Enums.AuditActorType
   action?: Prisma.StringFilter<"AuditLog"> | string
   entityType?: Prisma.StringFilter<"AuditLog"> | string
-  entityId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  requestId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
+  entityId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   userAgent?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   beforeData?: Prisma.JsonNullableFilter<"AuditLog">
@@ -274,6 +274,7 @@ export type AuditLogOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   company?: Prisma.CompanyOrderByWithRelationInput
   actor?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.AuditLogOrderByRelevanceInput
 }
 
 export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
@@ -281,14 +282,14 @@ export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AuditLogWhereInput | Prisma.AuditLogWhereInput[]
   OR?: Prisma.AuditLogWhereInput[]
   NOT?: Prisma.AuditLogWhereInput | Prisma.AuditLogWhereInput[]
-  tenantId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  companyId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
+  tenantId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  companyId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   actorType?: Prisma.EnumAuditActorTypeFilter<"AuditLog"> | $Enums.AuditActorType
   action?: Prisma.StringFilter<"AuditLog"> | string
   entityType?: Prisma.StringFilter<"AuditLog"> | string
-  entityId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  requestId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
+  entityId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   userAgent?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   beforeData?: Prisma.JsonNullableFilter<"AuditLog">
@@ -325,15 +326,15 @@ export type AuditLogScalarWhereWithAggregatesInput = {
   AND?: Prisma.AuditLogScalarWhereWithAggregatesInput | Prisma.AuditLogScalarWhereWithAggregatesInput[]
   OR?: Prisma.AuditLogScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AuditLogScalarWhereWithAggregatesInput | Prisma.AuditLogScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"AuditLog"> | string
-  tenantId?: Prisma.UuidNullableWithAggregatesFilter<"AuditLog"> | string | null
-  companyId?: Prisma.UuidNullableWithAggregatesFilter<"AuditLog"> | string | null
-  actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"AuditLog"> | string | null
+  id?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
+  tenantId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+  companyId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+  actorUserId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
   actorType?: Prisma.EnumAuditActorTypeWithAggregatesFilter<"AuditLog"> | $Enums.AuditActorType
   action?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
   entityType?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
-  entityId?: Prisma.UuidNullableWithAggregatesFilter<"AuditLog"> | string | null
-  requestId?: Prisma.UuidNullableWithAggregatesFilter<"AuditLog"> | string | null
+  entityId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
   beforeData?: Prisma.JsonNullableWithAggregatesFilter<"AuditLog">
@@ -473,6 +474,12 @@ export type AuditLogListRelationFilter = {
 
 export type AuditLogOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type AuditLogOrderByRelevanceInput = {
+  fields: Prisma.AuditLogOrderByRelevanceFieldEnum | Prisma.AuditLogOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type AuditLogCountOrderByAggregateInput = {
@@ -717,15 +724,15 @@ export type AuditLogScalarWhereInput = {
   AND?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
   OR?: Prisma.AuditLogScalarWhereInput[]
   NOT?: Prisma.AuditLogScalarWhereInput | Prisma.AuditLogScalarWhereInput[]
-  id?: Prisma.UuidFilter<"AuditLog"> | string
-  tenantId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  companyId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  actorUserId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
+  id?: Prisma.StringFilter<"AuditLog"> | string
+  tenantId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  companyId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  actorUserId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   actorType?: Prisma.EnumAuditActorTypeFilter<"AuditLog"> | $Enums.AuditActorType
   action?: Prisma.StringFilter<"AuditLog"> | string
   entityType?: Prisma.StringFilter<"AuditLog"> | string
-  entityId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
-  requestId?: Prisma.UuidNullableFilter<"AuditLog"> | string | null
+  entityId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   userAgent?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   beforeData?: Prisma.JsonNullableFilter<"AuditLog">
@@ -1081,47 +1088,7 @@ export type AuditLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }, ExtArgs["result"]["auditLog"]>
 
-export type AuditLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  actorUserId?: boolean
-  actorType?: boolean
-  action?: boolean
-  entityType?: boolean
-  entityId?: boolean
-  requestId?: boolean
-  ipAddress?: boolean
-  userAgent?: boolean
-  beforeData?: boolean
-  afterData?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.AuditLog$tenantArgs<ExtArgs>
-  company?: boolean | Prisma.AuditLog$companyArgs<ExtArgs>
-  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
-}, ExtArgs["result"]["auditLog"]>
 
-export type AuditLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  actorUserId?: boolean
-  actorType?: boolean
-  action?: boolean
-  entityType?: boolean
-  entityId?: boolean
-  requestId?: boolean
-  ipAddress?: boolean
-  userAgent?: boolean
-  beforeData?: boolean
-  afterData?: boolean
-  metadata?: boolean
-  createdAt?: boolean
-  tenant?: boolean | Prisma.AuditLog$tenantArgs<ExtArgs>
-  company?: boolean | Prisma.AuditLog$companyArgs<ExtArgs>
-  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
-}, ExtArgs["result"]["auditLog"]>
 
 export type AuditLogSelectScalar = {
   id?: boolean
@@ -1143,16 +1110,6 @@ export type AuditLogSelectScalar = {
 
 export type AuditLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "actorUserId" | "actorType" | "action" | "entityType" | "entityId" | "requestId" | "ipAddress" | "userAgent" | "beforeData" | "afterData" | "metadata" | "createdAt", ExtArgs["result"]["auditLog"]>
 export type AuditLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.AuditLog$tenantArgs<ExtArgs>
-  company?: boolean | Prisma.AuditLog$companyArgs<ExtArgs>
-  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
-}
-export type AuditLogIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.AuditLog$tenantArgs<ExtArgs>
-  company?: boolean | Prisma.AuditLog$companyArgs<ExtArgs>
-  actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
-}
-export type AuditLogIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.AuditLog$tenantArgs<ExtArgs>
   company?: boolean | Prisma.AuditLog$companyArgs<ExtArgs>
   actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
@@ -1299,30 +1256,6 @@ export interface AuditLogDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends AuditLogCreateManyArgs>(args?: Prisma.SelectSubset<T, AuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many AuditLogs and returns the data saved in the database.
-   * @param {AuditLogCreateManyAndReturnArgs} args - Arguments to create many AuditLogs.
-   * @example
-   * // Create many AuditLogs
-   * const auditLog = await prisma.auditLog.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many AuditLogs and only return the `id`
-   * const auditLogWithIdOnly = await prisma.auditLog.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends AuditLogCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, AuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a AuditLog.
    * @param {AuditLogDeleteArgs} args - Arguments to delete one AuditLog.
    * @example
@@ -1385,36 +1318,6 @@ export interface AuditLogDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends AuditLogUpdateManyArgs>(args: Prisma.SelectSubset<T, AuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more AuditLogs and returns the data updated in the database.
-   * @param {AuditLogUpdateManyAndReturnArgs} args - Arguments to update many AuditLogs.
-   * @example
-   * // Update many AuditLogs
-   * const auditLog = await prisma.auditLog.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more AuditLogs and only return the `id`
-   * const auditLogWithIdOnly = await prisma.auditLog.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends AuditLogUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, AuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one AuditLog.
@@ -1860,29 +1763,6 @@ export type AuditLogCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * AuditLog createManyAndReturn
- */
-export type AuditLogCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AuditLog
-   */
-  select?: Prisma.AuditLogSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the AuditLog
-   */
-  omit?: Prisma.AuditLogOmit<ExtArgs> | null
-  /**
-   * The data used to create many AuditLogs.
-   */
-  data: Prisma.AuditLogCreateManyInput | Prisma.AuditLogCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AuditLogIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * AuditLog update
  */
 export type AuditLogUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1924,36 +1804,6 @@ export type AuditLogUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many AuditLogs to update.
    */
   limit?: number
-}
-
-/**
- * AuditLog updateManyAndReturn
- */
-export type AuditLogUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AuditLog
-   */
-  select?: Prisma.AuditLogSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the AuditLog
-   */
-  omit?: Prisma.AuditLogOmit<ExtArgs> | null
-  /**
-   * The data used to update AuditLogs.
-   */
-  data: Prisma.XOR<Prisma.AuditLogUpdateManyMutationInput, Prisma.AuditLogUncheckedUpdateManyInput>
-  /**
-   * Filter which AuditLogs to update
-   */
-  where?: Prisma.AuditLogWhereInput
-  /**
-   * Limit how many AuditLogs to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AuditLogIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -198,8 +198,8 @@ export type LoginEventWhereInput = {
   AND?: Prisma.LoginEventWhereInput | Prisma.LoginEventWhereInput[]
   OR?: Prisma.LoginEventWhereInput[]
   NOT?: Prisma.LoginEventWhereInput | Prisma.LoginEventWhereInput[]
-  id?: Prisma.UuidFilter<"LoginEvent"> | string
-  userId?: Prisma.UuidNullableFilter<"LoginEvent"> | string | null
+  id?: Prisma.StringFilter<"LoginEvent"> | string
+  userId?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
   email?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
   success?: Prisma.BoolFilter<"LoginEvent"> | boolean
   reason?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
@@ -219,6 +219,7 @@ export type LoginEventOrderByWithRelationInput = {
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.LoginEventOrderByRelevanceInput
 }
 
 export type LoginEventWhereUniqueInput = Prisma.AtLeast<{
@@ -226,7 +227,7 @@ export type LoginEventWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.LoginEventWhereInput | Prisma.LoginEventWhereInput[]
   OR?: Prisma.LoginEventWhereInput[]
   NOT?: Prisma.LoginEventWhereInput | Prisma.LoginEventWhereInput[]
-  userId?: Prisma.UuidNullableFilter<"LoginEvent"> | string | null
+  userId?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
   email?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
   success?: Prisma.BoolFilter<"LoginEvent"> | boolean
   reason?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
@@ -254,8 +255,8 @@ export type LoginEventScalarWhereWithAggregatesInput = {
   AND?: Prisma.LoginEventScalarWhereWithAggregatesInput | Prisma.LoginEventScalarWhereWithAggregatesInput[]
   OR?: Prisma.LoginEventScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LoginEventScalarWhereWithAggregatesInput | Prisma.LoginEventScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"LoginEvent"> | string
-  userId?: Prisma.UuidNullableWithAggregatesFilter<"LoginEvent"> | string | null
+  id?: Prisma.StringWithAggregatesFilter<"LoginEvent"> | string
+  userId?: Prisma.StringNullableWithAggregatesFilter<"LoginEvent"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"LoginEvent"> | string | null
   success?: Prisma.BoolWithAggregatesFilter<"LoginEvent"> | boolean
   reason?: Prisma.StringNullableWithAggregatesFilter<"LoginEvent"> | string | null
@@ -348,6 +349,12 @@ export type LoginEventListRelationFilter = {
 
 export type LoginEventOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type LoginEventOrderByRelevanceInput = {
+  fields: Prisma.LoginEventOrderByRelevanceFieldEnum | Prisma.LoginEventOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type LoginEventCountOrderByAggregateInput = {
@@ -479,8 +486,8 @@ export type LoginEventScalarWhereInput = {
   AND?: Prisma.LoginEventScalarWhereInput | Prisma.LoginEventScalarWhereInput[]
   OR?: Prisma.LoginEventScalarWhereInput[]
   NOT?: Prisma.LoginEventScalarWhereInput | Prisma.LoginEventScalarWhereInput[]
-  id?: Prisma.UuidFilter<"LoginEvent"> | string
-  userId?: Prisma.UuidNullableFilter<"LoginEvent"> | string | null
+  id?: Prisma.StringFilter<"LoginEvent"> | string
+  userId?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
   email?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
   success?: Prisma.BoolFilter<"LoginEvent"> | boolean
   reason?: Prisma.StringNullableFilter<"LoginEvent"> | string | null
@@ -543,29 +550,7 @@ export type LoginEventSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   user?: boolean | Prisma.LoginEvent$userArgs<ExtArgs>
 }, ExtArgs["result"]["loginEvent"]>
 
-export type LoginEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  email?: boolean
-  success?: boolean
-  reason?: boolean
-  ipAddress?: boolean
-  userAgent?: boolean
-  occurredAt?: boolean
-  user?: boolean | Prisma.LoginEvent$userArgs<ExtArgs>
-}, ExtArgs["result"]["loginEvent"]>
 
-export type LoginEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  email?: boolean
-  success?: boolean
-  reason?: boolean
-  ipAddress?: boolean
-  userAgent?: boolean
-  occurredAt?: boolean
-  user?: boolean | Prisma.LoginEvent$userArgs<ExtArgs>
-}, ExtArgs["result"]["loginEvent"]>
 
 export type LoginEventSelectScalar = {
   id?: boolean
@@ -580,12 +565,6 @@ export type LoginEventSelectScalar = {
 
 export type LoginEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "email" | "success" | "reason" | "ipAddress" | "userAgent" | "occurredAt", ExtArgs["result"]["loginEvent"]>
 export type LoginEventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.LoginEvent$userArgs<ExtArgs>
-}
-export type LoginEventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.LoginEvent$userArgs<ExtArgs>
-}
-export type LoginEventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.LoginEvent$userArgs<ExtArgs>
 }
 
@@ -721,30 +700,6 @@ export interface LoginEventDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends LoginEventCreateManyArgs>(args?: Prisma.SelectSubset<T, LoginEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many LoginEvents and returns the data saved in the database.
-   * @param {LoginEventCreateManyAndReturnArgs} args - Arguments to create many LoginEvents.
-   * @example
-   * // Create many LoginEvents
-   * const loginEvent = await prisma.loginEvent.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many LoginEvents and only return the `id`
-   * const loginEventWithIdOnly = await prisma.loginEvent.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends LoginEventCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, LoginEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoginEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a LoginEvent.
    * @param {LoginEventDeleteArgs} args - Arguments to delete one LoginEvent.
    * @example
@@ -807,36 +762,6 @@ export interface LoginEventDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends LoginEventUpdateManyArgs>(args: Prisma.SelectSubset<T, LoginEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more LoginEvents and returns the data updated in the database.
-   * @param {LoginEventUpdateManyAndReturnArgs} args - Arguments to update many LoginEvents.
-   * @example
-   * // Update many LoginEvents
-   * const loginEvent = await prisma.loginEvent.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more LoginEvents and only return the `id`
-   * const loginEventWithIdOnly = await prisma.loginEvent.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends LoginEventUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, LoginEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoginEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one LoginEvent.
@@ -1273,29 +1198,6 @@ export type LoginEventCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * LoginEvent createManyAndReturn
- */
-export type LoginEventCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the LoginEvent
-   */
-  select?: Prisma.LoginEventSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the LoginEvent
-   */
-  omit?: Prisma.LoginEventOmit<ExtArgs> | null
-  /**
-   * The data used to create many LoginEvents.
-   */
-  data: Prisma.LoginEventCreateManyInput | Prisma.LoginEventCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.LoginEventIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * LoginEvent update
  */
 export type LoginEventUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1337,36 +1239,6 @@ export type LoginEventUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many LoginEvents to update.
    */
   limit?: number
-}
-
-/**
- * LoginEvent updateManyAndReturn
- */
-export type LoginEventUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the LoginEvent
-   */
-  select?: Prisma.LoginEventSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the LoginEvent
-   */
-  omit?: Prisma.LoginEventOmit<ExtArgs> | null
-  /**
-   * The data used to update LoginEvents.
-   */
-  data: Prisma.XOR<Prisma.LoginEventUpdateManyMutationInput, Prisma.LoginEventUncheckedUpdateManyInput>
-  /**
-   * Filter which LoginEvents to update
-   */
-  where?: Prisma.LoginEventWhereInput
-  /**
-   * Limit how many LoginEvents to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.LoginEventIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

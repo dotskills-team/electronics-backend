@@ -393,16 +393,16 @@ export class StockAdjustmentService {
     >,
   ) {
     const rows = await this.prisma.$queryRaw<ValueLostRow[]>(Prisma.sql`
-      SELECT reason, SUM(ABS("changeQty") * COALESCE("unitCost", 0))::numeric(20,4) AS value_lost
+      SELECT reason, CAST(SUM(ABS("changeQty") * COALESCE("unitCost", 0)) AS DECIMAL(20,4)) AS value_lost
       FROM stock_movements
-      WHERE "tenantId" = ${context.tenantId}::uuid
-        AND "companyId" = ${context.companyId}::uuid
+      WHERE "tenantId" = ${context.tenantId}
+        AND "companyId" = ${context.companyId}
         AND "movementType" = 'ADJUSTMENT'
         AND "changeQty" < 0
         AND reason IN ('DAMAGE', 'THEFT_SHRINKAGE', 'EXPIRED')
-        ${query.locationId ? Prisma.sql`AND "locationId" = ${query.locationId}::uuid` : Prisma.empty}
-        ${query.productId ? Prisma.sql`AND "productId" = ${query.productId}::uuid` : Prisma.empty}
-        ${query.reason ? Prisma.sql`AND reason = ${query.reason}::"StockAdjustmentReason"` : Prisma.empty}
+        ${query.locationId ? Prisma.sql`AND "locationId" = ${query.locationId}` : Prisma.empty}
+        ${query.productId ? Prisma.sql`AND "productId" = ${query.productId}` : Prisma.empty}
+        ${query.reason ? Prisma.sql`AND reason = ${query.reason}` : Prisma.empty}
       GROUP BY reason
     `);
 

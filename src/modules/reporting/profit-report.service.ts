@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 import { Prisma } from 'src/generated/phase-1-prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { utcDayStart } from '../../prisma/mysql-sql';
 import { LocationAccessService } from '../../common/services/location-access.service';
 import type { CompanyContext } from '../../common/types/company-context.type';
 import { DateRangeReportQueryDto } from './dto/report-query.dto';
@@ -42,7 +43,7 @@ interface ProfitReportCsvRow {
  * decision A). Returns are not netted out this phase (decision B) — a
  * SaleReturn has no per-line price breakdown to net correctly.
  *
- * The day-bucketed GROUP BY DATE_TRUNC needs raw SQL — Prisma's query
+ * The day-bucketed GROUP BY (utcDayStart) needs raw SQL — Prisma's query
  * builder has no date-bucketing capability — but the WHERE clause is
  * built with Prisma.sql/parameterized values throughout, never string
  * concatenation, so this carries no injection risk.
@@ -59,7 +60,7 @@ export class ProfitReportService {
    * SQL fragment since this service's WHERE clause is already raw SQL
    * (date-bucketing has no Prisma query-builder equivalent). An actor
    * assigned to zero Locations must match zero rows — `locationId IN ()`
-   * is invalid Postgres syntax, so that case is a literal `AND FALSE`
+   * is invalid SQL, so that case is a literal `AND FALSE`
    * rather than an empty IN-list.
    */
   private async resolveLocationSql(
@@ -71,14 +72,14 @@ export class ProfitReportService {
         context,
         explicitLocationId,
       );
-      return Prisma.sql`AND s."locationId" = ${explicitLocationId}::uuid`;
+      return Prisma.sql`AND s."locationId" = ${explicitLocationId}`;
     }
     const assigned =
       await this.locationAccessService.getAssignedLocationIds(context);
     if (assigned === 'ALL') return Prisma.empty;
     if (assigned.length === 0) return Prisma.sql`AND FALSE`;
     return Prisma.sql`AND s."locationId" IN (${Prisma.join(
-      assigned.map((id) => Prisma.sql`${id}::uuid`),
+      assigned.map((id) => Prisma.sql`${id}`),
     )})`;
   }
 
@@ -92,8 +93,8 @@ export class ProfitReportService {
       query.locationId,
     );
     return Prisma.sql`
-      s."tenantId" = ${context.tenantId}::uuid
-      AND s."companyId" = ${context.companyId}::uuid
+      s."tenantId" = ${context.tenantId}
+      AND s."companyId" = ${context.companyId}
       AND s."status" = 'COMPLETED'
       AND s."saleDate" >= ${from}
       AND s."saleDate" <= ${to}
@@ -118,19 +119,19 @@ export class ProfitReportService {
           GROUP BY si."saleId"
         )
         SELECT
-          DATE_TRUNC('day', s."saleDate") AS day,
-          COUNT(*)::int AS sale_count,
-          COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0)::numeric(20,4) AS revenue,
-          COALESCE(SUM(sc.cogs), 0)::numeric(20,4) AS cogs
+          ${utcDayStart('s."saleDate"')} AS day,
+          CAST(COUNT(*) AS DOUBLE) AS sale_count,
+          CAST(COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0) AS DECIMAL(20,4)) AS revenue,
+          CAST(COALESCE(SUM(sc.cogs), 0) AS DECIMAL(20,4)) AS cogs
         FROM sales s
         LEFT JOIN sale_cogs sc ON sc.sale_id = s.id
         WHERE ${baseWhere}
-        GROUP BY DATE_TRUNC('day', s."saleDate")
+        GROUP BY ${utcDayStart('s."saleDate"')}
         ORDER BY day ASC
         LIMIT ${limit} OFFSET ${skip}
       `),
       this.prisma.$queryRaw<{ count: number }[]>(Prisma.sql`
-        SELECT COUNT(DISTINCT DATE_TRUNC('day', s."saleDate"))::int AS count
+        SELECT CAST(COUNT(DISTINCT ${utcDayStart('s."saleDate"')}) AS DOUBLE) AS count
         FROM sales s
         WHERE ${baseWhere}
       `),
@@ -141,9 +142,9 @@ export class ProfitReportService {
           GROUP BY si."saleId"
         )
         SELECT
-          COUNT(*)::int AS sale_count,
-          COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0)::numeric(20,4) AS revenue,
-          COALESCE(SUM(sc.cogs), 0)::numeric(20,4) AS cogs
+          CAST(COUNT(*) AS DOUBLE) AS sale_count,
+          CAST(COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0) AS DECIMAL(20,4)) AS revenue,
+          CAST(COALESCE(SUM(sc.cogs), 0) AS DECIMAL(20,4)) AS cogs
         FROM sales s
         LEFT JOIN sale_cogs sc ON sc.sale_id = s.id
         WHERE ${baseWhere}
@@ -204,14 +205,14 @@ export class ProfitReportService {
             GROUP BY si."saleId"
           )
           SELECT
-            DATE_TRUNC('day', s."saleDate") AS day,
-            COUNT(*)::int AS sale_count,
-            COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0)::numeric(20,4) AS revenue,
-            COALESCE(SUM(sc.cogs), 0)::numeric(20,4) AS cogs
+            ${utcDayStart('s."saleDate"')} AS day,
+            CAST(COUNT(*) AS DOUBLE) AS sale_count,
+            CAST(COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0) AS DECIMAL(20,4)) AS revenue,
+            CAST(COALESCE(SUM(sc.cogs), 0) AS DECIMAL(20,4)) AS cogs
           FROM sales s
           LEFT JOIN sale_cogs sc ON sc.sale_id = s.id
           WHERE ${baseWhere}
-          GROUP BY DATE_TRUNC('day', s."saleDate")
+          GROUP BY ${utcDayStart('s."saleDate"')}
           ORDER BY day ASC
         `);
         return rows.map((row) => {

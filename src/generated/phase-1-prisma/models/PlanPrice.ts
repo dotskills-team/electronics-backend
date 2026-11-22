@@ -239,8 +239,8 @@ export type PlanPriceWhereInput = {
   AND?: Prisma.PlanPriceWhereInput | Prisma.PlanPriceWhereInput[]
   OR?: Prisma.PlanPriceWhereInput[]
   NOT?: Prisma.PlanPriceWhereInput | Prisma.PlanPriceWhereInput[]
-  id?: Prisma.UuidFilter<"PlanPrice"> | string
-  planId?: Prisma.UuidFilter<"PlanPrice"> | string
+  id?: Prisma.StringFilter<"PlanPrice"> | string
+  planId?: Prisma.StringFilter<"PlanPrice"> | string
   billingCycle?: Prisma.EnumBillingCycleFilter<"PlanPrice"> | $Enums.BillingCycle
   currencyCode?: Prisma.StringFilter<"PlanPrice"> | string
   amount?: Prisma.DecimalFilter<"PlanPrice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -262,6 +262,7 @@ export type PlanPriceOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   plan?: Prisma.PlanOrderByWithRelationInput
+  _relevance?: Prisma.PlanPriceOrderByRelevanceInput
 }
 
 export type PlanPriceWhereUniqueInput = Prisma.AtLeast<{
@@ -270,7 +271,7 @@ export type PlanPriceWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PlanPriceWhereInput | Prisma.PlanPriceWhereInput[]
   OR?: Prisma.PlanPriceWhereInput[]
   NOT?: Prisma.PlanPriceWhereInput | Prisma.PlanPriceWhereInput[]
-  planId?: Prisma.UuidFilter<"PlanPrice"> | string
+  planId?: Prisma.StringFilter<"PlanPrice"> | string
   billingCycle?: Prisma.EnumBillingCycleFilter<"PlanPrice"> | $Enums.BillingCycle
   currencyCode?: Prisma.StringFilter<"PlanPrice"> | string
   amount?: Prisma.DecimalFilter<"PlanPrice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -302,8 +303,8 @@ export type PlanPriceScalarWhereWithAggregatesInput = {
   AND?: Prisma.PlanPriceScalarWhereWithAggregatesInput | Prisma.PlanPriceScalarWhereWithAggregatesInput[]
   OR?: Prisma.PlanPriceScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PlanPriceScalarWhereWithAggregatesInput | Prisma.PlanPriceScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"PlanPrice"> | string
-  planId?: Prisma.UuidWithAggregatesFilter<"PlanPrice"> | string
+  id?: Prisma.StringWithAggregatesFilter<"PlanPrice"> | string
+  planId?: Prisma.StringWithAggregatesFilter<"PlanPrice"> | string
   billingCycle?: Prisma.EnumBillingCycleWithAggregatesFilter<"PlanPrice"> | $Enums.BillingCycle
   currencyCode?: Prisma.StringWithAggregatesFilter<"PlanPrice"> | string
   amount?: Prisma.DecimalWithAggregatesFilter<"PlanPrice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -404,6 +405,12 @@ export type PlanPriceListRelationFilter = {
 
 export type PlanPriceOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PlanPriceOrderByRelevanceInput = {
+  fields: Prisma.PlanPriceOrderByRelevanceFieldEnum | Prisma.PlanPriceOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PlanPricePlanIdBillingCycleCurrencyCodeEffectiveFromCompoundUniqueInput = {
@@ -563,8 +570,8 @@ export type PlanPriceScalarWhereInput = {
   AND?: Prisma.PlanPriceScalarWhereInput | Prisma.PlanPriceScalarWhereInput[]
   OR?: Prisma.PlanPriceScalarWhereInput[]
   NOT?: Prisma.PlanPriceScalarWhereInput | Prisma.PlanPriceScalarWhereInput[]
-  id?: Prisma.UuidFilter<"PlanPrice"> | string
-  planId?: Prisma.UuidFilter<"PlanPrice"> | string
+  id?: Prisma.StringFilter<"PlanPrice"> | string
+  planId?: Prisma.StringFilter<"PlanPrice"> | string
   billingCycle?: Prisma.EnumBillingCycleFilter<"PlanPrice"> | $Enums.BillingCycle
   currencyCode?: Prisma.StringFilter<"PlanPrice"> | string
   amount?: Prisma.DecimalFilter<"PlanPrice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -633,31 +640,7 @@ export type PlanPriceSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["planPrice"]>
 
-export type PlanPriceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  planId?: boolean
-  billingCycle?: boolean
-  currencyCode?: boolean
-  amount?: boolean
-  effectiveFrom?: boolean
-  effectiveTo?: boolean
-  isActive?: boolean
-  createdAt?: boolean
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["planPrice"]>
 
-export type PlanPriceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  planId?: boolean
-  billingCycle?: boolean
-  currencyCode?: boolean
-  amount?: boolean
-  effectiveFrom?: boolean
-  effectiveTo?: boolean
-  isActive?: boolean
-  createdAt?: boolean
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["planPrice"]>
 
 export type PlanPriceSelectScalar = {
   id?: boolean
@@ -673,12 +656,6 @@ export type PlanPriceSelectScalar = {
 
 export type PlanPriceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "billingCycle" | "currencyCode" | "amount" | "effectiveFrom" | "effectiveTo" | "isActive" | "createdAt", ExtArgs["result"]["planPrice"]>
 export type PlanPriceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-}
-export type PlanPriceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
-}
-export type PlanPriceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }
 
@@ -815,30 +792,6 @@ export interface PlanPriceDelegate<ExtArgs extends runtime.Types.Extensions.Inte
   createMany<T extends PlanPriceCreateManyArgs>(args?: Prisma.SelectSubset<T, PlanPriceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PlanPrices and returns the data saved in the database.
-   * @param {PlanPriceCreateManyAndReturnArgs} args - Arguments to create many PlanPrices.
-   * @example
-   * // Create many PlanPrices
-   * const planPrice = await prisma.planPrice.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PlanPrices and only return the `id`
-   * const planPriceWithIdOnly = await prisma.planPrice.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PlanPriceCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PlanPriceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanPricePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PlanPrice.
    * @param {PlanPriceDeleteArgs} args - Arguments to delete one PlanPrice.
    * @example
@@ -901,36 +854,6 @@ export interface PlanPriceDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * 
    */
   updateMany<T extends PlanPriceUpdateManyArgs>(args: Prisma.SelectSubset<T, PlanPriceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PlanPrices and returns the data updated in the database.
-   * @param {PlanPriceUpdateManyAndReturnArgs} args - Arguments to update many PlanPrices.
-   * @example
-   * // Update many PlanPrices
-   * const planPrice = await prisma.planPrice.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PlanPrices and only return the `id`
-   * const planPriceWithIdOnly = await prisma.planPrice.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PlanPriceUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PlanPriceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanPricePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PlanPrice.
@@ -1368,29 +1291,6 @@ export type PlanPriceCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * PlanPrice createManyAndReturn
- */
-export type PlanPriceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlanPrice
-   */
-  select?: Prisma.PlanPriceSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlanPrice
-   */
-  omit?: Prisma.PlanPriceOmit<ExtArgs> | null
-  /**
-   * The data used to create many PlanPrices.
-   */
-  data: Prisma.PlanPriceCreateManyInput | Prisma.PlanPriceCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlanPriceIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PlanPrice update
  */
 export type PlanPriceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1432,36 +1332,6 @@ export type PlanPriceUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many PlanPrices to update.
    */
   limit?: number
-}
-
-/**
- * PlanPrice updateManyAndReturn
- */
-export type PlanPriceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlanPrice
-   */
-  select?: Prisma.PlanPriceSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlanPrice
-   */
-  omit?: Prisma.PlanPriceOmit<ExtArgs> | null
-  /**
-   * The data used to update PlanPrices.
-   */
-  data: Prisma.XOR<Prisma.PlanPriceUpdateManyMutationInput, Prisma.PlanPriceUncheckedUpdateManyInput>
-  /**
-   * Filter which PlanPrices to update
-   */
-  where?: Prisma.PlanPriceWhereInput
-  /**
-   * Limit how many PlanPrices to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlanPriceIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

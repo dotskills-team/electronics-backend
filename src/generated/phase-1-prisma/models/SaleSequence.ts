@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model SaleSequence
- * * Company-scoped, mirrors PurchaseOrderSequence exactly (see its own comment for why this is per-company, not global like InvoiceSequence).
+ * *
+ *  * Company-scoped, mirrors PurchaseOrderSequence exactly (see its own comment for why this is per-company, not global like InvoiceSequence).
  */
 export type SaleSequenceModel = runtime.Types.Result.DefaultSelection<Prisma.$SaleSequencePayload>
 
@@ -204,8 +205,8 @@ export type SaleSequenceWhereInput = {
   AND?: Prisma.SaleSequenceWhereInput | Prisma.SaleSequenceWhereInput[]
   OR?: Prisma.SaleSequenceWhereInput[]
   NOT?: Prisma.SaleSequenceWhereInput | Prisma.SaleSequenceWhereInput[]
-  tenantId?: Prisma.UuidFilter<"SaleSequence"> | string
-  companyId?: Prisma.UuidFilter<"SaleSequence"> | string
+  tenantId?: Prisma.StringFilter<"SaleSequence"> | string
+  companyId?: Prisma.StringFilter<"SaleSequence"> | string
   yearKey?: Prisma.StringFilter<"SaleSequence"> | string
   lastNumber?: Prisma.IntFilter<"SaleSequence"> | number
 }
@@ -215,6 +216,7 @@ export type SaleSequenceOrderByWithRelationInput = {
   companyId?: Prisma.SortOrder
   yearKey?: Prisma.SortOrder
   lastNumber?: Prisma.SortOrder
+  _relevance?: Prisma.SaleSequenceOrderByRelevanceInput
 }
 
 export type SaleSequenceWhereUniqueInput = Prisma.AtLeast<{
@@ -222,8 +224,8 @@ export type SaleSequenceWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SaleSequenceWhereInput | Prisma.SaleSequenceWhereInput[]
   OR?: Prisma.SaleSequenceWhereInput[]
   NOT?: Prisma.SaleSequenceWhereInput | Prisma.SaleSequenceWhereInput[]
-  tenantId?: Prisma.UuidFilter<"SaleSequence"> | string
-  companyId?: Prisma.UuidFilter<"SaleSequence"> | string
+  tenantId?: Prisma.StringFilter<"SaleSequence"> | string
+  companyId?: Prisma.StringFilter<"SaleSequence"> | string
   yearKey?: Prisma.StringFilter<"SaleSequence"> | string
   lastNumber?: Prisma.IntFilter<"SaleSequence"> | number
 }, "tenantId_companyId_yearKey">
@@ -244,8 +246,8 @@ export type SaleSequenceScalarWhereWithAggregatesInput = {
   AND?: Prisma.SaleSequenceScalarWhereWithAggregatesInput | Prisma.SaleSequenceScalarWhereWithAggregatesInput[]
   OR?: Prisma.SaleSequenceScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SaleSequenceScalarWhereWithAggregatesInput | Prisma.SaleSequenceScalarWhereWithAggregatesInput[]
-  tenantId?: Prisma.UuidWithAggregatesFilter<"SaleSequence"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"SaleSequence"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"SaleSequence"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"SaleSequence"> | string
   yearKey?: Prisma.StringWithAggregatesFilter<"SaleSequence"> | string
   lastNumber?: Prisma.IntWithAggregatesFilter<"SaleSequence"> | number
 }
@@ -299,6 +301,12 @@ export type SaleSequenceUncheckedUpdateManyInput = {
   lastNumber?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
+export type SaleSequenceOrderByRelevanceInput = {
+  fields: Prisma.SaleSequenceOrderByRelevanceFieldEnum | Prisma.SaleSequenceOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
+}
+
 export type SaleSequenceTenantIdCompanyIdYearKeyCompoundUniqueInput = {
   tenantId: string
   companyId: string
@@ -343,19 +351,7 @@ export type SaleSequenceSelect<ExtArgs extends runtime.Types.Extensions.Internal
   lastNumber?: boolean
 }, ExtArgs["result"]["saleSequence"]>
 
-export type SaleSequenceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  tenantId?: boolean
-  companyId?: boolean
-  yearKey?: boolean
-  lastNumber?: boolean
-}, ExtArgs["result"]["saleSequence"]>
 
-export type SaleSequenceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  tenantId?: boolean
-  companyId?: boolean
-  yearKey?: boolean
-  lastNumber?: boolean
-}, ExtArgs["result"]["saleSequence"]>
 
 export type SaleSequenceSelectScalar = {
   tenantId?: boolean
@@ -492,30 +488,6 @@ export interface SaleSequenceDelegate<ExtArgs extends runtime.Types.Extensions.I
   createMany<T extends SaleSequenceCreateManyArgs>(args?: Prisma.SelectSubset<T, SaleSequenceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many SaleSequences and returns the data saved in the database.
-   * @param {SaleSequenceCreateManyAndReturnArgs} args - Arguments to create many SaleSequences.
-   * @example
-   * // Create many SaleSequences
-   * const saleSequence = await prisma.saleSequence.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many SaleSequences and only return the `tenantId`
-   * const saleSequenceWithTenantIdOnly = await prisma.saleSequence.createManyAndReturn({
-   *   select: { tenantId: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends SaleSequenceCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SaleSequenceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SaleSequencePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a SaleSequence.
    * @param {SaleSequenceDeleteArgs} args - Arguments to delete one SaleSequence.
    * @example
@@ -578,36 +550,6 @@ export interface SaleSequenceDelegate<ExtArgs extends runtime.Types.Extensions.I
    * 
    */
   updateMany<T extends SaleSequenceUpdateManyArgs>(args: Prisma.SelectSubset<T, SaleSequenceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more SaleSequences and returns the data updated in the database.
-   * @param {SaleSequenceUpdateManyAndReturnArgs} args - Arguments to update many SaleSequences.
-   * @example
-   * // Update many SaleSequences
-   * const saleSequence = await prisma.saleSequence.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more SaleSequences and only return the `tenantId`
-   * const saleSequenceWithTenantIdOnly = await prisma.saleSequence.updateManyAndReturn({
-   *   select: { tenantId: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends SaleSequenceUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SaleSequenceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SaleSequencePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one SaleSequence.
@@ -1015,25 +957,6 @@ export type SaleSequenceCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * SaleSequence createManyAndReturn
- */
-export type SaleSequenceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SaleSequence
-   */
-  select?: Prisma.SaleSequenceSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the SaleSequence
-   */
-  omit?: Prisma.SaleSequenceOmit<ExtArgs> | null
-  /**
-   * The data used to create many SaleSequences.
-   */
-  data: Prisma.SaleSequenceCreateManyInput | Prisma.SaleSequenceCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * SaleSequence update
  */
 export type SaleSequenceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1059,32 +982,6 @@ export type SaleSequenceUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inte
  * SaleSequence updateMany
  */
 export type SaleSequenceUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update SaleSequences.
-   */
-  data: Prisma.XOR<Prisma.SaleSequenceUpdateManyMutationInput, Prisma.SaleSequenceUncheckedUpdateManyInput>
-  /**
-   * Filter which SaleSequences to update
-   */
-  where?: Prisma.SaleSequenceWhereInput
-  /**
-   * Limit how many SaleSequences to update.
-   */
-  limit?: number
-}
-
-/**
- * SaleSequence updateManyAndReturn
- */
-export type SaleSequenceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SaleSequence
-   */
-  select?: Prisma.SaleSequenceSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the SaleSequence
-   */
-  omit?: Prisma.SaleSequenceOmit<ExtArgs> | null
   /**
    * The data used to update SaleSequences.
    */

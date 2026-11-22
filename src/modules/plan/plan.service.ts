@@ -158,13 +158,11 @@ export class PlanService {
           {
             code: {
               contains: query.search.trim(),
-              mode: 'insensitive',
             },
           },
           {
             name: {
               contains: query.search.trim(),
-              mode: 'insensitive',
             },
           },
         ],

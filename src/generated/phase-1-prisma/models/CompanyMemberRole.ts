@@ -177,10 +177,10 @@ export type CompanyMemberRoleWhereInput = {
   AND?: Prisma.CompanyMemberRoleWhereInput | Prisma.CompanyMemberRoleWhereInput[]
   OR?: Prisma.CompanyMemberRoleWhereInput[]
   NOT?: Prisma.CompanyMemberRoleWhereInput | Prisma.CompanyMemberRoleWhereInput[]
-  companyMemberId?: Prisma.UuidFilter<"CompanyMemberRole"> | string
-  companyRoleId?: Prisma.UuidFilter<"CompanyMemberRole"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyMemberRole"> | string
+  companyRoleId?: Prisma.StringFilter<"CompanyMemberRole"> | string
   assignedAt?: Prisma.DateTimeFilter<"CompanyMemberRole"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyMemberRole"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyMemberRole"> | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"CompanyMemberRole"> | Date | string | null
   companyMember?: Prisma.XOR<Prisma.CompanyMemberScalarRelationFilter, Prisma.CompanyMemberWhereInput>
   companyRole?: Prisma.XOR<Prisma.CompanyRoleScalarRelationFilter, Prisma.CompanyRoleWhereInput>
@@ -194,6 +194,7 @@ export type CompanyMemberRoleOrderByWithRelationInput = {
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   companyMember?: Prisma.CompanyMemberOrderByWithRelationInput
   companyRole?: Prisma.CompanyRoleOrderByWithRelationInput
+  _relevance?: Prisma.CompanyMemberRoleOrderByRelevanceInput
 }
 
 export type CompanyMemberRoleWhereUniqueInput = Prisma.AtLeast<{
@@ -201,10 +202,10 @@ export type CompanyMemberRoleWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CompanyMemberRoleWhereInput | Prisma.CompanyMemberRoleWhereInput[]
   OR?: Prisma.CompanyMemberRoleWhereInput[]
   NOT?: Prisma.CompanyMemberRoleWhereInput | Prisma.CompanyMemberRoleWhereInput[]
-  companyMemberId?: Prisma.UuidFilter<"CompanyMemberRole"> | string
-  companyRoleId?: Prisma.UuidFilter<"CompanyMemberRole"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyMemberRole"> | string
+  companyRoleId?: Prisma.StringFilter<"CompanyMemberRole"> | string
   assignedAt?: Prisma.DateTimeFilter<"CompanyMemberRole"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyMemberRole"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyMemberRole"> | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"CompanyMemberRole"> | Date | string | null
   companyMember?: Prisma.XOR<Prisma.CompanyMemberScalarRelationFilter, Prisma.CompanyMemberWhereInput>
   companyRole?: Prisma.XOR<Prisma.CompanyRoleScalarRelationFilter, Prisma.CompanyRoleWhereInput>
@@ -225,10 +226,10 @@ export type CompanyMemberRoleScalarWhereWithAggregatesInput = {
   AND?: Prisma.CompanyMemberRoleScalarWhereWithAggregatesInput | Prisma.CompanyMemberRoleScalarWhereWithAggregatesInput[]
   OR?: Prisma.CompanyMemberRoleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CompanyMemberRoleScalarWhereWithAggregatesInput | Prisma.CompanyMemberRoleScalarWhereWithAggregatesInput[]
-  companyMemberId?: Prisma.UuidWithAggregatesFilter<"CompanyMemberRole"> | string
-  companyRoleId?: Prisma.UuidWithAggregatesFilter<"CompanyMemberRole"> | string
+  companyMemberId?: Prisma.StringWithAggregatesFilter<"CompanyMemberRole"> | string
+  companyRoleId?: Prisma.StringWithAggregatesFilter<"CompanyMemberRole"> | string
   assignedAt?: Prisma.DateTimeWithAggregatesFilter<"CompanyMemberRole"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"CompanyMemberRole"> | string | null
+  assignedByUserId?: Prisma.StringNullableWithAggregatesFilter<"CompanyMemberRole"> | string | null
   expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CompanyMemberRole"> | Date | string | null
 }
 
@@ -294,6 +295,12 @@ export type CompanyMemberRoleListRelationFilter = {
 
 export type CompanyMemberRoleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CompanyMemberRoleOrderByRelevanceInput = {
+  fields: Prisma.CompanyMemberRoleOrderByRelevanceFieldEnum | Prisma.CompanyMemberRoleOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CompanyMemberRoleCompanyMemberIdCompanyRoleIdCompoundUniqueInput = {
@@ -453,10 +460,10 @@ export type CompanyMemberRoleScalarWhereInput = {
   AND?: Prisma.CompanyMemberRoleScalarWhereInput | Prisma.CompanyMemberRoleScalarWhereInput[]
   OR?: Prisma.CompanyMemberRoleScalarWhereInput[]
   NOT?: Prisma.CompanyMemberRoleScalarWhereInput | Prisma.CompanyMemberRoleScalarWhereInput[]
-  companyMemberId?: Prisma.UuidFilter<"CompanyMemberRole"> | string
-  companyRoleId?: Prisma.UuidFilter<"CompanyMemberRole"> | string
+  companyMemberId?: Prisma.StringFilter<"CompanyMemberRole"> | string
+  companyRoleId?: Prisma.StringFilter<"CompanyMemberRole"> | string
   assignedAt?: Prisma.DateTimeFilter<"CompanyMemberRole"> | Date | string
-  assignedByUserId?: Prisma.UuidNullableFilter<"CompanyMemberRole"> | string | null
+  assignedByUserId?: Prisma.StringNullableFilter<"CompanyMemberRole"> | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"CompanyMemberRole"> | Date | string | null
 }
 
@@ -568,25 +575,7 @@ export type CompanyMemberRoleSelect<ExtArgs extends runtime.Types.Extensions.Int
   companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["companyMemberRole"]>
 
-export type CompanyMemberRoleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  companyMemberId?: boolean
-  companyRoleId?: boolean
-  assignedAt?: boolean
-  assignedByUserId?: boolean
-  expiresAt?: boolean
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyMemberRole"]>
 
-export type CompanyMemberRoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  companyMemberId?: boolean
-  companyRoleId?: boolean
-  assignedAt?: boolean
-  assignedByUserId?: boolean
-  expiresAt?: boolean
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyMemberRole"]>
 
 export type CompanyMemberRoleSelectScalar = {
   companyMemberId?: boolean
@@ -598,14 +587,6 @@ export type CompanyMemberRoleSelectScalar = {
 
 export type CompanyMemberRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"companyMemberId" | "companyRoleId" | "assignedAt" | "assignedByUserId" | "expiresAt", ExtArgs["result"]["companyMemberRole"]>
 export type CompanyMemberRoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
-}
-export type CompanyMemberRoleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
-  companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
-}
-export type CompanyMemberRoleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   companyMember?: boolean | Prisma.CompanyMemberDefaultArgs<ExtArgs>
   companyRole?: boolean | Prisma.CompanyRoleDefaultArgs<ExtArgs>
 }
@@ -740,30 +721,6 @@ export interface CompanyMemberRoleDelegate<ExtArgs extends runtime.Types.Extensi
   createMany<T extends CompanyMemberRoleCreateManyArgs>(args?: Prisma.SelectSubset<T, CompanyMemberRoleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many CompanyMemberRoles and returns the data saved in the database.
-   * @param {CompanyMemberRoleCreateManyAndReturnArgs} args - Arguments to create many CompanyMemberRoles.
-   * @example
-   * // Create many CompanyMemberRoles
-   * const companyMemberRole = await prisma.companyMemberRole.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many CompanyMemberRoles and only return the `companyMemberId`
-   * const companyMemberRoleWithCompanyMemberIdOnly = await prisma.companyMemberRole.createManyAndReturn({
-   *   select: { companyMemberId: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CompanyMemberRoleCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CompanyMemberRoleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMemberRolePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a CompanyMemberRole.
    * @param {CompanyMemberRoleDeleteArgs} args - Arguments to delete one CompanyMemberRole.
    * @example
@@ -826,36 +783,6 @@ export interface CompanyMemberRoleDelegate<ExtArgs extends runtime.Types.Extensi
    * 
    */
   updateMany<T extends CompanyMemberRoleUpdateManyArgs>(args: Prisma.SelectSubset<T, CompanyMemberRoleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more CompanyMemberRoles and returns the data updated in the database.
-   * @param {CompanyMemberRoleUpdateManyAndReturnArgs} args - Arguments to update many CompanyMemberRoles.
-   * @example
-   * // Update many CompanyMemberRoles
-   * const companyMemberRole = await prisma.companyMemberRole.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more CompanyMemberRoles and only return the `companyMemberId`
-   * const companyMemberRoleWithCompanyMemberIdOnly = await prisma.companyMemberRole.updateManyAndReturn({
-   *   select: { companyMemberId: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CompanyMemberRoleUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CompanyMemberRoleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMemberRolePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CompanyMemberRole.
@@ -1290,29 +1217,6 @@ export type CompanyMemberRoleCreateManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * CompanyMemberRole createManyAndReturn
- */
-export type CompanyMemberRoleCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyMemberRole
-   */
-  select?: Prisma.CompanyMemberRoleSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyMemberRole
-   */
-  omit?: Prisma.CompanyMemberRoleOmit<ExtArgs> | null
-  /**
-   * The data used to create many CompanyMemberRoles.
-   */
-  data: Prisma.CompanyMemberRoleCreateManyInput | Prisma.CompanyMemberRoleCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyMemberRoleIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * CompanyMemberRole update
  */
 export type CompanyMemberRoleUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1354,36 +1258,6 @@ export type CompanyMemberRoleUpdateManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many CompanyMemberRoles to update.
    */
   limit?: number
-}
-
-/**
- * CompanyMemberRole updateManyAndReturn
- */
-export type CompanyMemberRoleUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyMemberRole
-   */
-  select?: Prisma.CompanyMemberRoleSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyMemberRole
-   */
-  omit?: Prisma.CompanyMemberRoleOmit<ExtArgs> | null
-  /**
-   * The data used to update CompanyMemberRoles.
-   */
-  data: Prisma.XOR<Prisma.CompanyMemberRoleUpdateManyMutationInput, Prisma.CompanyMemberRoleUncheckedUpdateManyInput>
-  /**
-   * Filter which CompanyMemberRoles to update
-   */
-  where?: Prisma.CompanyMemberRoleWhereInput
-  /**
-   * Limit how many CompanyMemberRoles to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyMemberRoleIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

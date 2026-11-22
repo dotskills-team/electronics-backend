@@ -187,7 +187,7 @@ export class InvoiceService {
         },
       }),
       ...(search && {
-        invoiceNumber: { contains: search, mode: 'insensitive' },
+        invoiceNumber: { contains: search },
       }),
     };
 
@@ -421,7 +421,7 @@ export class InvoiceService {
 
   /**
    * Concurrency-safe, human-readable invoice number: "INV-2026-000001".
-   * একটাই atomic upsert-increment SQL (Postgres row-level lock) — দুইটা
+   * atomic upsert-increment (MySQL row-level lock, transaction শেষ পর্যন্ত থাকে) — দুইটা
    * concurrent request কখনো একই number পাবে না। এর উপরে
    * Invoice.invoiceNumber @unique DB constraint একটা second-layer
    * safety net (create()-এ P2002 catch করা হয়)।
@@ -431,12 +431,16 @@ export class InvoiceService {
   ): Promise<string> {
     const yearKey = String(new Date().getFullYear());
 
-    const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
+    // MySQL has no RETURNING: bump the counter (the upsert row-locks it
+    // until this transaction ends), then read the value back in the same
+    // transaction.
+    await tx.$executeRaw`
       INSERT INTO invoice_sequences ("yearKey", "lastNumber")
       VALUES (${yearKey}, 1)
-      ON CONFLICT ("yearKey")
-      DO UPDATE SET "lastNumber" = invoice_sequences."lastNumber" + 1
-      RETURNING "lastNumber"
+      ON DUPLICATE KEY UPDATE "lastNumber" = "lastNumber" + 1
+    `;
+    const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
+      SELECT "lastNumber" FROM invoice_sequences WHERE "yearKey" = ${yearKey}
     `;
 
     const lastNumber = rows[0]?.lastNumber;

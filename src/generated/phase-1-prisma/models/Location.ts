@@ -212,9 +212,9 @@ export type LocationWhereInput = {
   AND?: Prisma.LocationWhereInput | Prisma.LocationWhereInput[]
   OR?: Prisma.LocationWhereInput[]
   NOT?: Prisma.LocationWhereInput | Prisma.LocationWhereInput[]
-  id?: Prisma.UuidFilter<"Location"> | string
-  tenantId?: Prisma.UuidFilter<"Location"> | string
-  companyId?: Prisma.UuidFilter<"Location"> | string
+  id?: Prisma.StringFilter<"Location"> | string
+  tenantId?: Prisma.StringFilter<"Location"> | string
+  companyId?: Prisma.StringFilter<"Location"> | string
   name?: Prisma.StringFilter<"Location"> | string
   locationType?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
   address?: Prisma.StringNullableFilter<"Location"> | string | null
@@ -257,6 +257,7 @@ export type LocationOrderByWithRelationInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionOrderByRelationAggregateInput
   memberAssignments?: Prisma.CompanyMemberLocationOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  _relevance?: Prisma.LocationOrderByRelevanceInput
 }
 
 export type LocationWhereUniqueInput = Prisma.AtLeast<{
@@ -265,8 +266,8 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.LocationWhereInput | Prisma.LocationWhereInput[]
   OR?: Prisma.LocationWhereInput[]
   NOT?: Prisma.LocationWhereInput | Prisma.LocationWhereInput[]
-  tenantId?: Prisma.UuidFilter<"Location"> | string
-  companyId?: Prisma.UuidFilter<"Location"> | string
+  tenantId?: Prisma.StringFilter<"Location"> | string
+  companyId?: Prisma.StringFilter<"Location"> | string
   name?: Prisma.StringFilter<"Location"> | string
   locationType?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
   address?: Prisma.StringNullableFilter<"Location"> | string | null
@@ -307,9 +308,9 @@ export type LocationScalarWhereWithAggregatesInput = {
   AND?: Prisma.LocationScalarWhereWithAggregatesInput | Prisma.LocationScalarWhereWithAggregatesInput[]
   OR?: Prisma.LocationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LocationScalarWhereWithAggregatesInput | Prisma.LocationScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"Location"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"Location"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"Location"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Location"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Location"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"Location"> | string
   name?: Prisma.StringWithAggregatesFilter<"Location"> | string
   locationType?: Prisma.EnumLocationTypeWithAggregatesFilter<"Location"> | $Enums.LocationType
   address?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
@@ -452,6 +453,12 @@ export type LocationListRelationFilter = {
 
 export type LocationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type LocationOrderByRelevanceInput = {
+  fields: Prisma.LocationOrderByRelevanceFieldEnum | Prisma.LocationOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type LocationTenantIdCompanyIdNameCompoundUniqueInput = {
@@ -801,9 +808,9 @@ export type LocationScalarWhereInput = {
   AND?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
   OR?: Prisma.LocationScalarWhereInput[]
   NOT?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Location"> | string
-  tenantId?: Prisma.UuidFilter<"Location"> | string
-  companyId?: Prisma.UuidFilter<"Location"> | string
+  id?: Prisma.StringFilter<"Location"> | string
+  tenantId?: Prisma.StringFilter<"Location"> | string
+  companyId?: Prisma.StringFilter<"Location"> | string
   name?: Prisma.StringFilter<"Location"> | string
   locationType?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
   address?: Prisma.StringNullableFilter<"Location"> | string | null
@@ -2041,35 +2048,7 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["location"]>
 
-export type LocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  name?: boolean
-  locationType?: boolean
-  address?: boolean
-  isSalesEnabled?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["location"]>
 
-export type LocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  name?: boolean
-  locationType?: boolean
-  address?: boolean
-  isSalesEnabled?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["location"]>
 
 export type LocationSelectScalar = {
   id?: boolean
@@ -2098,14 +2077,6 @@ export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   memberAssignments?: boolean | Prisma.Location$memberAssignmentsArgs<ExtArgs>
   notifications?: boolean | Prisma.Location$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type LocationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}
-export type LocationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }
 
 export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2252,30 +2223,6 @@ export interface LocationDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends LocationCreateManyArgs>(args?: Prisma.SelectSubset<T, LocationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Locations and returns the data saved in the database.
-   * @param {LocationCreateManyAndReturnArgs} args - Arguments to create many Locations.
-   * @example
-   * // Create many Locations
-   * const location = await prisma.location.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Locations and only return the `id`
-   * const locationWithIdOnly = await prisma.location.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends LocationCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, LocationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Location.
    * @param {LocationDeleteArgs} args - Arguments to delete one Location.
    * @example
@@ -2338,36 +2285,6 @@ export interface LocationDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends LocationUpdateManyArgs>(args: Prisma.SelectSubset<T, LocationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Locations and returns the data updated in the database.
-   * @param {LocationUpdateManyAndReturnArgs} args - Arguments to update many Locations.
-   * @example
-   * // Update many Locations
-   * const location = await prisma.location.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Locations and only return the `id`
-   * const locationWithIdOnly = await prisma.location.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends LocationUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, LocationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Location.
@@ -2816,29 +2733,6 @@ export type LocationCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Location createManyAndReturn
- */
-export type LocationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Location
-   */
-  select?: Prisma.LocationSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Location
-   */
-  omit?: Prisma.LocationOmit<ExtArgs> | null
-  /**
-   * The data used to create many Locations.
-   */
-  data: Prisma.LocationCreateManyInput | Prisma.LocationCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.LocationIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Location update
  */
 export type LocationUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2880,36 +2774,6 @@ export type LocationUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Locations to update.
    */
   limit?: number
-}
-
-/**
- * Location updateManyAndReturn
- */
-export type LocationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Location
-   */
-  select?: Prisma.LocationSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Location
-   */
-  omit?: Prisma.LocationOmit<ExtArgs> | null
-  /**
-   * The data used to update Locations.
-   */
-  data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyInput>
-  /**
-   * Filter which Locations to update
-   */
-  where?: Prisma.LocationWhereInput
-  /**
-   * Limit how many Locations to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.LocationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

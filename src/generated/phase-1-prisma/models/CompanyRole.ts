@@ -212,9 +212,9 @@ export type CompanyRoleWhereInput = {
   AND?: Prisma.CompanyRoleWhereInput | Prisma.CompanyRoleWhereInput[]
   OR?: Prisma.CompanyRoleWhereInput[]
   NOT?: Prisma.CompanyRoleWhereInput | Prisma.CompanyRoleWhereInput[]
-  id?: Prisma.UuidFilter<"CompanyRole"> | string
-  tenantId?: Prisma.UuidFilter<"CompanyRole"> | string
-  companyId?: Prisma.UuidFilter<"CompanyRole"> | string
+  id?: Prisma.StringFilter<"CompanyRole"> | string
+  tenantId?: Prisma.StringFilter<"CompanyRole"> | string
+  companyId?: Prisma.StringFilter<"CompanyRole"> | string
   code?: Prisma.StringFilter<"CompanyRole"> | string
   name?: Prisma.StringFilter<"CompanyRole"> | string
   description?: Prisma.StringNullableFilter<"CompanyRole"> | string | null
@@ -243,6 +243,7 @@ export type CompanyRoleOrderByWithRelationInput = {
   company?: Prisma.CompanyOrderByWithRelationInput
   members?: Prisma.CompanyMemberRoleOrderByRelationAggregateInput
   permissions?: Prisma.CompanyRolePermissionOrderByRelationAggregateInput
+  _relevance?: Prisma.CompanyRoleOrderByRelevanceInput
 }
 
 export type CompanyRoleWhereUniqueInput = Prisma.AtLeast<{
@@ -251,8 +252,8 @@ export type CompanyRoleWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CompanyRoleWhereInput | Prisma.CompanyRoleWhereInput[]
   OR?: Prisma.CompanyRoleWhereInput[]
   NOT?: Prisma.CompanyRoleWhereInput | Prisma.CompanyRoleWhereInput[]
-  tenantId?: Prisma.UuidFilter<"CompanyRole"> | string
-  companyId?: Prisma.UuidFilter<"CompanyRole"> | string
+  tenantId?: Prisma.StringFilter<"CompanyRole"> | string
+  companyId?: Prisma.StringFilter<"CompanyRole"> | string
   code?: Prisma.StringFilter<"CompanyRole"> | string
   name?: Prisma.StringFilter<"CompanyRole"> | string
   description?: Prisma.StringNullableFilter<"CompanyRole"> | string | null
@@ -286,9 +287,9 @@ export type CompanyRoleScalarWhereWithAggregatesInput = {
   AND?: Prisma.CompanyRoleScalarWhereWithAggregatesInput | Prisma.CompanyRoleScalarWhereWithAggregatesInput[]
   OR?: Prisma.CompanyRoleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CompanyRoleScalarWhereWithAggregatesInput | Prisma.CompanyRoleScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"CompanyRole"> | string
-  tenantId?: Prisma.UuidWithAggregatesFilter<"CompanyRole"> | string
-  companyId?: Prisma.UuidWithAggregatesFilter<"CompanyRole"> | string
+  id?: Prisma.StringWithAggregatesFilter<"CompanyRole"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"CompanyRole"> | string
+  companyId?: Prisma.StringWithAggregatesFilter<"CompanyRole"> | string
   code?: Prisma.StringWithAggregatesFilter<"CompanyRole"> | string
   name?: Prisma.StringWithAggregatesFilter<"CompanyRole"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"CompanyRole"> | string | null
@@ -403,6 +404,12 @@ export type CompanyRoleListRelationFilter = {
 
 export type CompanyRoleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CompanyRoleOrderByRelevanceInput = {
+  fields: Prisma.CompanyRoleOrderByRelevanceFieldEnum | Prisma.CompanyRoleOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type CompanyRoleTenantIdCompanyIdCodeCompoundUniqueInput = {
@@ -625,9 +632,9 @@ export type CompanyRoleScalarWhereInput = {
   AND?: Prisma.CompanyRoleScalarWhereInput | Prisma.CompanyRoleScalarWhereInput[]
   OR?: Prisma.CompanyRoleScalarWhereInput[]
   NOT?: Prisma.CompanyRoleScalarWhereInput | Prisma.CompanyRoleScalarWhereInput[]
-  id?: Prisma.UuidFilter<"CompanyRole"> | string
-  tenantId?: Prisma.UuidFilter<"CompanyRole"> | string
-  companyId?: Prisma.UuidFilter<"CompanyRole"> | string
+  id?: Prisma.StringFilter<"CompanyRole"> | string
+  tenantId?: Prisma.StringFilter<"CompanyRole"> | string
+  companyId?: Prisma.StringFilter<"CompanyRole"> | string
   code?: Prisma.StringFilter<"CompanyRole"> | string
   name?: Prisma.StringFilter<"CompanyRole"> | string
   description?: Prisma.StringNullableFilter<"CompanyRole"> | string | null
@@ -997,35 +1004,7 @@ export type CompanyRoleSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   _count?: boolean | Prisma.CompanyRoleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["companyRole"]>
 
-export type CompanyRoleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  code?: boolean
-  name?: boolean
-  description?: boolean
-  isSystem?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyRole"]>
 
-export type CompanyRoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  tenantId?: boolean
-  companyId?: boolean
-  code?: boolean
-  name?: boolean
-  description?: boolean
-  isSystem?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["companyRole"]>
 
 export type CompanyRoleSelectScalar = {
   id?: boolean
@@ -1047,14 +1026,6 @@ export type CompanyRoleInclude<ExtArgs extends runtime.Types.Extensions.Internal
   members?: boolean | Prisma.CompanyRole$membersArgs<ExtArgs>
   permissions?: boolean | Prisma.CompanyRole$permissionsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyRoleCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type CompanyRoleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
-}
-export type CompanyRoleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
-  company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }
 
 export type $CompanyRolePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1194,30 +1165,6 @@ export interface CompanyRoleDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends CompanyRoleCreateManyArgs>(args?: Prisma.SelectSubset<T, CompanyRoleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many CompanyRoles and returns the data saved in the database.
-   * @param {CompanyRoleCreateManyAndReturnArgs} args - Arguments to create many CompanyRoles.
-   * @example
-   * // Create many CompanyRoles
-   * const companyRole = await prisma.companyRole.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many CompanyRoles and only return the `id`
-   * const companyRoleWithIdOnly = await prisma.companyRole.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends CompanyRoleCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CompanyRoleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyRolePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a CompanyRole.
    * @param {CompanyRoleDeleteArgs} args - Arguments to delete one CompanyRole.
    * @example
@@ -1280,36 +1227,6 @@ export interface CompanyRoleDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends CompanyRoleUpdateManyArgs>(args: Prisma.SelectSubset<T, CompanyRoleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more CompanyRoles and returns the data updated in the database.
-   * @param {CompanyRoleUpdateManyAndReturnArgs} args - Arguments to update many CompanyRoles.
-   * @example
-   * // Update many CompanyRoles
-   * const companyRole = await prisma.companyRole.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more CompanyRoles and only return the `id`
-   * const companyRoleWithIdOnly = await prisma.companyRole.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends CompanyRoleUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CompanyRoleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyRolePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CompanyRole.
@@ -1751,29 +1668,6 @@ export type CompanyRoleCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * CompanyRole createManyAndReturn
- */
-export type CompanyRoleCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyRole
-   */
-  select?: Prisma.CompanyRoleSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyRole
-   */
-  omit?: Prisma.CompanyRoleOmit<ExtArgs> | null
-  /**
-   * The data used to create many CompanyRoles.
-   */
-  data: Prisma.CompanyRoleCreateManyInput | Prisma.CompanyRoleCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyRoleIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * CompanyRole update
  */
 export type CompanyRoleUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1815,36 +1709,6 @@ export type CompanyRoleUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many CompanyRoles to update.
    */
   limit?: number
-}
-
-/**
- * CompanyRole updateManyAndReturn
- */
-export type CompanyRoleUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CompanyRole
-   */
-  select?: Prisma.CompanyRoleSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the CompanyRole
-   */
-  omit?: Prisma.CompanyRoleOmit<ExtArgs> | null
-  /**
-   * The data used to update CompanyRoles.
-   */
-  data: Prisma.XOR<Prisma.CompanyRoleUpdateManyMutationInput, Prisma.CompanyRoleUncheckedUpdateManyInput>
-  /**
-   * Filter which CompanyRoles to update
-   */
-  where?: Prisma.CompanyRoleWhereInput
-  /**
-   * Limit how many CompanyRoles to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompanyRoleIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
