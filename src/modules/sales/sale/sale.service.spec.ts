@@ -38,7 +38,12 @@ describe('SaleService', () => {
   let service: SaleService;
 
   const mockTx = {
-    sale: { create: jest.fn(), update: jest.fn() },
+    sale: {
+      create: jest.fn(),
+      update: jest.fn(),
+      updateMany: jest.fn(),
+      findUniqueOrThrow: jest.fn(),
+    },
     customerDueLedger: { create: jest.fn() },
     customer: { update: jest.fn() },
     cashDrawerSession: { findFirst: jest.fn() },
@@ -53,9 +58,11 @@ describe('SaleService', () => {
     product: { findMany: jest.fn() },
     productVariant: { findMany: jest.fn() },
     unit: { findFirst: jest.fn() },
+    productUnit: { findFirst: jest.fn() },
     customer: { findFirst: jest.fn() },
     sale: { findFirst: jest.fn(), findMany: jest.fn() },
     saleReturn: { findMany: jest.fn() },
+    $executeRaw: jest.fn().mockResolvedValue(1), // ensure*Sequence() INSERT IGNORE
     $transaction: jest.fn((arg: any) =>
       typeof arg === 'function' ? arg(mockTx) : Promise.all(arg),
     ),
@@ -120,6 +127,136 @@ describe('SaleService', () => {
       data: { quantity: new Prisma.Decimal(1000) },
     });
     mockTx.cashDrawerSession.findFirst.mockResolvedValue(null);
+    mockPrisma.productUnit.findFirst.mockResolvedValue(null);
+  });
+
+  describe('create — product units and wholesale prices', () => {
+    // Screws: piece ৳2 (wholesale ৳1.6); this product's "Packet" = 100 pieces, ৳170 / ৳150.
+    beforeEach(() => {
+      mockPrisma.product.findMany.mockResolvedValue([
+        {
+          id: 'product-1',
+          name: 'Screw',
+          salePrice: new Prisma.Decimal(2),
+          wholesalePrice: new Prisma.Decimal(1.6),
+          costPrice: new Prisma.Decimal(1),
+          baseUnitId: 'piece',
+        },
+      ]);
+      mockPrisma.productUnit.findFirst.mockResolvedValue({
+        conversionFactor: new Prisma.Decimal(100),
+        salePrice: new Prisma.Decimal(170),
+        wholesalePrice: new Prisma.Decimal(150),
+      });
+    });
+
+    it("sells the product's own unit at its own price, moves stock in base units, and freezes the rate on the line", async () => {
+      await service.create(
+        context,
+        {
+          locationId: 'loc-1',
+          items: [{ productId: 'product-1', unitId: 'packet', quantity: 2 }],
+          payments: [{ method: SalePaymentMethod.CASH, amount: 340 }],
+        },
+        actor,
+      );
+
+      const line = mockTx.sale.create.mock.calls[0][0].data.items.create[0];
+      expect(line.unitPrice).toEqual(decimalMatch('170'));
+      expect(line.conversionFactor).toEqual(decimalMatch('100'));
+      expect(line.unitCost).toEqual(decimalMatch('100')); // 1 per piece x 100
+      expect(mockInventoryService.decreaseStock).toHaveBeenCalledWith(
+        mockTx,
+        expect.objectContaining({ quantity: decimalMatch('200') }),
+      );
+    });
+
+    it('charges a WHOLESALE customer the wholesale price of that unit', async () => {
+      mockPrisma.customer.findFirst.mockResolvedValue({
+        id: 'customer-1',
+        name: 'Mistri',
+        dueBalance: new Prisma.Decimal(0),
+        customerType: 'WHOLESALE',
+      });
+
+      await service.create(
+        context,
+        {
+          locationId: 'loc-1',
+          customerId: 'customer-1',
+          items: [
+            { productId: 'product-1', unitId: 'packet', quantity: 1 },
+            { productId: 'product-1', quantity: 10 },
+          ],
+          payments: [{ method: SalePaymentMethod.CASH, amount: 166 }],
+        },
+        actor,
+      );
+
+      const lines = mockTx.sale.create.mock.calls[0][0].data.items.create;
+      expect(lines[0].unitPrice).toEqual(decimalMatch('150'));
+      expect(lines[1].unitPrice).toEqual(decimalMatch('1.6'));
+    });
+
+    it('a RETAIL customer pays retail', async () => {
+      mockPrisma.customer.findFirst.mockResolvedValue({
+        id: 'customer-2',
+        name: 'Walk-in',
+        dueBalance: new Prisma.Decimal(0),
+        customerType: 'RETAIL',
+      });
+
+      await service.create(
+        context,
+        {
+          locationId: 'loc-1',
+          customerId: 'customer-2',
+          items: [{ productId: 'product-1', quantity: 10 }],
+          payments: [{ method: SalePaymentMethod.CASH, amount: 20 }],
+        },
+        actor,
+      );
+
+      const line = mockTx.sale.create.mock.calls[0][0].data.items.create[0];
+      expect(line.unitPrice).toEqual(decimalMatch('2'));
+    });
+
+    it('voiding puts back stock at the FROZEN rate, even after the product unit changed', async () => {
+      // The packet now holds 50, but this sale was made when it held 100.
+      mockPrisma.productUnit.findFirst.mockResolvedValue({
+        conversionFactor: new Prisma.Decimal(50),
+        salePrice: null,
+        wholesalePrice: null,
+      });
+      mockPrisma.sale.findFirst.mockResolvedValue({
+        id: 'sale-1',
+        locationId: 'loc-1',
+        customerId: null,
+        status: SaleStatus.COMPLETED,
+        items: [
+          {
+            productId: 'product-1',
+            unitId: 'packet',
+            conversionFactor: new Prisma.Decimal(100),
+            quantity: new Prisma.Decimal(2),
+            unitCost: new Prisma.Decimal(100),
+          },
+        ],
+        payments: [
+          { method: SalePaymentMethod.CASH, amount: new Prisma.Decimal(340) },
+        ],
+      });
+      mockTx.sale.updateMany.mockResolvedValue({ count: 1 });
+      mockTx.sale.findUniqueOrThrow.mockResolvedValue({ id: 'sale-1' });
+
+      await service.void(context, 'sale-1', { reason: 'wrong item' }, actor);
+
+      expect(mockInventoryService.increaseStock).toHaveBeenCalledWith(
+        mockTx,
+        expect.objectContaining({ quantity: decimalMatch('200') }),
+      );
+      expect(mockPrisma.productUnit.findFirst).not.toHaveBeenCalled();
+    });
   });
 
   describe('create — cash drawer session attribution', () => {
@@ -503,7 +640,8 @@ describe('SaleService', () => {
 
     it('restores stock via SALE_VOID_IN (a distinct type from SALE_RETURN_IN) for every line item', async () => {
       mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
-      mockTx.sale.update.mockResolvedValue({
+      mockTx.sale.updateMany.mockResolvedValue({ count: 1 });
+      mockTx.sale.findUniqueOrThrow.mockResolvedValue({
         id: 'sale-1',
         status: SaleStatus.VOIDED,
       });
@@ -527,7 +665,8 @@ describe('SaleService', () => {
 
     it('reverses the DUE portion of Customer.dueBalance', async () => {
       mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
-      mockTx.sale.update.mockResolvedValue({
+      mockTx.sale.updateMany.mockResolvedValue({ count: 1 });
+      mockTx.sale.findUniqueOrThrow.mockResolvedValue({
         id: 'sale-1',
         status: SaleStatus.VOIDED,
       });
@@ -543,6 +682,25 @@ describe('SaleService', () => {
         where: { id: 'customer-1' },
         data: { dueBalance: { decrement: decimalMatch('200') } },
       });
+    });
+
+    it('claims the sale with a conditional update (only from COMPLETED), so a concurrent second void changes nothing', async () => {
+      mockPrisma.sale.findFirst.mockResolvedValue(completedSale);
+      // The other request already moved it to VOIDED.
+      mockTx.sale.updateMany.mockResolvedValue({ count: 0 });
+
+      await expect(
+        service.void(context, 'sale-1', { reason: 'double click' }, actor),
+      ).rejects.toThrow(BadRequestException);
+      expect(mockTx.sale.updateMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            id: 'sale-1',
+            status: SaleStatus.COMPLETED,
+          }),
+        }),
+      );
+      expect(mockInventoryService.increaseStock).not.toHaveBeenCalled();
     });
   });
 
@@ -738,6 +896,64 @@ describe('SaleService', () => {
         await expect(
           service.createReturn(context, 'sale-1', returnOf(2, 500), actor),
         ).resolves.toMatchObject({ success: true });
+      });
+
+      describe('the same product sold on two lines (Packet + Piece)', () => {
+        // 2 packets of 100 (৳340) and 15 loose pieces (৳30) of one screw.
+        const twoLineSale = {
+          ...completedSale,
+          items: [
+            {
+              ...completedSale.items[0],
+              id: 'line-packet',
+              unitId: 'packet',
+              conversionFactor: new Prisma.Decimal(100),
+              quantity: new Prisma.Decimal(2),
+              subtotal: new Prisma.Decimal(340),
+            },
+            {
+              ...completedSale.items[0],
+              id: 'line-piece',
+              unitId: null,
+              conversionFactor: new Prisma.Decimal(1),
+              quantity: new Prisma.Decimal(15),
+              subtotal: new Prisma.Decimal(30),
+            },
+          ],
+        };
+
+        it('refuses a return that does not say which line (instead of guessing)', async () => {
+          mockPrisma.sale.findFirst.mockResolvedValue(twoLineSale);
+          mockReturnTx();
+          await expect(
+            service.createReturn(context, 'sale-1', returnOf(1, 170), actor),
+          ).rejects.toThrow(/saleItemId/);
+          expect((mockTx as any).saleReturn.create).not.toHaveBeenCalled();
+        });
+
+        it('returns 1 packet = 100 pieces when the packet line is named', async () => {
+          mockPrisma.sale.findFirst.mockResolvedValue(twoLineSale);
+          mockReturnTx();
+          const dto = returnOf(1, 170);
+          (dto.items[0] as any).saleItemId = 'line-packet';
+
+          await service.createReturn(context, 'sale-1', dto, actor);
+
+          expect(mockInventoryService.increaseStock).toHaveBeenCalledWith(
+            mockTx,
+            expect.objectContaining({ quantity: decimalMatch('100') }),
+          );
+        });
+
+        it('rejects a saleItemId that is not a line of that product in this sale', async () => {
+          mockPrisma.sale.findFirst.mockResolvedValue(twoLineSale);
+          mockReturnTx();
+          const dto = returnOf(1);
+          (dto.items[0] as any).saleItemId = 'some-other-line';
+          await expect(
+            service.createReturn(context, 'sale-1', dto, actor),
+          ).rejects.toThrow(BadRequestException);
+        });
       });
 
       it('rejects a refund above the value of the items returned (1 x 100 returned, refund 99999)', async () => {

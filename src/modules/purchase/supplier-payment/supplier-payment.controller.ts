@@ -11,7 +11,10 @@ import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
 import type { CompanyContext } from '../../../common/types/company-context.type';
 import { SupplierPaymentService } from './supplier-payment.service';
-import { RecordSupplierPaymentDto } from './dto/supplier-payment.dto';
+import {
+  RecordSupplierPaymentDto,
+  ListSupplierPaymentsQueryDto,
+} from './dto/supplier-payment.dto';
 
 @Controller('companies/:companyId/supplier-payments')
 @UseGuards(
@@ -27,9 +30,9 @@ export class SupplierPaymentController {
   @RequireCompanyPermissions(COMPANY_PERMISSIONS.SUPPLIER_PAYMENT_READ)
   list(
     @CurrentCompany() context: CompanyContext,
-    @Query('supplierId') supplierId?: string,
+    @Query() query: ListSupplierPaymentsQueryDto,
   ) {
-    return this.service.list(context, supplierId);
+    return this.service.list(context, query);
   }
 
   @Post()

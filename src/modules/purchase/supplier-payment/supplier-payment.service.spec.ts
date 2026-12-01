@@ -86,9 +86,9 @@ describe('SupplierPaymentService.recordPayment', () => {
   it('still 404s for a supplier that is not in this company', async () => {
     mockPrisma.supplier.findFirst.mockResolvedValue(null);
 
-    await expect(
-      service.recordPayment(context, dto, actor),
-    ).rejects.toThrow(NotFoundException);
+    await expect(service.recordPayment(context, dto, actor)).rejects.toThrow(
+      NotFoundException,
+    );
     expect(mockTx.supplier.updateMany).not.toHaveBeenCalled();
   });
 });

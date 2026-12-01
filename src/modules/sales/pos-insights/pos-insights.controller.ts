@@ -10,6 +10,7 @@ import type { CompanyContext } from '../../../common/types/company-context.type'
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import {
   PosLocationQueryDto,
+  PosQuickPicksQueryDto,
   PosStockQueryDto,
   PosTopSellingQueryDto,
 } from './dto/pos-insights.dto';
@@ -46,6 +47,15 @@ export class PosInsightsController {
     @Query() query: PosStockQueryDto,
   ) {
     return this.posInsightsService.listStock(context, query);
+  }
+
+  @Get('quick-picks')
+  @RequireCompanyPermissions(COMPANY_PERMISSIONS.SALE_CREATE)
+  getQuickPicks(
+    @CurrentCompany() context: CompanyContext,
+    @Query() query: PosQuickPicksQueryDto,
+  ) {
+    return this.posInsightsService.getQuickPicks(context, query);
   }
 
   @Get('top-selling')

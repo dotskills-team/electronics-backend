@@ -438,10 +438,6 @@ export type SalePaymentUncheckedUpdateManyWithoutSaleNestedInput = {
   deleteMany?: Prisma.SalePaymentScalarWhereInput | Prisma.SalePaymentScalarWhereInput[]
 }
 
-export type EnumSalePaymentMethodFieldUpdateOperationsInput = {
-  set?: $Enums.SalePaymentMethod
-}
-
 export type SalePaymentCreateWithoutSaleInput = {
   id?: string
   position?: number

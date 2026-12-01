@@ -10,6 +10,7 @@ import {
   CustomerStatus,
   CustomerType,
 } from 'src/generated/phase-1-prisma/enums';
+import { PaginationQueryDto } from '../../../../common/dto/pagination-query.dto';
 
 export class CreateCustomerDto {
   @IsString()
@@ -66,4 +67,17 @@ export class UpdateCustomerDto {
   @IsOptional()
   @IsEnum(CustomerStatus)
   status?: CustomerStatus;
+}
+
+/**
+ * `GET /customers` is always paginated: the list grows with the business
+ * (a shop easily reaches tens of thousands of customers), so returning every
+ * row made the POS customer picker download megabytes on each load.
+ */
+export class ListCustomersQueryDto extends PaginationQueryDto {
+  /** Matches name, phone or email (case-insensitive, anywhere in the text). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  search?: string;
 }

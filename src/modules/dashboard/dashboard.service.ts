@@ -1,3 +1,4 @@
+import { dailySalesSource } from '../reporting/daily-sales.sql';
 import { Injectable } from '@nestjs/common';
 
 import { Prisma } from '../../generated/phase-1-prisma/client';
@@ -18,6 +19,39 @@ import { DashboardOverviewQueryDto } from './dto/dashboard-query.dto';
 const RECENT_TRANSACTIONS_LIMIT = 8;
 const TOP_PRODUCTS_LIMIT = 5;
 const ACTION_REQUIRED_LIMIT = 5;
+/** Time budget for the top-products query (see getTopProducts). */
+const TOP_PRODUCTS_BUDGET_MS = 5_000;
+const TOP_PRODUCTS_CACHE_MS = 10 * 60_000;
+
+type TopProduct = {
+  productId: string;
+  name: string;
+  sku: string;
+  quantitySold: Prisma.Decimal;
+  revenue: Prisma.Decimal;
+};
+/**
+ * Per-process cache; entries expire after TOP_PRODUCTS_CACHE_MS. A `null`
+ * (ran out of time) is cached too, so a huge range doesn't cost the full
+ * budget again on every reload.
+ */
+const topProductsCache = new Map<
+  string,
+  { value: TopProduct[] | null; expiresAt: number }
+>();
+function rememberTopProducts(key: string, value: TopProduct[] | null) {
+  if (topProductsCache.size > 500) topProductsCache.clear();
+  topProductsCache.set(key, {
+    value,
+    expiresAt: Date.now() + TOP_PRODUCTS_CACHE_MS,
+  });
+}
+
+/** MySQL error 3024: the statement ran past its MAX_EXECUTION_TIME. */
+function isStatementTimeout(error: unknown): boolean {
+  const text = error instanceof Error ? error.message : String(error);
+  return /3024|maximum statement execution time exceeded/i.test(text);
+}
 
 /** Same helper shape as `ProfitReportService`'s own `toDecimal` — converts a raw-SQL numeric column (which Prisma types as `unknown`) into a Decimal. */
 function toDecimal(value: unknown): Prisma.Decimal {
@@ -156,7 +190,9 @@ export class DashboardService {
           grossProfit: day.grossProfit,
         })),
         inventoryHealth,
-        topProducts,
+        // null = the query ran out of its time budget (see getTopProducts).
+        topProducts: topProducts ?? [],
+        topProductsUnavailable: topProducts === null,
         purchaseOverview,
         recentTransactions,
         actionRequired: actionRequired.data,
@@ -302,27 +338,57 @@ export class DashboardService {
       return [];
     }
 
-    const grouped = await this.prisma.saleItem.groupBy({
-      by: ['productId'],
-      where: {
-        sale: {
-          tenantId: context.tenantId,
-          companyId: context.companyId,
-          status: SaleStatus.COMPLETED,
-          saleDate: { gte: from, lte: to },
-          ...(explicitLocationId
-            ? { locationId: explicitLocationId }
-            : assigned === 'ALL'
-              ? {}
-              : { locationId: { in: assigned } }),
-        },
-      },
-      _sum: { quantity: true, subtotal: true },
-      orderBy: { _sum: { subtotal: 'desc' } },
-      take: TOP_PRODUCTS_LIMIT,
-    });
+    const locationSql = explicitLocationId
+      ? Prisma.sql`AND s."locationId" = ${explicitLocationId}`
+      : assigned === 'ALL'
+        ? Prisma.empty
+        : Prisma.sql`AND s."locationId" IN (${Prisma.join(assigned.map((id) => Prisma.sql`${id}`))})`;
 
-    if (grouped.length === 0) return [];
+    // Top products must group every sale line of the range, which no summary
+    // can shortcut. So: the result is cached for a while, and the query has
+    // its own time budget — over a very long range on a very large history
+    // the dashboard still loads, just without this panel, instead of failing.
+    const cacheKey = [
+      context.companyId,
+      from.toISOString(),
+      to.toISOString(),
+      explicitLocationId ?? '',
+      assigned === 'ALL' ? 'ALL' : assigned.join(','),
+    ].join('|');
+    const cached = topProductsCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) return cached.value;
+
+    let grouped: { productId: string; quantity: unknown; revenue: unknown }[];
+    try {
+      grouped = await this.prisma.$queryRaw(Prisma.sql`
+        SELECT /*+ MAX_EXECUTION_TIME(${Prisma.raw(String(TOP_PRODUCTS_BUDGET_MS))}) */
+          si."productId" AS "productId",
+          SUM(si.quantity) AS quantity,
+          SUM(si.subtotal) AS revenue
+        FROM sales s
+        JOIN sale_items si ON si."saleId" = s.id
+        WHERE s."tenantId" = ${context.tenantId}
+          AND s."companyId" = ${context.companyId}
+          AND s.status = 'COMPLETED'
+          AND s."saleDate" >= ${from}
+          AND s."saleDate" <= ${to}
+          ${locationSql}
+        GROUP BY si."productId"
+        ORDER BY revenue DESC
+        LIMIT ${TOP_PRODUCTS_LIMIT}
+      `);
+    } catch (error) {
+      if (isStatementTimeout(error)) {
+        rememberTopProducts(cacheKey, null);
+        return null;
+      }
+      throw error;
+    }
+
+    if (grouped.length === 0) {
+      rememberTopProducts(cacheKey, []);
+      return [];
+    }
 
     const products = await this.prisma.product.findMany({
       where: { id: { in: grouped.map((row) => row.productId) } },
@@ -332,13 +398,15 @@ export class DashboardService {
       products.map((product) => [product.id, product]),
     );
 
-    return grouped.map((row) => ({
+    const value = grouped.map((row) => ({
       productId: row.productId,
       name: productById.get(row.productId)?.name ?? 'Unknown product',
       sku: productById.get(row.productId)?.sku ?? '',
-      quantitySold: row._sum.quantity ?? new Prisma.Decimal(0),
-      revenue: row._sum.subtotal ?? new Prisma.Decimal(0),
+      quantitySold: toDecimal(row.quantity),
+      revenue: toDecimal(row.revenue),
     }));
+    rememberTopProducts(cacheKey, value);
+    return value;
   }
 
   private async getPurchaseOverview(
@@ -506,27 +574,16 @@ export class DashboardService {
         cogs: unknown;
       }[]
     >(Prisma.sql`
-      WITH sale_cogs AS (
-        SELECT si."saleId" AS sale_id, SUM(si.quantity * si."unitCost") AS cogs
-        FROM sale_items si
-        GROUP BY si."saleId"
-      )
       SELECT
-        s."locationId" AS "locationId",
+        x."locationId" AS "locationId",
         l.name AS "locationName",
-        CAST(COUNT(*) AS DOUBLE) AS "saleCount",
-        CAST(COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0) AS DECIMAL(20,4)) AS revenue,
-        CAST(COALESCE(SUM(sc.cogs), 0) AS DECIMAL(20,4)) AS cogs
-      FROM sales s
-      JOIN locations l ON l.id = s."locationId"
-      LEFT JOIN sale_cogs sc ON sc.sale_id = s.id
-      WHERE s."tenantId" = ${context.tenantId}
-        AND s."companyId" = ${context.companyId}
-        AND s.status = 'COMPLETED'
-        AND s."saleDate" >= ${from}
-        AND s."saleDate" <= ${to}
-        ${locationFilter}
-      GROUP BY s."locationId", l.name
+        CAST(SUM(x.sale_count) AS DOUBLE) AS "saleCount",
+        CAST(COALESCE(SUM(x.total_amount - x.tax_amount), 0) AS DECIMAL(20,4)) AS revenue,
+        CAST(COALESCE(SUM(x.cogs_amount), 0) AS DECIMAL(20,4)) AS cogs
+      FROM ${dailySalesSource(context, from, to, locationFilter)} x
+      JOIN locations l ON l.id = x."locationId"
+      GROUP BY x."locationId", l.name
+      HAVING SUM(x.sale_count) > 0
       ORDER BY revenue DESC
     `);
 

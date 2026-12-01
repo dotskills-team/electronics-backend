@@ -59,3 +59,13 @@ export class PosTopSellingQueryDto extends PosLocationQueryDto {
   @Max(50)
   limit?: number = 10;
 }
+
+/** POS quick picks: the branch's best sellers shown under the search box. */
+export class PosQuickPicksQueryDto extends PosLocationQueryDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(24)
+  limit?: number = 12;
+}

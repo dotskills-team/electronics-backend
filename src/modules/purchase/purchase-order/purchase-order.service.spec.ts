@@ -60,6 +60,7 @@ describe('PurchaseOrderService', () => {
     product: { findMany: jest.fn() },
     unit: { findFirst: jest.fn() },
     productVariant: { findMany: jest.fn() },
+    $executeRaw: jest.fn().mockResolvedValue(1), // ensure*Sequence() INSERT IGNORE
     $transaction: jest.fn((arg: any) =>
       typeof arg === 'function' ? arg(mockTx) : Promise.all(arg),
     ),

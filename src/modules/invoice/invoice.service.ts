@@ -431,14 +431,24 @@ export class InvoiceService {
   ): Promise<string> {
     const yearKey = String(new Date().getFullYear());
 
-    // MySQL has no RETURNING: bump the counter (the upsert row-locks it
+    // MySQL has no RETURNING: bump the counter (the UPDATE row-locks it
     // until this transaction ends), then read the value back in the same
-    // transaction.
-    await tx.$executeRaw`
-      INSERT INTO invoice_sequences ("yearKey", "lastNumber")
-      VALUES (${yearKey}, 1)
-      ON DUPLICATE KEY UPDATE "lastNumber" = "lastNumber" + 1
+    // transaction. An upsert is NOT used here: concurrent
+    // INSERT ... ON DUPLICATE KEY UPDATE on a key that does not exist yet
+    // deadlocks in InnoDB (gap locks). The row only has to be created once a
+    // year (yearKey is global), so the rare first-invoice insert stays in the
+    // transaction; invoices are issued by the platform, not concurrently.
+    const bump = () => tx.$executeRaw`
+      UPDATE invoice_sequences SET "lastNumber" = "lastNumber" + 1
+      WHERE "yearKey" = ${yearKey}
     `;
+    if ((await bump()) === 0) {
+      await tx.$executeRaw`
+        INSERT IGNORE INTO invoice_sequences ("yearKey", "lastNumber")
+        VALUES (${yearKey}, 0)
+      `;
+      await bump();
+    }
     const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
       SELECT "lastNumber" FROM invoice_sequences WHERE "yearKey" = ${yearKey}
     `;

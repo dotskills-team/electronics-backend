@@ -6,6 +6,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 
@@ -20,7 +21,11 @@ import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
 import type { CompanyContext } from '../../../common/types/company-context.type';
 import { CustomerService } from './customer.service';
-import { CreateCustomerDto, UpdateCustomerDto } from './dto/customer.dto';
+import {
+  CreateCustomerDto,
+  ListCustomersQueryDto,
+  UpdateCustomerDto,
+} from './dto/customer.dto';
 
 @Controller('companies/:companyId/customers')
 @UseGuards(
@@ -34,8 +39,11 @@ export class CustomerController {
 
   @Get()
   @RequireCompanyPermissions(COMPANY_PERMISSIONS.CUSTOMER_READ)
-  list(@CurrentCompany() context: CompanyContext) {
-    return this.service.list(context);
+  list(
+    @CurrentCompany() context: CompanyContext,
+    @Query() query: ListCustomersQueryDto,
+  ) {
+    return this.service.list(context, query);
   }
 
   @Get(':id')

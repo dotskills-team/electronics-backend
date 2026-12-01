@@ -109,6 +109,24 @@ export type Category = Prisma.CategoryModel
  */
 export type Unit = Prisma.UnitModel
 /**
+ * Model ProductUnit
+ * Where a product sits in one branch: RACK-SHELF-BIN, e.g. "A-2-3" =
+ * "A র‍্যাক, ২য় তাক, ৩য় খোপ". Optional, one per product per branch, always
+ * stored in canonical form (see bin-code.util.ts). Several products may share
+ * a bin; the app warns when that happens.
+ * A unit this product is bought/sold in besides its base unit, with the
+ * product's OWN conversion rate and prices: e.g. screws "Packet" = 100 pieces
+ * at ৳170, tiles "Box" = 4 pieces at ৳580. Overrides a company-wide derived
+ * unit of the same unitId for this product. Stock is always kept in the base
+ * unit. Prices are per ONE of this unit; null = base price x conversionFactor.
+ */
+export type ProductUnit = Prisma.ProductUnitModel
+/**
+ * Model ProductBinLocation
+ * 
+ */
+export type ProductBinLocation = Prisma.ProductBinLocationModel
+/**
  * Model Product
  * 
  */
@@ -223,6 +241,19 @@ export type Sale = Prisma.SaleModel
  * 
  */
 export type SaleItem = Prisma.SaleItemModel
+/**
+ * Model SalesDailySummary
+ * One row per company / branch / UTC day of COMPLETED sales, kept up to date
+ * inside the sale and void transactions (see sales-daily-summary.ts). Reports
+ * and the dashboard read whole days from here, so a 1-year report reads ~365
+ * rows per branch instead of every sale.
+ */
+export type SalesDailySummary = Prisma.SalesDailySummaryModel
+/**
+ * Model SalesDailyPaymentSummary
+ * Payment totals per method for the same company / branch / day.
+ */
+export type SalesDailyPaymentSummary = Prisma.SalesDailyPaymentSummaryModel
 /**
  * Model SalePayment
  * 

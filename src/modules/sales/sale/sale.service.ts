@@ -1,3 +1,11 @@
+import { randomUUID } from 'crypto';
+import { runTransaction } from '../../../prisma/transaction-retry';
+import { unitPrice as priceOfUnit } from '../../master-data/unit/unit-pricing.util';
+import {
+  applySaleToDailySummary,
+  ensureDailySummaryRows,
+  utcDay,
+} from './sales-daily-summary';
 import {
   BadRequestException,
   ConflictException,
@@ -9,6 +17,7 @@ import { Prisma } from 'src/generated/phase-1-prisma/client';
 import {
   CashDrawerSessionStatus,
   CustomerLedgerEntryType,
+  CustomerType,
   SalePaymentMethod,
   SaleStatus,
   StockMovementType,
@@ -30,10 +39,15 @@ import {
   VoidSaleDto,
 } from './dto/sale.dto';
 
+/** Sale history stops counting here (see list()). */
+const SALE_LIST_COUNT_CAP = 10_000;
+
 const SALE_SELECT = {
   id: true,
   locationId: true,
   customerId: true,
+  // Name comes with the sale so lists never need the whole customer list.
+  customer: { select: { id: true, name: true, phone: true } },
   processedByUserId: true,
   saleNumber: true,
   status: true,
@@ -55,6 +69,7 @@ const SALE_SELECT = {
       productId: true,
       variantId: true,
       unitId: true,
+      conversionFactor: true,
       productName: true,
       quantity: true,
       unitPrice: true,
@@ -138,21 +153,44 @@ export class SaleService {
       ...(query.status ? { status: query.status } : {}),
     };
 
-    const [sales, total] = await this.prisma.$transaction([
+    const [sales, counted] = await Promise.all([
       this.prisma.sale.findMany({
         where,
         select: SALE_SELECT,
-        orderBy: { createdAt: 'desc' },
+        // sales_company_date_idx / sales_location_saledate_idx serve this
+        // order directly; id breaks ties so pages never overlap.
+        orderBy: [{ saleDate: 'desc' }, { id: 'desc' }],
         skip,
         take: limit,
       }),
-      this.prisma.sale.count({ where }),
+      // An exact COUNT(*) reads every matching row (4.9 s on 10 lakh sales),
+      // so counting stops at SALE_LIST_COUNT_CAP: nobody pages past it, and
+      // the UI shows "10,000+" instead.
+      this.prisma.$queryRaw<{ n: number | bigint }[]>`
+        SELECT COUNT(*) AS n FROM (
+          SELECT 1 FROM sales
+          WHERE "tenantId" = ${context.tenantId}
+            AND "companyId" = ${context.companyId}
+            ${query.locationId ? Prisma.sql`AND "locationId" = ${query.locationId}` : Prisma.empty}
+            ${query.status ? Prisma.sql`AND status = ${query.status}` : Prisma.empty}
+          LIMIT ${SALE_LIST_COUNT_CAP + 1}
+        ) capped
+      `,
     ]);
+    const found = Number(counted[0]?.n ?? 0);
+    const totalIsCapped = found > SALE_LIST_COUNT_CAP;
+    const total = Math.min(found, SALE_LIST_COUNT_CAP);
 
     return {
       success: true,
       data: sales,
-      pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+        totalIsCapped,
+      },
     };
   }
 
@@ -199,6 +237,7 @@ export class SaleService {
         id: true,
         name: true,
         salePrice: true,
+        wholesalePrice: true,
         costPrice: true,
         hasVariants: true,
         baseUnitId: true,
@@ -211,7 +250,9 @@ export class SaleService {
     // below when building lineItems — Decimal(1) for every pre-existing,
     // non-conversion line (unitId omitted), so this is a no-op for every
     // sale that doesn't use it.
-    const unitFactors: Prisma.Decimal[] = [];
+    const unitInfos: Awaited<
+      ReturnType<UnitConversionService['resolveProductUnit']>
+    >[] = [];
     for (const item of dto.items) {
       const product = productsById.get(item.productId);
       if (!product) {
@@ -229,11 +270,14 @@ export class SaleService {
           `product ${item.productId} has no variants — omit variantId`,
         );
       }
-      unitFactors.push(
-        await this.unitConversionService.resolveFactor(
+      // The product's own unit (e.g. "Packet" = 100) wins over a
+      // company-wide one; it may also carry its own prices.
+      unitInfos.push(
+        await this.unitConversionService.resolveProductUnit(
           context,
           product.baseUnitId,
           item.unitId,
+          product.id,
         ),
       );
     }
@@ -283,6 +327,7 @@ export class SaleService {
       id: string;
       name: string;
       dueBalance: Prisma.Decimal;
+      customerType: CustomerType;
     } | null = null;
     if (dto.customerId) {
       const found = await this.prisma.customer.findFirst({
@@ -291,7 +336,7 @@ export class SaleService {
           tenantId: context.tenantId,
           companyId: context.companyId,
         },
-        select: { id: true, name: true, dueBalance: true },
+        select: { id: true, name: true, dueBalance: true, customerType: true },
       });
       if (!found)
         throw new BadRequestException(
@@ -312,11 +357,23 @@ export class SaleService {
       const variant = item.variantId
         ? variantsById.get(item.variantId)
         : undefined;
-      const factor = unitFactors[index];
+      const unitInfo = unitInfos[index];
+      const factor = unitInfo.factor;
       const baseSalePrice = variant ? variant.salePrice : product.salePrice;
       const baseCostPrice = variant ? variant.costPrice : product.costPrice;
       const enteredUnitCost = baseCostPrice.times(factor);
-      const defaultUnitPrice = baseSalePrice.times(factor);
+      // Same rule as the POS cart (unit-pricing.util.ts): the unit's own
+      // retail/wholesale price, else the base price x factor.
+      const defaultUnitPrice = priceOfUnit({
+        baseSalePrice,
+        baseWholesalePrice: product.wholesalePrice ?? null,
+        factor,
+        isBaseUnit: unitInfo.isBaseUnit,
+        unitSalePrice: unitInfo.salePrice,
+        unitWholesalePrice: unitInfo.wholesalePrice,
+        isVariant: Boolean(variant),
+        wholesale: customer?.customerType === CustomerType.WHOLESALE,
+      });
       const unitPrice =
         item.unitPrice != null
           ? new Prisma.Decimal(item.unitPrice)
@@ -353,6 +410,15 @@ export class SaleService {
       ? afterSaleDiscount.times(settings.defaultTaxRate).dividedBy(100)
       : new Prisma.Decimal(0);
     const totalAmount = roundToNearestUnit(afterSaleDiscount.plus(taxAmount));
+    // Same figure the reports used to compute by joining sale_items:
+    // SUM(quantity * unitCost) over the stored (4-decimal) line values.
+    const cogsAmount = lineItems.reduce(
+      (sum, l) =>
+        sum.plus(
+          l.quantity.toDecimalPlaces(4).times(l.unitCost.toDecimalPlaces(4)),
+        ),
+      new Prisma.Decimal(0),
+    );
 
     const paymentsTotal = dto.payments.reduce(
       (sum, p) => sum.plus(p.amount),
@@ -384,10 +450,27 @@ export class SaleService {
     // every line so all lines of one receipt share the same start date.
     const soldAt = new Date();
 
+    await this.ensureSaleSequence(context);
+    await ensureDailySummaryRows(
+      this.prisma,
+      {
+        tenantId: context.tenantId,
+        companyId: context.companyId,
+        locationId: dto.locationId,
+      },
+      utcDay(soldAt),
+    );
+
     let sale;
     try {
-      sale = await this.prisma.$transaction(async (tx) => {
-        const saleNumber = await this.reserveSaleNumber(tx, context);
+      sale = await runTransaction(this.prisma, async (tx) => {
+        // The real number is reserved at the very END of this transaction
+        // (see below), so the company-wide sequence row is locked for a few
+        // milliseconds instead of for the whole sale. Reserving it first
+        // made every sale of every branch wait in one queue, and under load
+        // transactions ran past their timeout. Until then the row carries a
+        // unique placeholder (exactly 40 chars, the column width).
+        const placeholderNumber = `PENDING-${randomUUID().replace(/-/g, '')}`;
 
         // Attribute this sale to the cashier's currently OPEN cash-drawer
         // session at this exact Location, if one exists — stamped once
@@ -413,12 +496,13 @@ export class SaleService {
             customerId: dto.customerId,
             processedByUserId: actor.userId,
             cashDrawerSessionId: openSession?.id ?? null,
-            saleNumber,
+            saleNumber: placeholderNumber,
             subtotal,
             itemDiscountTotal,
             saleDiscountAmount,
             taxAmount,
             totalAmount,
+            cogsAmount,
             note: dto.note?.trim(),
             items: {
               create: lineItems.map((l, position) => ({
@@ -426,6 +510,7 @@ export class SaleService {
                 productId: l.product.id,
                 variantId: l.variantId,
                 unitId: l.item.unitId,
+                conversionFactor: l.factor,
                 productName: l.product.name,
                 quantity: l.quantity,
                 unitPrice: l.unitPrice,
@@ -513,6 +598,16 @@ export class SaleService {
           }
         }
 
+        const saleNumber = await this.reserveSaleNumber(tx, context);
+        await tx.sale.update({
+          where: { id: created.id },
+          data: { saleNumber },
+        });
+        const numbered = { ...created, saleNumber };
+        // Kept at the end with the sale number: the day's summary row is
+        // shared by every sale of the branch, so it is locked only briefly.
+        await applySaleToDailySummary(tx, created.id, 1);
+
         await this.createAudit(
           tx,
           context,
@@ -520,9 +615,9 @@ export class SaleService {
           'SALE_CREATED',
           created.id,
           null,
-          created,
+          numbered,
         );
-        return created;
+        return numbered;
       });
     } catch (error) {
       if (error instanceof ConflictException) {
@@ -576,14 +671,40 @@ export class SaleService {
     });
     const productsById = new Map(products.map((p) => [p.id, p]));
 
-    const sale = await this.prisma.$transaction(async (tx) => {
+    const sale = await runTransaction(this.prisma, async (tx) => {
+      // Claim the sale first, conditionally: two people voiding the same sale
+      // at once used to both pass the status check above and both put the
+      // stock back. Only one UPDATE can move it from COMPLETED to VOIDED.
+      const claimed = await tx.sale.updateMany({
+        where: {
+          id,
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+          status: SaleStatus.COMPLETED,
+        },
+        data: {
+          status: SaleStatus.VOIDED,
+          voidedAt: new Date(),
+          voidReason: dto.reason.trim(),
+          voidedByUserId: actor.userId,
+        },
+      });
+      if (claimed.count !== 1) {
+        throw new BadRequestException('Sale was already voided');
+      }
+      await applySaleToDailySummary(tx, id, -1);
+
       for (const item of before.items) {
         const product = productsById.get(item.productId)!;
-        const factor = await this.unitConversionService.resolveFactor(
-          context,
-          product.baseUnitId,
-          item.unitId,
-        );
+        // The rate frozen on the line (never today's rate, which may have changed).
+        const factor =
+          item.conversionFactor ??
+          (await this.unitConversionService.resolveFactor(
+            context,
+            product.baseUnitId,
+            item.unitId,
+            item.productId,
+          ));
         await this.inventoryService.increaseStock(tx, {
           tenantId: context.tenantId,
           companyId: context.companyId,
@@ -607,14 +728,8 @@ export class SaleService {
         'Sale voided — due reversed',
       );
 
-      const updated = await tx.sale.update({
+      const updated = await tx.sale.findUniqueOrThrow({
         where: { id },
-        data: {
-          status: SaleStatus.VOIDED,
-          voidedAt: new Date(),
-          voidReason: dto.reason.trim(),
-          voidedByUserId: actor.userId,
-        },
         select: SALE_SELECT,
       });
 
@@ -653,16 +768,46 @@ export class SaleService {
       );
     }
 
-    // Keyed by productId+variantId (not productId alone) — a single sale
-    // can have two separate lines for the same Product in different
-    // variants (e.g. Red/S and Blue/S of the same T-Shirt), which would
-    // otherwise collide on a bare productId key.
-    const itemsByKey = new Map(
-      sale.items.map((item) => [
-        `${item.productId}:${item.variantId ?? ''}`,
-        item,
-      ]),
-    );
+    // Which ORIGINAL sale line each returned line refers to. A sale can hold
+    // the same product on several lines — another variant (Red/S, Blue/S)
+    // or another unit (2 Packets + 15 Pieces of the same screw) — so a
+    // return line names its sale line with `saleItemId`. Without it, the
+    // product (+variant) must match exactly one line; when it matches more
+    // the request is ambiguous and refused, rather than guessing a line
+    // (which would return a packet as if it were a piece).
+    const resolvedLines = dto.items.map((line) => {
+      if (line.saleItemId) {
+        const item = sale.items.find((i) => i.id === line.saleItemId);
+        if (
+          !item ||
+          item.productId !== line.productId ||
+          (item.variantId ?? null) !== (line.variantId ?? null)
+        ) {
+          throw new BadRequestException(
+            `saleItemId ${line.saleItemId} is not a line of product ${line.productId} in this sale`,
+          );
+        }
+        return item;
+      }
+      const matches = sale.items.filter(
+        (i) =>
+          i.productId === line.productId &&
+          (i.variantId ?? null) === (line.variantId ?? null),
+      );
+      if (matches.length === 0) {
+        throw new BadRequestException(
+          line.variantId
+            ? `variantId ${line.variantId} of product ${line.productId} was not part of this sale`
+            : `productId ${line.productId} was not part of this sale`,
+        );
+      }
+      if (matches.length > 1) {
+        throw new BadRequestException(
+          `product ${line.productId} was sold on ${matches.length} lines (e.g. in different units) — send saleItemId to say which line is returned`,
+        );
+      }
+      return matches[0];
+    });
 
     // Same conversion boundary as void() — a return quantity is entered
     // in the ORIGINAL sale line's own unit (never re-specified by the
@@ -686,15 +831,17 @@ export class SaleService {
     for (const item of sale.items) {
       factorBySaleItemId.set(
         item.id,
-        await this.unitConversionService.resolveFactor(
-          context,
-          productsById.get(item.productId)!.baseUnitId,
-          item.unitId,
-        ),
+        item.conversionFactor ??
+          (await this.unitConversionService.resolveFactor(
+            context,
+            productsById.get(item.productId)!.baseUnitId,
+            item.unitId,
+            item.productId,
+          )),
       );
     }
 
-    const result = await this.prisma.$transaction(async (tx) => {
+    const result = await runTransaction(this.prisma, async (tx) => {
       // Serialize concurrent returns of the SAME sale: without this two
       // requests could both read "nothing returned yet" and both pass the
       // limits below. The lock is released when this transaction ends.
@@ -706,7 +853,7 @@ export class SaleService {
         sale,
         dto,
         refundAmount,
-        itemsByKey,
+        resolvedLines,
         factorBySaleItemId,
       );
 
@@ -721,23 +868,17 @@ export class SaleService {
         },
       });
 
-      for (const line of dto.items) {
-        const saleItem = itemsByKey.get(
-          `${line.productId}:${line.variantId ?? ''}`,
-        );
-        if (!saleItem) {
-          throw new BadRequestException(
-            line.variantId
-              ? `variantId ${line.variantId} of product ${line.productId} was not part of this sale`
-              : `productId ${line.productId} was not part of this sale`,
-          );
-        }
+      for (const [lineIndex, line] of dto.items.entries()) {
+        const saleItem = resolvedLines[lineIndex];
         const product = productsById.get(line.productId)!;
-        const factor = await this.unitConversionService.resolveFactor(
-          context,
-          product.baseUnitId,
-          saleItem.unitId,
-        );
+        const factor =
+          saleItem.conversionFactor ??
+          (await this.unitConversionService.resolveFactor(
+            context,
+            product.baseUnitId,
+            saleItem.unitId,
+            line.productId,
+          ));
         await this.inventoryService.increaseStock(tx, {
           tenantId: context.tenantId,
           companyId: context.companyId,
@@ -834,10 +975,12 @@ export class SaleService {
     },
     dto: CreateSaleReturnDto,
     refundAmount: Prisma.Decimal,
-    itemsByKey: Map<
-      string,
-      { id: string; quantity: Prisma.Decimal; subtotal: Prisma.Decimal }
-    >,
+    /** The original sale line of each dto.items entry (same order). */
+    resolvedLines: {
+      id: string;
+      quantity: Prisma.Decimal;
+      subtotal: Prisma.Decimal;
+    }[],
     factorBySaleItemId: Map<string, Prisma.Decimal>,
   ) {
     const zero = new Prisma.Decimal(0);
@@ -888,10 +1031,9 @@ export class SaleService {
 
     const requestedBase = new Map<string, Prisma.Decimal>();
     let returnedValue = zero;
-    for (const line of dto.items) {
+    for (const [lineIndex, line] of dto.items.entries()) {
       const key = keyOf(line.productId, line.variantId);
-      const saleItem = itemsByKey.get(key);
-      if (!saleItem) continue; // "not part of this sale" is reported by the caller's own check
+      const saleItem = resolvedLines[lineIndex];
       const qty = new Prisma.Decimal(line.quantity);
       add(requestedBase, key, qty.times(factorBySaleItemId.get(saleItem.id)!));
       returnedValue = returnedValue.plus(
@@ -984,6 +1126,22 @@ export class SaleService {
     });
   }
 
+  /**
+   * Creates this year's sequence row (lastNumber 0) if it is missing, on its
+   * own autocommitted statement BEFORE the sale transaction starts. Doing it
+   * inside the transaction either deadlocks (concurrent upserts on a new key)
+   * or starves the pool (a second connection while one is held).
+   */
+  private async ensureSaleSequence(context: CompanyContext): Promise<void> {
+    // Runs for every sale (one cheap statement). It holds no other lock, so it
+    // can wait behind an in-flight sale but can never be part of a deadlock.
+    const yearKey = String(new Date().getFullYear());
+    await this.prisma.$executeRaw`
+      INSERT IGNORE INTO sale_sequences ("tenantId", "companyId", "yearKey", "lastNumber")
+      VALUES (${context.tenantId}, ${context.companyId}, ${yearKey}, 0)
+    `;
+  }
+
   /** Company-scoped sequence, mirrors PurchaseOrderService.reserveOrderNumber() exactly. */
   private async reserveSaleNumber(
     tx: Prisma.TransactionClient,
@@ -991,14 +1149,27 @@ export class SaleService {
   ): Promise<string> {
     const yearKey = String(new Date().getFullYear());
 
-    // MySQL has no RETURNING: bump the counter (the upsert row-locks it
+    // MySQL has no RETURNING: bump the counter (the UPDATE row-locks it
     // until this transaction ends), then read the value back in the same
-    // transaction.
-    await tx.$executeRaw`
-      INSERT INTO sale_sequences ("tenantId", "companyId", "yearKey", "lastNumber")
-      VALUES (${context.tenantId}, ${context.companyId}, ${yearKey}, 1)
-      ON DUPLICATE KEY UPDATE "lastNumber" = "lastNumber" + 1
+    // transaction. An upsert is NOT used here: concurrent
+    // INSERT ... ON DUPLICATE KEY UPDATE on a key that does not exist yet
+    // deadlocks in InnoDB (gap locks), which failed every concurrent first
+    // sale of a year. The row is created up front by ensureSaleSequence(),
+    // outside the transaction.
+    const bump = () => tx.$executeRaw`
+      UPDATE sale_sequences SET "lastNumber" = "lastNumber" + 1
+      WHERE "tenantId" = ${context.tenantId}
+        AND "companyId" = ${context.companyId}
+        AND "yearKey" = ${yearKey}
     `;
+    if ((await bump()) === 0) {
+      // Only reached if the row vanished after ensureSaleSequence() ran.
+      await tx.$executeRaw`
+        INSERT IGNORE INTO sale_sequences ("tenantId", "companyId", "yearKey", "lastNumber")
+        VALUES (${context.tenantId}, ${context.companyId}, ${yearKey}, 0)
+      `;
+      await bump();
+    }
     const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
       SELECT "lastNumber" FROM sale_sequences
       WHERE "tenantId" = ${context.tenantId}

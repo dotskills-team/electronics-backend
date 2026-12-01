@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { USE_REPORTING_PRISMA } from '../../prisma/reporting-prisma.service';
 
 import { ReportingController } from './reporting.controller';
 import { SaleRegisterService } from './sale-register.service';
@@ -10,6 +11,7 @@ import { LedgerSummaryService } from './ledger-summary.service';
 @Module({
   controllers: [ReportingController],
   providers: [
+    USE_REPORTING_PRISMA,
     SaleRegisterService,
     PurchaseRegisterService,
     ProfitReportService,

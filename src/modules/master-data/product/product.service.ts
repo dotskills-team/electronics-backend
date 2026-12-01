@@ -14,17 +14,23 @@ import {
   CreateProductDto,
   ListProductsQueryDto,
   UpdateProductDto,
+  CheckBinCodeQueryDto,
+  ProductBinLocationInputDto,
+  ProductUnitInputDto,
 } from './dto/product.dto';
+import { binCodeFormatMessage, parseBinCode } from './bin-code.util';
 
-const PRODUCT_SELECT = {
+export const PRODUCT_SELECT = {
   id: true,
   sku: true,
   barcode: true,
   name: true,
+  imageUrl: true,
   categoryId: true,
   baseUnitId: true,
   costPrice: true,
   salePrice: true,
+  wholesalePrice: true,
   reorderLevel: true,
   sellByWeight: true,
   hasVariants: true,
@@ -33,6 +39,18 @@ const PRODUCT_SELECT = {
   status: true,
   createdAt: true,
   updatedAt: true,
+  // The product's own units (rate + prices). Sent with every product, so the
+  // POS and purchase screens can offer and price them without another call.
+  productUnits: {
+    select: {
+      unitId: true,
+      conversionFactor: true,
+      salePrice: true,
+      wholesalePrice: true,
+      unit: { select: { name: true, code: true } },
+    },
+    orderBy: { conversionFactor: 'asc' },
+  },
 } satisfies Prisma.ProductSelect;
 
 /**
@@ -111,9 +129,34 @@ export class ProductService {
 
     return {
       success: true,
-      data: products,
+      data: query.binLocationId
+        ? await this.withBinCodes(context, products, query.binLocationId)
+        : products,
       pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
     };
+  }
+
+  /** Adds `binCode` (this branch's shelf code, or null) to each product — one indexed query. */
+  private async withBinCodes<T extends { id: string }>(
+    context: CompanyContext,
+    products: T[],
+    locationId: string,
+  ): Promise<(T & { binCode: string | null })[]> {
+    if (products.length === 0) return [];
+    const bins = await this.prisma.productBinLocation.findMany({
+      where: {
+        tenantId: context.tenantId,
+        companyId: context.companyId,
+        locationId,
+        productId: { in: products.map((p) => p.id) },
+      },
+      select: { productId: true, binCode: true },
+    });
+    const byProduct = new Map(bins.map((b) => [b.productId, b.binCode]));
+    return products.map((p) => ({
+      ...p,
+      binCode: byProduct.get(p.id) ?? null,
+    }));
   }
 
   /**
@@ -177,7 +220,56 @@ export class ProductService {
 
   async findOne(context: CompanyContext, id: string) {
     const product = await this.requireProduct(context, id);
-    return { success: true, data: product };
+    return {
+      success: true,
+      data: { ...product, binLocations: await this.binLocationsOf(id) },
+    };
+  }
+
+  /**
+   * Live check for the product form: is the code valid, what is its
+   * canonical form, and which other products already sit in that bin at
+   * this branch (sharing is allowed; the form shows a warning).
+   */
+  async checkBinCode(context: CompanyContext, query: CheckBinCodeQueryDto) {
+    await this.requireLocationsInScope(context, [query.locationId]);
+    const parsed = parseBinCode(query.code);
+    if (!parsed) {
+      return {
+        success: true,
+        data: { valid: false, message: binCodeFormatMessage(query.code) },
+      };
+    }
+    const where: Prisma.ProductBinLocationWhereInput = {
+      tenantId: context.tenantId,
+      companyId: context.companyId,
+      locationId: query.locationId,
+      binCode: parsed.code,
+      ...(query.excludeProductId
+        ? { productId: { not: query.excludeProductId } }
+        : {}),
+    };
+    const [occupants, occupiedCount] = await Promise.all([
+      this.prisma.productBinLocation.findMany({
+        where,
+        select: { product: { select: { id: true, name: true, sku: true } } },
+        orderBy: { createdAt: 'asc' },
+        take: 5,
+      }),
+      this.prisma.productBinLocation.count({ where }),
+    ]);
+    return {
+      success: true,
+      data: {
+        valid: true,
+        code: parsed.code,
+        rack: parsed.rack,
+        shelf: parsed.shelf,
+        bin: parsed.bin,
+        occupiedBy: occupants.map((o) => o.product),
+        occupiedCount,
+      },
+    };
   }
 
   async create(
@@ -188,6 +280,12 @@ export class ProductService {
     await this.requireUnitInScope(context, dto.baseUnitId);
     if (dto.categoryId)
       await this.requireCategoryInScope(context, dto.categoryId);
+    const bins = await this.resolveBinLocations(context, dto.binLocations);
+    const units = await this.resolveProductUnits(
+      context,
+      dto.units,
+      dto.baseUnitId,
+    );
 
     try {
       const product = await this.prisma.$transaction(async (tx) => {
@@ -202,12 +300,16 @@ export class ProductService {
             baseUnitId: dto.baseUnitId,
             costPrice: dto.costPrice,
             salePrice: dto.salePrice,
+            wholesalePrice: dto.wholesalePrice ?? null,
             reorderLevel: dto.reorderLevel,
             sellByWeight: dto.sellByWeight ?? false,
             ...normalizeWarranty(dto.warrantyMonths, dto.warrantyType),
           },
           select: PRODUCT_SELECT,
         });
+        await this.applyBinLocations(tx, context, created.id, bins);
+        if (units)
+          await this.replaceProductUnits(tx, context, created.id, units);
         await this.createAudit(
           tx,
           context,
@@ -215,11 +317,20 @@ export class ProductService {
           'PRODUCT_CREATED',
           created.id,
           null,
-          created,
+          bins.length > 0 ? { ...created, binLocations: bins } : created,
         );
-        return created;
+        // Re-read so the response carries the units just written.
+        return units
+          ? tx.product.findUniqueOrThrow({
+              where: { id: created.id },
+              select: PRODUCT_SELECT,
+            })
+          : created;
       });
-      return { success: true, data: product };
+      return {
+        success: true,
+        data: await this.withBinInfo(context, product, bins),
+      };
     } catch (error) {
       this.throwKnownConflict(
         error,
@@ -240,9 +351,27 @@ export class ProductService {
       await this.requireUnitInScope(context, dto.baseUnitId);
     if (dto.categoryId !== undefined && dto.categoryId)
       await this.requireCategoryInScope(context, dto.categoryId);
+    const bins = await this.resolveBinLocations(context, dto.binLocations);
+    const units = await this.resolveProductUnits(
+      context,
+      dto.units,
+      dto.baseUnitId ?? before.baseUnitId,
+    );
+    if (
+      !units &&
+      dto.baseUnitId !== undefined &&
+      dto.baseUnitId !== before.baseUnitId &&
+      before.productUnits.length > 0
+    ) {
+      // Its units are counted in the old base unit ("Packet = 100 Piece").
+      throw new BadRequestException(
+        'Changing the base unit of a product that has its own units: send its units too, with rates in the new base unit',
+      );
+    }
 
     try {
       const product = await this.prisma.$transaction(async (tx) => {
+        if (units) await this.replaceProductUnits(tx, context, id, units);
         const updated = await tx.product.update({
           where: { id },
           data: {
@@ -261,6 +390,9 @@ export class ProductService {
               : {}),
             ...(dto.salePrice !== undefined
               ? { salePrice: dto.salePrice }
+              : {}),
+            ...(dto.wholesalePrice !== undefined
+              ? { wholesalePrice: dto.wholesalePrice }
               : {}),
             ...(dto.reorderLevel !== undefined
               ? { reorderLevel: dto.reorderLevel }
@@ -285,6 +417,7 @@ export class ProductService {
           },
           select: PRODUCT_SELECT,
         });
+        await this.applyBinLocations(tx, context, updated.id, bins);
         await this.createAudit(
           tx,
           context,
@@ -292,11 +425,14 @@ export class ProductService {
           'PRODUCT_UPDATED',
           updated.id,
           before,
-          updated,
+          bins.length > 0 ? { ...updated, binLocations: bins } : updated,
         );
         return updated;
       });
-      return { success: true, data: product };
+      return {
+        success: true,
+        data: await this.withBinInfo(context, product, bins),
+      };
     } catch (error) {
       this.throwKnownConflict(
         error,
@@ -304,6 +440,207 @@ export class ProductService {
       );
       throw error;
     }
+  }
+
+  /**
+   * Validates the shelf codes of a create/update request BEFORE anything is
+   * written: every branch must belong to this company, no branch may appear
+   * twice, and every non-empty code must follow RACK-SHELF-BIN. Codes come
+   * back in canonical form; `null` means "remove this branch's code".
+   */
+  private async resolveBinLocations(
+    context: CompanyContext,
+    inputs: ProductBinLocationInputDto[] | undefined,
+  ): Promise<{ locationId: string; binCode: string | null }[]> {
+    if (!inputs || inputs.length === 0) return [];
+    const ids = inputs.map((i) => i.locationId);
+    if (new Set(ids).size !== ids.length) {
+      throw new BadRequestException(
+        'binLocations lists the same branch more than once',
+      );
+    }
+    const locations = await this.requireLocationsInScope(context, ids);
+    const problems: string[] = [];
+    const resolved = inputs.map((input) => {
+      const text = input.binCode?.trim() ?? '';
+      if (!text) return { locationId: input.locationId, binCode: null };
+      const parsed = parseBinCode(text);
+      if (!parsed) {
+        problems.push(
+          `${locations.get(input.locationId)}: ${binCodeFormatMessage(text)}`,
+        );
+        return { locationId: input.locationId, binCode: null };
+      }
+      return { locationId: input.locationId, binCode: parsed.code };
+    });
+    if (problems.length > 0) throw new BadRequestException(problems);
+    return resolved;
+  }
+
+  private async applyBinLocations(
+    tx: Prisma.TransactionClient,
+    context: CompanyContext,
+    productId: string,
+    bins: { locationId: string; binCode: string | null }[],
+  ) {
+    for (const { locationId, binCode } of bins) {
+      if (binCode === null) {
+        await tx.productBinLocation.deleteMany({
+          where: { productId, locationId },
+        });
+        continue;
+      }
+      await tx.productBinLocation.upsert({
+        where: { productId_locationId: { productId, locationId } },
+        create: {
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+          productId,
+          locationId,
+          binCode,
+        },
+        update: { binCode },
+      });
+    }
+  }
+
+  private binLocationsOf(productId: string) {
+    return this.prisma.productBinLocation.findMany({
+      where: { productId },
+      select: { locationId: true, binCode: true },
+      orderBy: { binCode: 'asc' },
+    });
+  }
+
+  /**
+   * The saved product plus its shelf codes, and `binWarnings`: for each code
+   * just set, the other products already in that bin at that branch.
+   */
+  private async withBinInfo<T extends { id: string }>(
+    context: CompanyContext,
+    product: T,
+    bins: { locationId: string; binCode: string | null }[],
+  ) {
+    const binWarnings: {
+      locationId: string;
+      binCode: string;
+      sharedWith: { id: string; name: string; sku: string }[];
+    }[] = [];
+    for (const { locationId, binCode } of bins) {
+      if (!binCode) continue;
+      const others = await this.prisma.productBinLocation.findMany({
+        where: {
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+          locationId,
+          binCode,
+          productId: { not: product.id },
+        },
+        select: { product: { select: { id: true, name: true, sku: true } } },
+        orderBy: { createdAt: 'asc' },
+        take: 5,
+      });
+      if (others.length > 0) {
+        binWarnings.push({
+          locationId,
+          binCode,
+          sharedWith: others.map((o) => o.product),
+        });
+      }
+    }
+    return {
+      ...product,
+      binLocations: await this.binLocationsOf(product.id),
+      binWarnings,
+    };
+  }
+
+  /**
+   * Validates a product's unit list before anything is written: every unit
+   * belongs to this company, none is the base unit itself, none appears
+   * twice. `undefined` = the request didn't touch the units.
+   */
+  private async resolveProductUnits(
+    context: CompanyContext,
+    inputs: ProductUnitInputDto[] | undefined,
+    baseUnitId: string,
+  ) {
+    if (inputs === undefined) return undefined;
+    const ids = inputs.map((u) => u.unitId);
+    if (new Set(ids).size !== ids.length) {
+      throw new BadRequestException('units lists the same unit more than once');
+    }
+    if (ids.includes(baseUnitId)) {
+      throw new BadRequestException(
+        "units must not include the product's base unit — it is always 1",
+      );
+    }
+    if (ids.length > 0) {
+      const found = await this.prisma.unit.count({
+        where: {
+          id: { in: ids },
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+        },
+      });
+      if (found !== ids.length) {
+        throw new BadRequestException(
+          'A unit in units does not belong to this company',
+        );
+      }
+    }
+    return inputs;
+  }
+
+  /** Makes the product's unit list exactly `units` (others are removed). */
+  private async replaceProductUnits(
+    tx: Prisma.TransactionClient,
+    context: CompanyContext,
+    productId: string,
+    units: ProductUnitInputDto[],
+  ) {
+    await tx.productUnit.deleteMany({
+      where: { productId, unitId: { notIn: units.map((u) => u.unitId) } },
+    });
+    for (const u of units) {
+      const data = {
+        conversionFactor: u.conversionFactor,
+        salePrice: u.salePrice ?? null,
+        wholesalePrice: u.wholesalePrice ?? null,
+      };
+      await tx.productUnit.upsert({
+        where: { productId_unitId: { productId, unitId: u.unitId } },
+        create: {
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+          productId,
+          unitId: u.unitId,
+          ...data,
+        },
+        update: data,
+      });
+    }
+  }
+
+  /** Branch id -> name, for ids that all belong to this company (400 otherwise). */
+  private async requireLocationsInScope(
+    context: CompanyContext,
+    ids: string[],
+  ): Promise<Map<string, string>> {
+    const locations = await this.prisma.location.findMany({
+      where: {
+        id: { in: ids },
+        tenantId: context.tenantId,
+        companyId: context.companyId,
+      },
+      select: { id: true, name: true },
+    });
+    if (locations.length !== new Set(ids).size) {
+      throw new BadRequestException(
+        'A branch in binLocations does not belong to this company',
+      );
+    }
+    return new Map(locations.map((l) => [l.id, l.name]));
   }
 
   private async requireProduct(context: CompanyContext, id: string) {

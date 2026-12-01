@@ -414,6 +414,8 @@ export const ModelName = {
   Location: 'Location',
   Category: 'Category',
   Unit: 'Unit',
+  ProductUnit: 'ProductUnit',
+  ProductBinLocation: 'ProductBinLocation',
   Product: 'Product',
   VariantAttribute: 'VariantAttribute',
   VariantAttributeValue: 'VariantAttributeValue',
@@ -434,6 +436,8 @@ export const ModelName = {
   SaleSequence: 'SaleSequence',
   Sale: 'Sale',
   SaleItem: 'SaleItem',
+  SalesDailySummary: 'SalesDailySummary',
+  SalesDailyPaymentSummary: 'SalesDailyPaymentSummary',
   SalePayment: 'SalePayment',
   SaleReturn: 'SaleReturn',
   CustomerDueLedger: 'CustomerDueLedger',
@@ -474,7 +478,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "authSession" | "passwordResetToken" | "loginEvent" | "platformMember" | "platformRole" | "platformMemberRole" | "feature" | "plan" | "planPrice" | "planFeature" | "tenant" | "industry" | "company" | "location" | "category" | "unit" | "product" | "variantAttribute" | "variantAttributeValue" | "productVariant" | "productVariantAttributeValue" | "customer" | "supplier" | "inventory" | "stockMovement" | "stockAdjustment" | "purchaseOrderSequence" | "purchaseOrder" | "purchaseOrderItem" | "goodsReceipt" | "purchaseReturn" | "stockTransfer" | "supplierPayableLedger" | "saleSequence" | "sale" | "saleItem" | "salePayment" | "saleReturn" | "customerDueLedger" | "cashDrawerSession" | "companySettings" | "companyMember" | "companyRole" | "companyMemberRole" | "companyMemberScope" | "companyMemberLocation" | "notification" | "companyOwnership" | "subscription" | "billing" | "billingAttempt" | "invoice" | "invoiceSequence" | "payment" | "subscriptionEvent" | "invitation" | "auditLog" | "permission" | "platformRolePermission" | "companyRolePermission" | "platformSettings"
+    modelProps: "user" | "authSession" | "passwordResetToken" | "loginEvent" | "platformMember" | "platformRole" | "platformMemberRole" | "feature" | "plan" | "planPrice" | "planFeature" | "tenant" | "industry" | "company" | "location" | "category" | "unit" | "productUnit" | "productBinLocation" | "product" | "variantAttribute" | "variantAttributeValue" | "productVariant" | "productVariantAttributeValue" | "customer" | "supplier" | "inventory" | "stockMovement" | "stockAdjustment" | "purchaseOrderSequence" | "purchaseOrder" | "purchaseOrderItem" | "goodsReceipt" | "purchaseReturn" | "stockTransfer" | "supplierPayableLedger" | "saleSequence" | "sale" | "saleItem" | "salesDailySummary" | "salesDailyPaymentSummary" | "salePayment" | "saleReturn" | "customerDueLedger" | "cashDrawerSession" | "companySettings" | "companyMember" | "companyRole" | "companyMemberRole" | "companyMemberScope" | "companyMemberLocation" | "notification" | "companyOwnership" | "subscription" | "billing" | "billingAttempt" | "invoice" | "invoiceSequence" | "payment" | "subscriptionEvent" | "invitation" | "auditLog" | "permission" | "platformRolePermission" | "companyRolePermission" | "platformSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1597,6 +1601,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UnitCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UnitCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProductUnit: {
+      payload: Prisma.$ProductUnitPayload<ExtArgs>
+      fields: Prisma.ProductUnitFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProductUnitFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProductUnitFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+        }
+        findFirst: {
+          args: Prisma.ProductUnitFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProductUnitFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+        }
+        findMany: {
+          args: Prisma.ProductUnitFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload>[]
+        }
+        create: {
+          args: Prisma.ProductUnitCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+        }
+        createMany: {
+          args: Prisma.ProductUnitCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ProductUnitDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+        }
+        update: {
+          args: Prisma.ProductUnitUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProductUnitDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProductUnitUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ProductUnitUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductUnitPayload>
+        }
+        aggregate: {
+          args: Prisma.ProductUnitAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductUnit>
+        }
+        groupBy: {
+          args: Prisma.ProductUnitGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductUnitGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProductUnitCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductUnitCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProductBinLocation: {
+      payload: Prisma.$ProductBinLocationPayload<ExtArgs>
+      fields: Prisma.ProductBinLocationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProductBinLocationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProductBinLocationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload>
+        }
+        findFirst: {
+          args: Prisma.ProductBinLocationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProductBinLocationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload>
+        }
+        findMany: {
+          args: Prisma.ProductBinLocationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload>[]
+        }
+        create: {
+          args: Prisma.ProductBinLocationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload>
+        }
+        createMany: {
+          args: Prisma.ProductBinLocationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ProductBinLocationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload>
+        }
+        update: {
+          args: Prisma.ProductBinLocationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProductBinLocationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProductBinLocationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ProductBinLocationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductBinLocationPayload>
+        }
+        aggregate: {
+          args: Prisma.ProductBinLocationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductBinLocation>
+        }
+        groupBy: {
+          args: Prisma.ProductBinLocationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductBinLocationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProductBinLocationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductBinLocationCountAggregateOutputType> | number
         }
       }
     }
@@ -2917,6 +3053,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SaleItemCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SaleItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    SalesDailySummary: {
+      payload: Prisma.$SalesDailySummaryPayload<ExtArgs>
+      fields: Prisma.SalesDailySummaryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesDailySummaryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesDailySummaryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload>
+        }
+        findFirst: {
+          args: Prisma.SalesDailySummaryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesDailySummaryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload>
+        }
+        findMany: {
+          args: Prisma.SalesDailySummaryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload>[]
+        }
+        create: {
+          args: Prisma.SalesDailySummaryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload>
+        }
+        createMany: {
+          args: Prisma.SalesDailySummaryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SalesDailySummaryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload>
+        }
+        update: {
+          args: Prisma.SalesDailySummaryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesDailySummaryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesDailySummaryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SalesDailySummaryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailySummaryPayload>
+        }
+        aggregate: {
+          args: Prisma.SalesDailySummaryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesDailySummary>
+        }
+        groupBy: {
+          args: Prisma.SalesDailySummaryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesDailySummaryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesDailySummaryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesDailySummaryCountAggregateOutputType> | number
+        }
+      }
+    }
+    SalesDailyPaymentSummary: {
+      payload: Prisma.$SalesDailyPaymentSummaryPayload<ExtArgs>
+      fields: Prisma.SalesDailyPaymentSummaryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesDailyPaymentSummaryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesDailyPaymentSummaryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload>
+        }
+        findFirst: {
+          args: Prisma.SalesDailyPaymentSummaryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesDailyPaymentSummaryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload>
+        }
+        findMany: {
+          args: Prisma.SalesDailyPaymentSummaryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload>[]
+        }
+        create: {
+          args: Prisma.SalesDailyPaymentSummaryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload>
+        }
+        createMany: {
+          args: Prisma.SalesDailyPaymentSummaryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SalesDailyPaymentSummaryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload>
+        }
+        update: {
+          args: Prisma.SalesDailyPaymentSummaryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesDailyPaymentSummaryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesDailyPaymentSummaryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SalesDailyPaymentSummaryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesDailyPaymentSummaryPayload>
+        }
+        aggregate: {
+          args: Prisma.SalesDailyPaymentSummaryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesDailyPaymentSummary>
+        }
+        groupBy: {
+          args: Prisma.SalesDailyPaymentSummaryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesDailyPaymentSummaryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesDailyPaymentSummaryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesDailyPaymentSummaryCountAggregateOutputType> | number
         }
       }
     }
@@ -4873,6 +5141,36 @@ export const UnitScalarFieldEnum = {
 export type UnitScalarFieldEnum = (typeof UnitScalarFieldEnum)[keyof typeof UnitScalarFieldEnum]
 
 
+export const ProductUnitScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  unitId: 'unitId',
+  conversionFactor: 'conversionFactor',
+  salePrice: 'salePrice',
+  wholesalePrice: 'wholesalePrice',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductUnitScalarFieldEnum = (typeof ProductUnitScalarFieldEnum)[keyof typeof ProductUnitScalarFieldEnum]
+
+
+export const ProductBinLocationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  locationId: 'locationId',
+  binCode: 'binCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductBinLocationScalarFieldEnum = (typeof ProductBinLocationScalarFieldEnum)[keyof typeof ProductBinLocationScalarFieldEnum]
+
+
 export const ProductScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -4882,8 +5180,10 @@ export const ProductScalarFieldEnum = {
   sku: 'sku',
   barcode: 'barcode',
   name: 'name',
+  imageUrl: 'imageUrl',
   costPrice: 'costPrice',
   salePrice: 'salePrice',
+  wholesalePrice: 'wholesalePrice',
   reorderLevel: 'reorderLevel',
   sellByWeight: 'sellByWeight',
   hasVariants: 'hasVariants',
@@ -5059,6 +5359,7 @@ export const PurchaseOrderItemScalarFieldEnum = {
   productId: 'productId',
   variantId: 'variantId',
   unitId: 'unitId',
+  conversionFactor: 'conversionFactor',
   orderedQty: 'orderedQty',
   receivedQty: 'receivedQty',
   unitCost: 'unitCost'
@@ -5159,6 +5460,7 @@ export const SaleScalarFieldEnum = {
   saleDiscountAmount: 'saleDiscountAmount',
   taxAmount: 'taxAmount',
   totalAmount: 'totalAmount',
+  cogsAmount: 'cogsAmount',
   voidedAt: 'voidedAt',
   voidReason: 'voidReason',
   voidedByUserId: 'voidedByUserId',
@@ -5177,6 +5479,7 @@ export const SaleItemScalarFieldEnum = {
   productId: 'productId',
   variantId: 'variantId',
   unitId: 'unitId',
+  conversionFactor: 'conversionFactor',
   productName: 'productName',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
@@ -5190,6 +5493,32 @@ export const SaleItemScalarFieldEnum = {
 } as const
 
 export type SaleItemScalarFieldEnum = (typeof SaleItemScalarFieldEnum)[keyof typeof SaleItemScalarFieldEnum]
+
+
+export const SalesDailySummaryScalarFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  day: 'day',
+  locationId: 'locationId',
+  saleCount: 'saleCount',
+  totalAmount: 'totalAmount',
+  taxAmount: 'taxAmount',
+  cogsAmount: 'cogsAmount'
+} as const
+
+export type SalesDailySummaryScalarFieldEnum = (typeof SalesDailySummaryScalarFieldEnum)[keyof typeof SalesDailySummaryScalarFieldEnum]
+
+
+export const SalesDailyPaymentSummaryScalarFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  day: 'day',
+  locationId: 'locationId',
+  method: 'method',
+  amount: 'amount'
+} as const
+
+export type SalesDailyPaymentSummaryScalarFieldEnum = (typeof SalesDailyPaymentSummaryScalarFieldEnum)[keyof typeof SalesDailyPaymentSummaryScalarFieldEnum]
 
 
 export const SalePaymentScalarFieldEnum = {
@@ -5863,6 +6192,29 @@ export const UnitOrderByRelevanceFieldEnum = {
 export type UnitOrderByRelevanceFieldEnum = (typeof UnitOrderByRelevanceFieldEnum)[keyof typeof UnitOrderByRelevanceFieldEnum]
 
 
+export const ProductUnitOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  unitId: 'unitId'
+} as const
+
+export type ProductUnitOrderByRelevanceFieldEnum = (typeof ProductUnitOrderByRelevanceFieldEnum)[keyof typeof ProductUnitOrderByRelevanceFieldEnum]
+
+
+export const ProductBinLocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  locationId: 'locationId',
+  binCode: 'binCode'
+} as const
+
+export type ProductBinLocationOrderByRelevanceFieldEnum = (typeof ProductBinLocationOrderByRelevanceFieldEnum)[keyof typeof ProductBinLocationOrderByRelevanceFieldEnum]
+
+
 export const ProductOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -5871,7 +6223,8 @@ export const ProductOrderByRelevanceFieldEnum = {
   baseUnitId: 'baseUnitId',
   sku: 'sku',
   barcode: 'barcode',
-  name: 'name'
+  name: 'name',
+  imageUrl: 'imageUrl'
 } as const
 
 export type ProductOrderByRelevanceFieldEnum = (typeof ProductOrderByRelevanceFieldEnum)[keyof typeof ProductOrderByRelevanceFieldEnum]
@@ -6101,6 +6454,24 @@ export const SaleItemOrderByRelevanceFieldEnum = {
 } as const
 
 export type SaleItemOrderByRelevanceFieldEnum = (typeof SaleItemOrderByRelevanceFieldEnum)[keyof typeof SaleItemOrderByRelevanceFieldEnum]
+
+
+export const SalesDailySummaryOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  locationId: 'locationId'
+} as const
+
+export type SalesDailySummaryOrderByRelevanceFieldEnum = (typeof SalesDailySummaryOrderByRelevanceFieldEnum)[keyof typeof SalesDailySummaryOrderByRelevanceFieldEnum]
+
+
+export const SalesDailyPaymentSummaryOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  locationId: 'locationId'
+} as const
+
+export type SalesDailyPaymentSummaryOrderByRelevanceFieldEnum = (typeof SalesDailyPaymentSummaryOrderByRelevanceFieldEnum)[keyof typeof SalesDailyPaymentSummaryOrderByRelevanceFieldEnum]
 
 
 export const SalePaymentOrderByRelevanceFieldEnum = {
@@ -6910,6 +7281,8 @@ export type GlobalOmitConfig = {
   location?: Prisma.LocationOmit
   category?: Prisma.CategoryOmit
   unit?: Prisma.UnitOmit
+  productUnit?: Prisma.ProductUnitOmit
+  productBinLocation?: Prisma.ProductBinLocationOmit
   product?: Prisma.ProductOmit
   variantAttribute?: Prisma.VariantAttributeOmit
   variantAttributeValue?: Prisma.VariantAttributeValueOmit
@@ -6930,6 +7303,8 @@ export type GlobalOmitConfig = {
   saleSequence?: Prisma.SaleSequenceOmit
   sale?: Prisma.SaleOmit
   saleItem?: Prisma.SaleItemOmit
+  salesDailySummary?: Prisma.SalesDailySummaryOmit
+  salesDailyPaymentSummary?: Prisma.SalesDailyPaymentSummaryOmit
   salePayment?: Prisma.SalePaymentOmit
   saleReturn?: Prisma.SaleReturnOmit
   customerDueLedger?: Prisma.CustomerDueLedgerOmit

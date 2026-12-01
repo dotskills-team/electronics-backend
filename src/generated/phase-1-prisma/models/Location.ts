@@ -233,6 +233,7 @@ export type LocationWhereInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionListRelationFilter
   memberAssignments?: Prisma.CompanyMemberLocationListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  productBins?: Prisma.ProductBinLocationListRelationFilter
 }
 
 export type LocationOrderByWithRelationInput = {
@@ -257,6 +258,7 @@ export type LocationOrderByWithRelationInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionOrderByRelationAggregateInput
   memberAssignments?: Prisma.CompanyMemberLocationOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  productBins?: Prisma.ProductBinLocationOrderByRelationAggregateInput
   _relevance?: Prisma.LocationOrderByRelevanceInput
 }
 
@@ -286,6 +288,7 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   cashDrawerSessions?: Prisma.CashDrawerSessionListRelationFilter
   memberAssignments?: Prisma.CompanyMemberLocationListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  productBins?: Prisma.ProductBinLocationListRelationFilter
 }, "id" | "tenantId_companyId_name">
 
 export type LocationOrderByWithAggregationInput = {
@@ -340,6 +343,7 @@ export type LocationCreateInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateInput = {
@@ -362,6 +366,7 @@ export type LocationUncheckedCreateInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUpdateInput = {
@@ -384,6 +389,7 @@ export type LocationUpdateInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateInput = {
@@ -406,6 +412,7 @@ export type LocationUncheckedUpdateInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateManyInput = {
@@ -608,6 +615,20 @@ export type EnumLocationStatusFieldUpdateOperationsInput = {
   set?: $Enums.LocationStatus
 }
 
+export type LocationCreateNestedOneWithoutProductBinsInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutProductBinsInput, Prisma.LocationUncheckedCreateWithoutProductBinsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutProductBinsInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneRequiredWithoutProductBinsNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutProductBinsInput, Prisma.LocationUncheckedCreateWithoutProductBinsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutProductBinsInput
+  upsert?: Prisma.LocationUpsertWithoutProductBinsInput
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutProductBinsInput, Prisma.LocationUpdateWithoutProductBinsInput>, Prisma.LocationUncheckedUpdateWithoutProductBinsInput>
+}
+
 export type LocationCreateNestedOneWithoutInventoryBalancesInput = {
   create?: Prisma.XOR<Prisma.LocationCreateWithoutInventoryBalancesInput, Prisma.LocationUncheckedCreateWithoutInventoryBalancesInput>
   connectOrCreate?: Prisma.LocationCreateOrConnectWithoutInventoryBalancesInput
@@ -755,6 +776,7 @@ export type LocationCreateWithoutTenantInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutTenantInput = {
@@ -776,6 +798,7 @@ export type LocationUncheckedCreateWithoutTenantInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutTenantInput = {
@@ -839,6 +862,7 @@ export type LocationCreateWithoutCompanyInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutCompanyInput = {
@@ -860,6 +884,7 @@ export type LocationUncheckedCreateWithoutCompanyInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutCompanyInput = {
@@ -888,6 +913,110 @@ export type LocationUpdateManyWithWhereWithoutCompanyInput = {
   data: Prisma.XOR<Prisma.LocationUpdateManyMutationInput, Prisma.LocationUncheckedUpdateManyWithoutCompanyInput>
 }
 
+export type LocationCreateWithoutProductBinsInput = {
+  id?: string
+  name: string
+  locationType: $Enums.LocationType
+  address?: string | null
+  isSalesEnabled?: boolean
+  status?: $Enums.LocationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutLocationsInput
+  company: Prisma.CompanyCreateNestedOneWithoutLocationsInput
+  inventoryBalances?: Prisma.InventoryCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLocationInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutLocationInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromLocationInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToLocationInput
+  sales?: Prisma.SaleCreateNestedManyWithoutLocationInput
+  cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
+  memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutProductBinsInput = {
+  id?: string
+  tenantId: string
+  companyId: string
+  name: string
+  locationType: $Enums.LocationType
+  address?: string | null
+  isSalesEnabled?: boolean
+  status?: $Enums.LocationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryBalances?: Prisma.InventoryUncheckedCreateNestedManyWithoutLocationInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLocationInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutLocationInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromLocationInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToLocationInput
+  sales?: Prisma.SaleUncheckedCreateNestedManyWithoutLocationInput
+  cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
+  memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutProductBinsInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutProductBinsInput, Prisma.LocationUncheckedCreateWithoutProductBinsInput>
+}
+
+export type LocationUpsertWithoutProductBinsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutProductBinsInput, Prisma.LocationUncheckedUpdateWithoutProductBinsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutProductBinsInput, Prisma.LocationUncheckedCreateWithoutProductBinsInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutProductBinsInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutProductBinsInput, Prisma.LocationUncheckedUpdateWithoutProductBinsInput>
+}
+
+export type LocationUpdateWithoutProductBinsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  locationType?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSalesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutLocationsNestedInput
+  company?: Prisma.CompanyUpdateOneRequiredWithoutLocationsNestedInput
+  inventoryBalances?: Prisma.InventoryUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLocationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutLocationNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromLocationNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToLocationNestedInput
+  sales?: Prisma.SaleUpdateManyWithoutLocationNestedInput
+  cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
+  memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutProductBinsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  locationType?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSalesEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumLocationStatusFieldUpdateOperationsInput | $Enums.LocationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryBalances?: Prisma.InventoryUncheckedUpdateManyWithoutLocationNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLocationNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutLocationNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromLocationNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToLocationNestedInput
+  sales?: Prisma.SaleUncheckedUpdateManyWithoutLocationNestedInput
+  cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
+  memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+}
+
 export type LocationCreateWithoutInventoryBalancesInput = {
   id?: string
   name: string
@@ -907,6 +1036,7 @@ export type LocationCreateWithoutInventoryBalancesInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutInventoryBalancesInput = {
@@ -928,6 +1058,7 @@ export type LocationUncheckedCreateWithoutInventoryBalancesInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutInventoryBalancesInput = {
@@ -965,6 +1096,7 @@ export type LocationUpdateWithoutInventoryBalancesInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutInventoryBalancesInput = {
@@ -986,6 +1118,7 @@ export type LocationUncheckedUpdateWithoutInventoryBalancesInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutStockMovementsInput = {
@@ -1007,6 +1140,7 @@ export type LocationCreateWithoutStockMovementsInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutStockMovementsInput = {
@@ -1028,6 +1162,7 @@ export type LocationUncheckedCreateWithoutStockMovementsInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutStockMovementsInput = {
@@ -1065,6 +1200,7 @@ export type LocationUpdateWithoutStockMovementsInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutStockMovementsInput = {
@@ -1086,6 +1222,7 @@ export type LocationUncheckedUpdateWithoutStockMovementsInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutPurchaseOrdersInput = {
@@ -1107,6 +1244,7 @@ export type LocationCreateWithoutPurchaseOrdersInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutPurchaseOrdersInput = {
@@ -1128,6 +1266,7 @@ export type LocationUncheckedCreateWithoutPurchaseOrdersInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutPurchaseOrdersInput = {
@@ -1165,6 +1304,7 @@ export type LocationUpdateWithoutPurchaseOrdersInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutPurchaseOrdersInput = {
@@ -1186,6 +1326,7 @@ export type LocationUncheckedUpdateWithoutPurchaseOrdersInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutTransfersFromInput = {
@@ -1207,6 +1348,7 @@ export type LocationCreateWithoutTransfersFromInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutTransfersFromInput = {
@@ -1228,6 +1370,7 @@ export type LocationUncheckedCreateWithoutTransfersFromInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutTransfersFromInput = {
@@ -1254,6 +1397,7 @@ export type LocationCreateWithoutTransfersToInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutTransfersToInput = {
@@ -1275,6 +1419,7 @@ export type LocationUncheckedCreateWithoutTransfersToInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutTransfersToInput = {
@@ -1312,6 +1457,7 @@ export type LocationUpdateWithoutTransfersFromInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutTransfersFromInput = {
@@ -1333,6 +1479,7 @@ export type LocationUncheckedUpdateWithoutTransfersFromInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUpsertWithoutTransfersToInput = {
@@ -1365,6 +1512,7 @@ export type LocationUpdateWithoutTransfersToInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutTransfersToInput = {
@@ -1386,6 +1534,7 @@ export type LocationUncheckedUpdateWithoutTransfersToInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutSalesInput = {
@@ -1407,6 +1556,7 @@ export type LocationCreateWithoutSalesInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutSalesInput = {
@@ -1428,6 +1578,7 @@ export type LocationUncheckedCreateWithoutSalesInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutSalesInput = {
@@ -1465,6 +1616,7 @@ export type LocationUpdateWithoutSalesInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutSalesInput = {
@@ -1486,6 +1638,7 @@ export type LocationUncheckedUpdateWithoutSalesInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutCashDrawerSessionsInput = {
@@ -1507,6 +1660,7 @@ export type LocationCreateWithoutCashDrawerSessionsInput = {
   sales?: Prisma.SaleCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutCashDrawerSessionsInput = {
@@ -1528,6 +1682,7 @@ export type LocationUncheckedCreateWithoutCashDrawerSessionsInput = {
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutCashDrawerSessionsInput = {
@@ -1565,6 +1720,7 @@ export type LocationUpdateWithoutCashDrawerSessionsInput = {
   sales?: Prisma.SaleUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutCashDrawerSessionsInput = {
@@ -1586,6 +1742,7 @@ export type LocationUncheckedUpdateWithoutCashDrawerSessionsInput = {
   sales?: Prisma.SaleUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutMemberAssignmentsInput = {
@@ -1607,6 +1764,7 @@ export type LocationCreateWithoutMemberAssignmentsInput = {
   sales?: Prisma.SaleCreateNestedManyWithoutLocationInput
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutMemberAssignmentsInput = {
@@ -1628,6 +1786,7 @@ export type LocationUncheckedCreateWithoutMemberAssignmentsInput = {
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutLocationInput
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutMemberAssignmentsInput = {
@@ -1665,6 +1824,7 @@ export type LocationUpdateWithoutMemberAssignmentsInput = {
   sales?: Prisma.SaleUpdateManyWithoutLocationNestedInput
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutMemberAssignmentsInput = {
@@ -1686,6 +1846,7 @@ export type LocationUncheckedUpdateWithoutMemberAssignmentsInput = {
   sales?: Prisma.SaleUncheckedUpdateManyWithoutLocationNestedInput
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutNotificationsInput = {
@@ -1707,6 +1868,7 @@ export type LocationCreateWithoutNotificationsInput = {
   sales?: Prisma.SaleCreateNestedManyWithoutLocationInput
   cashDrawerSessions?: Prisma.CashDrawerSessionCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutNotificationsInput = {
@@ -1728,6 +1890,7 @@ export type LocationUncheckedCreateWithoutNotificationsInput = {
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutLocationInput
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedCreateNestedManyWithoutLocationInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedCreateNestedManyWithoutLocationInput
+  productBins?: Prisma.ProductBinLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutNotificationsInput = {
@@ -1765,6 +1928,7 @@ export type LocationUpdateWithoutNotificationsInput = {
   sales?: Prisma.SaleUpdateManyWithoutLocationNestedInput
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutNotificationsInput = {
@@ -1786,6 +1950,7 @@ export type LocationUncheckedUpdateWithoutNotificationsInput = {
   sales?: Prisma.SaleUncheckedUpdateManyWithoutLocationNestedInput
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateManyTenantInput = {
@@ -1819,6 +1984,7 @@ export type LocationUpdateWithoutTenantInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutTenantInput = {
@@ -1840,6 +2006,7 @@ export type LocationUncheckedUpdateWithoutTenantInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateManyWithoutTenantInput = {
@@ -1885,6 +2052,7 @@ export type LocationUpdateWithoutCompanyInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutCompanyInput = {
@@ -1906,6 +2074,7 @@ export type LocationUncheckedUpdateWithoutCompanyInput = {
   cashDrawerSessions?: Prisma.CashDrawerSessionUncheckedUpdateManyWithoutLocationNestedInput
   memberAssignments?: Prisma.CompanyMemberLocationUncheckedUpdateManyWithoutLocationNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLocationNestedInput
+  productBins?: Prisma.ProductBinLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateManyWithoutCompanyInput = {
@@ -1935,6 +2104,7 @@ export type LocationCountOutputType = {
   cashDrawerSessions: number
   memberAssignments: number
   notifications: number
+  productBins: number
 }
 
 export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1947,6 +2117,7 @@ export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   cashDrawerSessions?: boolean | LocationCountOutputTypeCountCashDrawerSessionsArgs
   memberAssignments?: boolean | LocationCountOutputTypeCountMemberAssignmentsArgs
   notifications?: boolean | LocationCountOutputTypeCountNotificationsArgs
+  productBins?: boolean | LocationCountOutputTypeCountProductBinsArgs
 }
 
 /**
@@ -2022,6 +2193,13 @@ export type LocationCountOutputTypeCountNotificationsArgs<ExtArgs extends runtim
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountProductBinsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductBinLocationWhereInput
+}
+
 
 export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2045,6 +2223,7 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   cashDrawerSessions?: boolean | Prisma.Location$cashDrawerSessionsArgs<ExtArgs>
   memberAssignments?: boolean | Prisma.Location$memberAssignmentsArgs<ExtArgs>
   notifications?: boolean | Prisma.Location$notificationsArgs<ExtArgs>
+  productBins?: boolean | Prisma.Location$productBinsArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["location"]>
 
@@ -2076,6 +2255,7 @@ export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   cashDrawerSessions?: boolean | Prisma.Location$cashDrawerSessionsArgs<ExtArgs>
   memberAssignments?: boolean | Prisma.Location$memberAssignmentsArgs<ExtArgs>
   notifications?: boolean | Prisma.Location$notificationsArgs<ExtArgs>
+  productBins?: boolean | Prisma.Location$productBinsArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2093,6 +2273,7 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     cashDrawerSessions: Prisma.$CashDrawerSessionPayload<ExtArgs>[]
     memberAssignments: Prisma.$CompanyMemberLocationPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    productBins: Prisma.$ProductBinLocationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2456,6 +2637,7 @@ export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime
   cashDrawerSessions<T extends Prisma.Location$cashDrawerSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$cashDrawerSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashDrawerSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberAssignments<T extends Prisma.Location$memberAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$memberAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMemberLocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.Location$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productBins<T extends Prisma.Location$productBinsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$productBinsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductBinLocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3056,6 +3238,30 @@ export type Location$notificationsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Location.productBins
+ */
+export type Location$productBinsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductBinLocation
+   */
+  select?: Prisma.ProductBinLocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductBinLocation
+   */
+  omit?: Prisma.ProductBinLocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductBinLocationInclude<ExtArgs> | null
+  where?: Prisma.ProductBinLocationWhereInput
+  orderBy?: Prisma.ProductBinLocationOrderByWithRelationInput | Prisma.ProductBinLocationOrderByWithRelationInput[]
+  cursor?: Prisma.ProductBinLocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductBinLocationScalarFieldEnum | Prisma.ProductBinLocationScalarFieldEnum[]
 }
 
 /**

@@ -359,6 +359,31 @@ export async function seedElectronicsCompany(
         }
       }
 
+      // Each sale stores its cost (Sale.cogsAmount = SUM of line quantity * unitCost);
+      // the snapshot may predate that column, so it is always derived from the lines here.
+      await tx.$executeRaw`
+        UPDATE sales s
+        JOIN (SELECT "saleId", SUM(quantity * "unitCost") AS cogs FROM sale_items GROUP BY "saleId") x
+          ON x."saleId" = s.id
+        SET s."cogsAmount" = x.cogs
+        WHERE s."companyId" = ${company.id}
+      `;
+      // Daily report totals (normally kept up to date by every sale/void) are
+      // built here from the inserted sales.
+      await tx.$executeRaw`
+        INSERT INTO sales_daily_summary ("tenantId", "companyId", day, "locationId", "saleCount", "totalAmount", "taxAmount", "cogsAmount")
+        SELECT "tenantId", "companyId", DATE("saleDate"), "locationId", COUNT(*), SUM("totalAmount"), SUM("taxAmount"), SUM("cogsAmount")
+        FROM sales WHERE "companyId" = ${company.id} AND status = 'COMPLETED'
+        GROUP BY "tenantId", "companyId", DATE("saleDate"), "locationId"
+      `;
+      await tx.$executeRaw`
+        INSERT INTO sales_daily_payment_summary ("tenantId", "companyId", day, "locationId", method, amount)
+        SELECT s."tenantId", s."companyId", DATE(s."saleDate"), s."locationId", p.method, SUM(p.amount)
+        FROM sales s JOIN sale_payments p ON p."saleId" = s.id
+        WHERE s."companyId" = ${company.id} AND s.status = 'COMPLETED'
+        GROUP BY s."tenantId", s."companyId", DATE(s."saleDate"), s."locationId", p.method
+      `;
+
       // ---- integrity: refuse to commit anything inconsistent ----------------------------------------------------
       const problems = await verifyCompanyData(tx, company.id, snapshot.counts);
       if (problems.length > 0) {
@@ -481,6 +506,19 @@ export async function verifyCompanyData(
     SELECT count(*) AS n FROM sales s WHERE s."companyId" = ${companyId}
       AND ABS(s.subtotal - COALESCE((SELECT SUM(i.quantity * i."unitPrice") FROM sale_items i WHERE i."saleId" = s.id), 0)) > 0.01`);
   if (saleSubOff > 0) problems.push(`${saleSubOff} sales whose subtotal differs from their items`);
+  const saleCogsOff = await one(Prisma.sql`
+    SELECT count(*) AS n FROM sales s WHERE s."companyId" = ${companyId}
+      AND ABS(s."cogsAmount" - COALESCE((SELECT SUM(i.quantity * i."unitCost") FROM sale_items i WHERE i."saleId" = s.id), 0)) > 0.0001`);
+  if (saleCogsOff > 0) problems.push(`${saleCogsOff} sales whose cogsAmount differs from their items`);
+  const summaryOff = await one(Prisma.sql`
+    SELECT count(*) AS n FROM (
+      SELECT DATE(s."saleDate") AS day, s."locationId", COUNT(*) AS c, SUM(s."totalAmount") AS t, SUM(s."cogsAmount") AS g
+      FROM sales s WHERE s."companyId" = ${companyId} AND s.status = 'COMPLETED'
+      GROUP BY DATE(s."saleDate"), s."locationId"
+    ) x
+    LEFT JOIN sales_daily_summary d ON d."companyId" = ${companyId} AND d.day = x.day AND d."locationId" = x."locationId"
+    WHERE d.day IS NULL OR d."saleCount" <> x.c OR ABS(d."totalAmount" - x.t) > 0.0001 OR ABS(d."cogsAmount" - x.g) > 0.0001`);
+  if (summaryOff > 0) problems.push(`${summaryOff} branch-days whose daily summary differs from their sales`);
   const poOff = await one(Prisma.sql`
     SELECT count(*) AS n FROM purchase_orders o WHERE o."companyId" = ${companyId}
       AND ABS(o."totalAmount" - COALESCE((SELECT SUM(i."orderedQty" * i."unitCost") FROM purchase_order_items i WHERE i."purchaseOrderId" = o.id), 0)) > 0.01`);

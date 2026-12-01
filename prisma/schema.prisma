@@ -535,6 +535,7 @@ model Location {
   cashDrawerSessions CashDrawerSession[]
   memberAssignments  CompanyMemberLocation[]
   notifications      Notification[]
+  productBins        ProductBinLocation[]
 
   @@unique([tenantId, companyId, name])
   @@index([tenantId, companyId, status])
@@ -589,6 +590,7 @@ model Unit {
   products           Product[]
   purchaseOrderItems PurchaseOrderItem[]
   saleItems          SaleItem[]
+  productUnits       ProductUnit[]
 
   @@unique([tenantId, companyId, code])
   @@index([tenantId, companyId, status])
@@ -608,38 +610,91 @@ enum WarrantyType {
   GUARANTEE
 }
 
+/// Where a product sits in one branch: RACK-SHELF-BIN, e.g. "A-2-3" =
+/// "A র‍্যাক, ২য় তাক, ৩য় খোপ". Optional, one per product per branch, always
+/// stored in canonical form (see bin-code.util.ts). Several products may share
+/// a bin; the app warns when that happens.
+/// A unit this product is bought/sold in besides its base unit, with the
+/// product's OWN conversion rate and prices: e.g. screws "Packet" = 100 pieces
+/// at ৳170, tiles "Box" = 4 pieces at ৳580. Overrides a company-wide derived
+/// unit of the same unitId for this product. Stock is always kept in the base
+/// unit. Prices are per ONE of this unit; null = base price x conversionFactor.
+model ProductUnit {
+  id               String   @id @default(uuid()) @db.Char(36)
+  tenantId         String   @db.Char(36)
+  companyId        String   @db.Char(36)
+  productId        String   @db.Char(36)
+  unitId           String   @db.Char(36)
+  conversionFactor Decimal  @db.Decimal(14, 4)
+  salePrice        Decimal? @db.Decimal(20, 4)
+  wholesalePrice   Decimal? @db.Decimal(20, 4)
+  createdAt        DateTime @default(now()) @db.DateTime(6)
+  updatedAt        DateTime @updatedAt @db.DateTime(6)
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  unit             Unit     @relation(fields: [unitId], references: [id], onDelete: Restrict)
+
+  @@unique([productId, unitId])
+  @@index([unitId])
+  @@map("product_units")
+}
+
+model ProductBinLocation {
+  id         String   @id @default(uuid()) @db.Char(36)
+  tenantId   String   @db.Char(36)
+  companyId  String   @db.Char(36)
+  productId  String   @db.Char(36)
+  locationId String   @db.Char(36)
+  binCode    String   @db.VarChar(8)
+  createdAt  DateTime @default(now()) @db.DateTime(6)
+  updatedAt  DateTime @updatedAt @db.DateTime(6)
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  location   Location @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  @@unique([productId, locationId])
+  /// "What else is in bin A-2-3 at this branch?"
+  @@index([tenantId, companyId, locationId, binCode])
+  @@index([locationId])
+  @@map("product_bin_locations")
+}
+
 model Product {
-  id                 String              @id @default(uuid()) @db.Char(36)
-  tenantId           String              @db.Char(36)
-  companyId          String              @db.Char(36)
-  categoryId         String?             @db.Char(36)
-  baseUnitId         String              @db.Char(36)
-  sku                String              @db.VarChar(60)
-  barcode            String?             @db.VarChar(64)
-  name               String              @db.VarChar(200)
-  costPrice          Decimal             @default(0) @db.Decimal(20, 4)
-  salePrice          Decimal             @default(0) @db.Decimal(20, 4)
-  reorderLevel       Decimal             @default(0) @db.Decimal(14, 4)
-  sellByWeight       Boolean             @default(false)
-  hasVariants        Boolean             @default(false)
+  id                 String               @id @default(uuid()) @db.Char(36)
+  tenantId           String               @db.Char(36)
+  companyId          String               @db.Char(36)
+  categoryId         String?              @db.Char(36)
+  baseUnitId         String               @db.Char(36)
+  sku                String               @db.VarChar(60)
+  barcode            String?              @db.VarChar(64)
+  name               String               @db.VarChar(200)
+  /// Main product image (cloud storage delivery URL).
+  imageUrl           String?              @db.VarChar(500)
+  costPrice          Decimal              @default(0) @db.Decimal(20, 4)
+  salePrice          Decimal              @default(0) @db.Decimal(20, 4)
+  /// Base-unit price for WHOLESALE customers; null = they pay salePrice.
+  wholesalePrice     Decimal?             @db.Decimal(20, 4)
+  reorderLevel       Decimal              @default(0) @db.Decimal(14, 4)
+  sellByWeight       Boolean              @default(false)
+  hasVariants        Boolean              @default(false)
   /**
    * Default after-sale cover for this product, copied onto each SaleItem at sale time. Both null = no warranty. `warrantyMonths` > 0 is what actually enables it.
    */
   warrantyType       WarrantyType?
   warrantyMonths     Int?
-  status             ProductStatus       @default(ACTIVE)
-  createdAt          DateTime            @default(now()) @db.DateTime(6)
-  updatedAt          DateTime            @updatedAt @db.DateTime(6)
-  tenant             Tenant              @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  company            Company             @relation(fields: [companyId], references: [id], onDelete: Restrict)
-  category           Category?           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  baseUnit           Unit                @relation(fields: [baseUnitId], references: [id], onDelete: Restrict)
+  status             ProductStatus        @default(ACTIVE)
+  createdAt          DateTime             @default(now()) @db.DateTime(6)
+  updatedAt          DateTime             @updatedAt @db.DateTime(6)
+  tenant             Tenant               @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  company            Company              @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  category           Category?            @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  baseUnit           Unit                 @relation(fields: [baseUnitId], references: [id], onDelete: Restrict)
   inventoryBalances  Inventory[]
   stockMovements     StockMovement[]
   purchaseOrderItems PurchaseOrderItem[]
   stockTransfers     StockTransfer[]
   saleItems          SaleItem[]
   variants           ProductVariant[]
+  binLocations       ProductBinLocation[]
+  productUnits       ProductUnit[]
 
   @@unique([tenantId, companyId, sku])
   @@unique([tenantId, companyId, barcode])
@@ -746,6 +801,8 @@ model Customer {
 
   @@unique([tenantId, companyId, phone])
   @@index([tenantId, companyId, status])
+  /// Customer list / picker, sorted by name.
+  @@index([tenantId, companyId, name], map: "customers_company_name_idx")
   @@map("customers")
 }
 
@@ -935,23 +992,28 @@ model PurchaseOrder {
 }
 
 model PurchaseOrderItem {
-  id              String          @id @default(uuid()) @db.Char(36)
+  id               String          @id @default(uuid()) @db.Char(36)
   /// Line order on the purchase order (0, 1, 2 …).
-  position        Int             @default(0)
-  purchaseOrderId String          @db.Char(36)
-  productId       String          @db.Char(36)
-  variantId       String?         @db.Char(36)
+  position         Int             @default(0)
+  purchaseOrderId  String          @db.Char(36)
+  productId        String          @db.Char(36)
+  variantId        String?         @db.Char(36)
   /**
    * The Unit this line was actually negotiated/entered in (e.g. "Carton") — null means the Product's own base unit, matching every pre-existing row. `orderedQty`/`receivedQty`/`unitCost` are always in THIS unit, never auto-converted; conversion to the Product's base unit happens only at the point of writing to Inventory/costing.
    */
-  unitId          String?         @db.Char(36)
-  orderedQty      Decimal         @db.Decimal(14, 4)
-  receivedQty     Decimal         @default(0) @db.Decimal(14, 4)
-  unitCost        Decimal         @db.Decimal(20, 4)
-  purchaseOrder   PurchaseOrder   @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
-  product         Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
-  variant         ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Restrict)
-  unit            Unit?           @relation(fields: [unitId], references: [id], onDelete: Restrict)
+  unitId           String?         @db.Char(36)
+  /// Base units per ONE of `unitId`, frozen when the line was written (1 =
+  /// base unit). Receive/void/return use it, so changing a product's unit
+  /// later never changes how much stock an old line moves. Null only on lines
+  /// written before this column existed (then it is looked up as before).
+  conversionFactor Decimal?        @db.Decimal(14, 4)
+  orderedQty       Decimal         @db.Decimal(14, 4)
+  receivedQty      Decimal         @default(0) @db.Decimal(14, 4)
+  unitCost         Decimal         @db.Decimal(20, 4)
+  purchaseOrder    PurchaseOrder   @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  product          Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variant          ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Restrict)
+  unit             Unit?           @relation(fields: [unitId], references: [id], onDelete: Restrict)
 
   @@index([purchaseOrderId])
   @@map("purchase_order_items")
@@ -1046,6 +1108,8 @@ model SupplierPayableLedger {
   supplier    Supplier                @relation(fields: [supplierId], references: [id], onDelete: Restrict)
 
   @@index([tenantId, companyId, supplierId, createdAt])
+  /// Company-wide payment history, newest first.
+  @@index([tenantId, companyId, createdAt], map: "supplier_payable_ledger_company_created_idx")
   @@map("supplier_payable_ledger")
 }
 
@@ -1095,6 +1159,10 @@ model Sale {
   saleDiscountAmount  Decimal            @default(0) @db.Decimal(20, 4)
   taxAmount           Decimal            @default(0) @db.Decimal(20, 4)
   totalAmount         Decimal            @db.Decimal(20, 4)
+  /// SUM(item.quantity * item.unitCost) of this sale's lines, written once when
+  /// the sale is created (lines never change afterwards). Lets profit/dashboard
+  /// reports read cost from the sale row instead of joining every sale line.
+  cogsAmount          Decimal            @default(0) @db.Decimal(20, 4)
   voidedAt            DateTime?          @db.DateTime(6)
   voidReason          String?            @db.Text
   voidedByUserId      String?            @db.Char(36)
@@ -1111,7 +1179,16 @@ model Sale {
   returns             SaleReturn[]
 
   @@unique([tenantId, companyId, saleNumber])
-  @@index([tenantId, companyId, status, saleDate])
+  /// Covering index for the profit report, dashboard KPIs and branch
+  /// performance: they are answered from this index alone, without reading
+  /// the table rows.
+  @@index([tenantId, companyId, status, saleDate, locationId, totalAmount, taxAmount, cogsAmount], map: "sales_report_cover_idx")
+  /// Newest-first lists (sale history, recent transactions) and date-range
+  /// pages (sale register, export) — for the whole company or one branch.
+  @@index([tenantId, companyId, saleDate], map: "sales_company_date_idx")
+  /// status is the trailing column so branch date-range queries that only
+  /// want COMPLETED sales are answered from the index alone.
+  @@index([tenantId, companyId, locationId, saleDate, status], map: "sales_location_saledate_status_idx")
   @@index([cashDrawerSessionId])
   @@map("sales")
 }
@@ -1133,6 +1210,11 @@ model SaleItem {
    * The Unit this line was actually sold in (e.g. "Carton") — null means the Product's own base unit, matching every pre-existing row. `quantity`/`unitPrice`/`unitCost` are always in THIS unit; conversion to the Product's base unit happens only at the point of writing to Inventory (decreaseStock) and when reversed (void/return).
    */
   unitId            String?         @db.Char(36)
+  /// Base units per ONE of `unitId`, frozen when the line was written (1 =
+  /// base unit). Receive/void/return use it, so changing a product's unit
+  /// later never changes how much stock an old line moves. Null only on lines
+  /// written before this column existed (then it is looked up as before).
+  conversionFactor  Decimal?        @db.Decimal(14, 4)
   productName       String          @db.VarChar(200)
   quantity          Decimal         @db.Decimal(14, 4)
   unitPrice         Decimal         @db.Decimal(20, 4)
@@ -1154,7 +1236,9 @@ model SaleItem {
   variant           ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Restrict)
   unit              Unit?           @relation(fields: [unitId], references: [id], onDelete: Restrict)
 
-  @@index([saleId])
+  /// (saleId, productId) instead of (saleId): "which products were in these
+  /// sales" (POS quick picks, top selling) is answered from the index alone.
+  @@index([saleId, productId], map: "sale_items_sale_product_idx")
   @@index([productId, saleId])
   @@map("sale_items")
 }
@@ -1165,6 +1249,37 @@ enum SalePaymentMethod {
   BKASH
   NAGAD
   DUE
+}
+
+/// One row per company / branch / UTC day of COMPLETED sales, kept up to date
+/// inside the sale and void transactions (see sales-daily-summary.ts). Reports
+/// and the dashboard read whole days from here, so a 1-year report reads ~365
+/// rows per branch instead of every sale.
+model SalesDailySummary {
+  tenantId    String   @db.Char(36)
+  companyId   String   @db.Char(36)
+  day         DateTime @db.Date
+  locationId  String   @db.Char(36)
+  saleCount   Int      @default(0)
+  totalAmount Decimal  @default(0) @db.Decimal(20, 4)
+  taxAmount   Decimal  @default(0) @db.Decimal(20, 4)
+  cogsAmount  Decimal  @default(0) @db.Decimal(20, 4)
+
+  @@id([tenantId, companyId, day, locationId])
+  @@map("sales_daily_summary")
+}
+
+/// Payment totals per method for the same company / branch / day.
+model SalesDailyPaymentSummary {
+  tenantId   String            @db.Char(36)
+  companyId  String            @db.Char(36)
+  day        DateTime          @db.Date
+  locationId String            @db.Char(36)
+  method     SalePaymentMethod
+  amount     Decimal           @default(0) @db.Decimal(20, 4)
+
+  @@id([tenantId, companyId, day, locationId, method])
+  @@map("sales_daily_payment_summary")
 }
 
 model SalePayment {
@@ -1220,6 +1335,8 @@ model CustomerDueLedger {
   customer    Customer                @relation(fields: [customerId], references: [id], onDelete: Restrict)
 
   @@index([tenantId, companyId, customerId, createdAt])
+  /// Company-wide payment history, newest first.
+  @@index([tenantId, companyId, createdAt], map: "customer_due_ledger_company_created_idx")
   @@map("customer_due_ledger")
 }
 

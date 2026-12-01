@@ -86,9 +86,9 @@ describe('CustomerPaymentService.recordPayment', () => {
   it('still 404s for a customer that is not in this company', async () => {
     mockPrisma.customer.findFirst.mockResolvedValue(null);
 
-    await expect(
-      service.recordPayment(context, dto, actor),
-    ).rejects.toThrow(NotFoundException);
+    await expect(service.recordPayment(context, dto, actor)).rejects.toThrow(
+      NotFoundException,
+    );
     expect(mockTx.customer.updateMany).not.toHaveBeenCalled();
   });
 });

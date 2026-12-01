@@ -68,6 +68,8 @@ export const ModelName = {
   Location: 'Location',
   Category: 'Category',
   Unit: 'Unit',
+  ProductUnit: 'ProductUnit',
+  ProductBinLocation: 'ProductBinLocation',
   Product: 'Product',
   VariantAttribute: 'VariantAttribute',
   VariantAttributeValue: 'VariantAttributeValue',
@@ -88,6 +90,8 @@ export const ModelName = {
   SaleSequence: 'SaleSequence',
   Sale: 'Sale',
   SaleItem: 'SaleItem',
+  SalesDailySummary: 'SalesDailySummary',
+  SalesDailyPaymentSummary: 'SalesDailyPaymentSummary',
   SalePayment: 'SalePayment',
   SaleReturn: 'SaleReturn',
   CustomerDueLedger: 'CustomerDueLedger',
@@ -395,6 +399,36 @@ export const UnitScalarFieldEnum = {
 export type UnitScalarFieldEnum = (typeof UnitScalarFieldEnum)[keyof typeof UnitScalarFieldEnum]
 
 
+export const ProductUnitScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  unitId: 'unitId',
+  conversionFactor: 'conversionFactor',
+  salePrice: 'salePrice',
+  wholesalePrice: 'wholesalePrice',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductUnitScalarFieldEnum = (typeof ProductUnitScalarFieldEnum)[keyof typeof ProductUnitScalarFieldEnum]
+
+
+export const ProductBinLocationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  locationId: 'locationId',
+  binCode: 'binCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductBinLocationScalarFieldEnum = (typeof ProductBinLocationScalarFieldEnum)[keyof typeof ProductBinLocationScalarFieldEnum]
+
+
 export const ProductScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -404,8 +438,10 @@ export const ProductScalarFieldEnum = {
   sku: 'sku',
   barcode: 'barcode',
   name: 'name',
+  imageUrl: 'imageUrl',
   costPrice: 'costPrice',
   salePrice: 'salePrice',
+  wholesalePrice: 'wholesalePrice',
   reorderLevel: 'reorderLevel',
   sellByWeight: 'sellByWeight',
   hasVariants: 'hasVariants',
@@ -581,6 +617,7 @@ export const PurchaseOrderItemScalarFieldEnum = {
   productId: 'productId',
   variantId: 'variantId',
   unitId: 'unitId',
+  conversionFactor: 'conversionFactor',
   orderedQty: 'orderedQty',
   receivedQty: 'receivedQty',
   unitCost: 'unitCost'
@@ -681,6 +718,7 @@ export const SaleScalarFieldEnum = {
   saleDiscountAmount: 'saleDiscountAmount',
   taxAmount: 'taxAmount',
   totalAmount: 'totalAmount',
+  cogsAmount: 'cogsAmount',
   voidedAt: 'voidedAt',
   voidReason: 'voidReason',
   voidedByUserId: 'voidedByUserId',
@@ -699,6 +737,7 @@ export const SaleItemScalarFieldEnum = {
   productId: 'productId',
   variantId: 'variantId',
   unitId: 'unitId',
+  conversionFactor: 'conversionFactor',
   productName: 'productName',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
@@ -712,6 +751,32 @@ export const SaleItemScalarFieldEnum = {
 } as const
 
 export type SaleItemScalarFieldEnum = (typeof SaleItemScalarFieldEnum)[keyof typeof SaleItemScalarFieldEnum]
+
+
+export const SalesDailySummaryScalarFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  day: 'day',
+  locationId: 'locationId',
+  saleCount: 'saleCount',
+  totalAmount: 'totalAmount',
+  taxAmount: 'taxAmount',
+  cogsAmount: 'cogsAmount'
+} as const
+
+export type SalesDailySummaryScalarFieldEnum = (typeof SalesDailySummaryScalarFieldEnum)[keyof typeof SalesDailySummaryScalarFieldEnum]
+
+
+export const SalesDailyPaymentSummaryScalarFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  day: 'day',
+  locationId: 'locationId',
+  method: 'method',
+  amount: 'amount'
+} as const
+
+export type SalesDailyPaymentSummaryScalarFieldEnum = (typeof SalesDailyPaymentSummaryScalarFieldEnum)[keyof typeof SalesDailyPaymentSummaryScalarFieldEnum]
 
 
 export const SalePaymentScalarFieldEnum = {
@@ -1385,6 +1450,29 @@ export const UnitOrderByRelevanceFieldEnum = {
 export type UnitOrderByRelevanceFieldEnum = (typeof UnitOrderByRelevanceFieldEnum)[keyof typeof UnitOrderByRelevanceFieldEnum]
 
 
+export const ProductUnitOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  unitId: 'unitId'
+} as const
+
+export type ProductUnitOrderByRelevanceFieldEnum = (typeof ProductUnitOrderByRelevanceFieldEnum)[keyof typeof ProductUnitOrderByRelevanceFieldEnum]
+
+
+export const ProductBinLocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  productId: 'productId',
+  locationId: 'locationId',
+  binCode: 'binCode'
+} as const
+
+export type ProductBinLocationOrderByRelevanceFieldEnum = (typeof ProductBinLocationOrderByRelevanceFieldEnum)[keyof typeof ProductBinLocationOrderByRelevanceFieldEnum]
+
+
 export const ProductOrderByRelevanceFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -1393,7 +1481,8 @@ export const ProductOrderByRelevanceFieldEnum = {
   baseUnitId: 'baseUnitId',
   sku: 'sku',
   barcode: 'barcode',
-  name: 'name'
+  name: 'name',
+  imageUrl: 'imageUrl'
 } as const
 
 export type ProductOrderByRelevanceFieldEnum = (typeof ProductOrderByRelevanceFieldEnum)[keyof typeof ProductOrderByRelevanceFieldEnum]
@@ -1623,6 +1712,24 @@ export const SaleItemOrderByRelevanceFieldEnum = {
 } as const
 
 export type SaleItemOrderByRelevanceFieldEnum = (typeof SaleItemOrderByRelevanceFieldEnum)[keyof typeof SaleItemOrderByRelevanceFieldEnum]
+
+
+export const SalesDailySummaryOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  locationId: 'locationId'
+} as const
+
+export type SalesDailySummaryOrderByRelevanceFieldEnum = (typeof SalesDailySummaryOrderByRelevanceFieldEnum)[keyof typeof SalesDailySummaryOrderByRelevanceFieldEnum]
+
+
+export const SalesDailyPaymentSummaryOrderByRelevanceFieldEnum = {
+  tenantId: 'tenantId',
+  companyId: 'companyId',
+  locationId: 'locationId'
+} as const
+
+export type SalesDailyPaymentSummaryOrderByRelevanceFieldEnum = (typeof SalesDailyPaymentSummaryOrderByRelevanceFieldEnum)[keyof typeof SalesDailyPaymentSummaryOrderByRelevanceFieldEnum]
 
 
 export const SalePaymentOrderByRelevanceFieldEnum = {

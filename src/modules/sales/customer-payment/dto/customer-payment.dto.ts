@@ -1,3 +1,4 @@
+import { PaginationQueryDto } from '../../../../common/dto/pagination-query.dto';
 import {
   IsNumber,
   IsOptional,
@@ -22,4 +23,14 @@ export class RecordCustomerPaymentDto {
   @IsString()
   @MaxLength(2000)
   note?: string;
+}
+
+/**
+ * The ledger grows with every due sale / purchase, so the history is paged
+ * (newest first) instead of returning every entry ever written.
+ */
+export class ListCustomerPaymentsQueryDto extends PaginationQueryDto {
+  @IsOptional()
+  @IsUUID()
+  customerId?: string;
 }

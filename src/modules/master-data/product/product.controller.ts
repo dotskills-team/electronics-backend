@@ -1,14 +1,19 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
+  ParseFilePipeBuilder,
   ParseUUIDPipe,
   Patch,
   Post,
   Query,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 import { COMPANY_PERMISSIONS } from '../../../common/constants/permission.constants';
 import { CurrentCompany } from '../../../common/decorators/current-company.decorator';
@@ -21,8 +26,13 @@ import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
 import type { CompanyContext } from '../../../common/types/company-context.type';
 import { ProductService } from './product.service';
+import {
+  PRODUCT_IMAGE_MAX_BYTES,
+  ProductImageService,
+} from './product-image.service';
 import { ProductBulkImportService } from './product-bulk-import.service';
 import {
+  CheckBinCodeQueryDto,
   CreateProductDto,
   ListProductsQueryDto,
   LookupProductByBarcodeQueryDto,
@@ -41,6 +51,7 @@ export class ProductController {
   constructor(
     private readonly service: ProductService,
     private readonly bulkImportService: ProductBulkImportService,
+    private readonly imageService: ProductImageService,
   ) {}
 
   @Get()
@@ -60,6 +71,16 @@ export class ProductController {
     @Query() query: LookupProductByBarcodeQueryDto,
   ) {
     return this.service.findByBarcode(context, query.code);
+  }
+
+  /** Shelf-code check for the product form (format + who else is in that bin). Before `:id` for the same reason. */
+  @Get('bin-check')
+  @RequireCompanyPermissions(COMPANY_PERMISSIONS.PRODUCT_READ)
+  checkBinCode(
+    @CurrentCompany() context: CompanyContext,
+    @Query() query: CheckBinCodeQueryDto,
+  ) {
+    return this.service.checkBinCode(context, query);
   }
 
   @Get(':id')
@@ -90,6 +111,43 @@ export class ProductController {
     @CurrentUser() actor: AuthenticatedUser,
   ) {
     return this.service.update(context, id, dto, actor);
+  }
+
+  /**
+   * Sets or replaces the product's image. The file's real content is checked
+   * (not just the client's declared type), and multer stops reading past the
+   * size limit.
+   */
+  @Post(':id/image')
+  @RequireCompanyPermissions(COMPANY_PERMISSIONS.PRODUCT_UPDATE)
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: PRODUCT_IMAGE_MAX_BYTES, files: 1 },
+    }),
+  )
+  uploadImage(
+    @CurrentCompany() context: CompanyContext,
+    @Param('id', ParseUUIDPipe) id: string,
+    @UploadedFile(
+      new ParseFilePipeBuilder()
+        .addFileTypeValidator({ fileType: /^image\/(png|jpeg|webp)$/ })
+        .addMaxSizeValidator({ maxSize: PRODUCT_IMAGE_MAX_BYTES })
+        .build(),
+    )
+    file: Express.Multer.File,
+    @CurrentUser() actor: AuthenticatedUser,
+  ) {
+    return this.imageService.upload(context, id, file, actor);
+  }
+
+  @Delete(':id/image')
+  @RequireCompanyPermissions(COMPANY_PERMISSIONS.PRODUCT_UPDATE)
+  removeImage(
+    @CurrentCompany() context: CompanyContext,
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() actor: AuthenticatedUser,
+  ) {
+    return this.imageService.remove(context, id, actor);
   }
 
   /** Read-only — validates every row (SKU/unit/category resolution) and reports CREATE/UPDATE/ERROR per row, writes nothing. */

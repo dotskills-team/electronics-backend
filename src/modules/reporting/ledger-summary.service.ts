@@ -30,7 +30,7 @@ export class LedgerSummaryService {
       dueBalance: { not: 0 },
     };
 
-    const [items, total] = await this.prisma.$transaction([
+    const [items, total] = await Promise.all([
       this.prisma.customer.findMany({
         where,
         select: { id: true, name: true, phone: true, dueBalance: true },
@@ -85,7 +85,7 @@ export class LedgerSummaryService {
       payableBalance: { not: 0 },
     };
 
-    const [items, total] = await this.prisma.$transaction([
+    const [items, total] = await Promise.all([
       this.prisma.supplier.findMany({
         where,
         select: { id: true, name: true, phone: true, payableBalance: true },

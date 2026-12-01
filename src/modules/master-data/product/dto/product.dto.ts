@@ -1,5 +1,7 @@
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsBoolean,
   IsEnum,
   IsInt,
@@ -11,11 +13,101 @@ import {
   MaxLength,
   Min,
   MinLength,
+  ValidateNested,
 } from 'class-validator';
 import {
   ProductStatus,
   WarrantyType,
 } from 'src/generated/phase-1-prisma/enums';
+
+/**
+ * The product's shelf code in one branch. `binCode` is RACK-SHELF-BIN
+ * (e.g. "A-2-3"); its format is checked by the service (see
+ * bin-code.util.ts) so the error can name the branch. Empty / null removes
+ * the code for that branch.
+ */
+export class ProductBinLocationInputDto {
+  @IsUUID()
+  locationId!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  binCode?: string | null;
+}
+
+/**
+ * A unit this product is also bought/sold in, with the product's own rate:
+ * "1 Packet = 100 Piece". Prices are per ONE of this unit; leave them out to
+ * use base price x conversionFactor.
+ */
+export class ProductUnitInputDto {
+  @IsUUID()
+  unitId!: string;
+
+  /** How many base units one of this unit holds (e.g. 100). */
+  @IsNumber(
+    { maxDecimalPlaces: 4 },
+    { message: 'conversionFactor must have maximum 4 decimal places' },
+  )
+  @Min(0.0001, { message: 'conversionFactor must be greater than 0' })
+  @Max(1_000_000)
+  conversionFactor!: number;
+
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 4 })
+  @Min(0, { message: 'salePrice cannot be negative' })
+  salePrice?: number | null;
+
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 4 })
+  @Min(0, { message: 'wholesalePrice cannot be negative' })
+  wholesalePrice?: number | null;
+}
+
+/** Shelf codes per branch, on create and on update (only the listed branches change). */
+class WithBinLocations {
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @ValidateNested({ each: true })
+  @Type(() => ProductBinLocationInputDto)
+  binLocations?: ProductBinLocationInputDto[];
+
+  /**
+   * The product's other units. When sent, it REPLACES the whole list (an
+   * omitted unit is removed); leave it out to keep the units as they are.
+   */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(20)
+  @ValidateNested({ each: true })
+  @Type(() => ProductUnitInputDto)
+  units?: ProductUnitInputDto[];
+
+  /** Base-unit price for WHOLESALE customers; null removes it. */
+  @IsOptional()
+  @IsNumber(
+    { maxDecimalPlaces: 4 },
+    { message: 'wholesalePrice must have maximum 4 decimal places' },
+  )
+  @Min(0, { message: 'wholesalePrice cannot be negative' })
+  wholesalePrice?: number | null;
+}
+
+/** GET /products/bin-check — is this code valid, and who else is in that bin? */
+export class CheckBinCodeQueryDto {
+  @IsUUID()
+  locationId!: string;
+
+  @IsString()
+  @MaxLength(20)
+  code!: string;
+
+  @IsOptional()
+  @IsUUID()
+  excludeProductId?: string;
+}
 
 /**
  * A shop can realistically have hundreds of Products — the only Master
@@ -43,6 +135,11 @@ export class ListProductsQueryDto {
   @IsString()
   @MaxLength(200)
   search?: string;
+
+  /** When set, each product carries `binCode`: its shelf code in this branch (POS search). */
+  @IsOptional()
+  @IsUUID()
+  binLocationId?: string;
 }
 
 /** POS barcode-scan lookup (`GET .../products/barcode-lookup?code=...`) — an exact-match query, never the fuzzy `search` above. */
@@ -53,7 +150,7 @@ export class LookupProductByBarcodeQueryDto {
   code!: string;
 }
 
-export class CreateProductDto {
+export class CreateProductDto extends WithBinLocations {
   @IsString()
   @MinLength(1)
   @MaxLength(60)
@@ -117,7 +214,7 @@ export class CreateProductDto {
   warrantyType?: WarrantyType | null;
 }
 
-export class UpdateProductDto {
+export class UpdateProductDto extends WithBinLocations {
   @IsOptional()
   @IsString()
   @MinLength(2)

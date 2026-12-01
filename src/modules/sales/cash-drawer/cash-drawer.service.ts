@@ -1,3 +1,4 @@
+import { runTransaction } from '../../../prisma/transaction-retry';
 import {
   BadRequestException,
   ConflictException,
@@ -191,7 +192,7 @@ export class CashDrawerSessionService {
     }
 
     try {
-      const session = await this.prisma.$transaction(async (tx) => {
+      const session = await runTransaction(this.prisma, async (tx) => {
         const created = await tx.cashDrawerSession.create({
           data: {
             tenantId: context.tenantId,
@@ -250,7 +251,7 @@ export class CashDrawerSessionService {
       );
     }
 
-    const session = await this.prisma.$transaction(async (tx) => {
+    const session = await runTransaction(this.prisma, async (tx) => {
       const cashTotal = await tx.salePayment.aggregate({
         where: {
           method: SalePaymentMethod.CASH,

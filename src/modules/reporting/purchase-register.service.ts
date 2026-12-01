@@ -75,7 +75,7 @@ export class PurchaseRegisterService {
     const limit = query.limit ?? 50;
     const skip = (page - 1) * limit;
 
-    const [items, total] = await this.prisma.$transaction([
+    const [items, total] = await Promise.all([
       this.prisma.purchaseOrder.findMany({
         where,
         select: PURCHASE_REGISTER_SELECT,
@@ -123,13 +123,17 @@ export class PurchaseRegisterService {
         { header: 'Receipts', value: (r: any) => r._count.receipts },
         { header: 'Returns', value: (r: any) => r._count.returns },
       ],
-      (skip, take) =>
+      // Keyset paging: continue after the last exported row (id breaks ties
+      // between rows with the same orderDate, so none is repeated or skipped).
+      (_skip, take, last) =>
         this.prisma.purchaseOrder.findMany({
           where,
           select: PURCHASE_REGISTER_SELECT,
-          orderBy: { orderDate: 'asc' },
-          skip,
+          orderBy: [{ orderDate: 'asc' }, { id: 'asc' }],
           take,
+          ...(last
+            ? { cursor: { id: (last as { id: string }).id }, skip: 1 }
+            : {}),
         }),
     );
   }

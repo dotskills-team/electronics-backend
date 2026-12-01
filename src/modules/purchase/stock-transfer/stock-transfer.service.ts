@@ -1,3 +1,4 @@
+import { runTransaction } from '../../../prisma/transaction-retry';
 import {
   BadRequestException,
   Injectable,
@@ -98,7 +99,7 @@ export class StockTransferService {
     );
     await this.requireVariantConsistency(context, dto.productId, dto.variantId);
 
-    const transfer = await this.prisma.$transaction(async (tx) => {
+    const transfer = await runTransaction(this.prisma, async (tx) => {
       const created = await tx.stockTransfer.create({
         data: {
           tenantId: context.tenantId,
@@ -143,7 +144,7 @@ export class StockTransferService {
       );
     }
 
-    const transfer = await this.prisma.$transaction(async (tx) => {
+    const transfer = await runTransaction(this.prisma, async (tx) => {
       await this.inventoryService.decreaseStock(tx, {
         tenantId: context.tenantId,
         companyId: context.companyId,
@@ -192,7 +193,7 @@ export class StockTransferService {
       );
     }
 
-    const transfer = await this.prisma.$transaction(async (tx) => {
+    const transfer = await runTransaction(this.prisma, async (tx) => {
       await this.inventoryService.increaseStock(tx, {
         tenantId: context.tenantId,
         companyId: context.companyId,

@@ -28,6 +28,7 @@ export type AggregateSaleItem = {
 
 export type SaleItemAvgAggregateOutputType = {
   position: number | null
+  conversionFactor: runtime.Decimal | null
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
   unitCost: runtime.Decimal | null
@@ -38,6 +39,7 @@ export type SaleItemAvgAggregateOutputType = {
 
 export type SaleItemSumAggregateOutputType = {
   position: number | null
+  conversionFactor: runtime.Decimal | null
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
   unitCost: runtime.Decimal | null
@@ -53,6 +55,7 @@ export type SaleItemMinAggregateOutputType = {
   productId: string | null
   variantId: string | null
   unitId: string | null
+  conversionFactor: runtime.Decimal | null
   productName: string | null
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
@@ -72,6 +75,7 @@ export type SaleItemMaxAggregateOutputType = {
   productId: string | null
   variantId: string | null
   unitId: string | null
+  conversionFactor: runtime.Decimal | null
   productName: string | null
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
@@ -91,6 +95,7 @@ export type SaleItemCountAggregateOutputType = {
   productId: number
   variantId: number
   unitId: number
+  conversionFactor: number
   productName: number
   quantity: number
   unitPrice: number
@@ -107,6 +112,7 @@ export type SaleItemCountAggregateOutputType = {
 
 export type SaleItemAvgAggregateInputType = {
   position?: true
+  conversionFactor?: true
   quantity?: true
   unitPrice?: true
   unitCost?: true
@@ -117,6 +123,7 @@ export type SaleItemAvgAggregateInputType = {
 
 export type SaleItemSumAggregateInputType = {
   position?: true
+  conversionFactor?: true
   quantity?: true
   unitPrice?: true
   unitCost?: true
@@ -132,6 +139,7 @@ export type SaleItemMinAggregateInputType = {
   productId?: true
   variantId?: true
   unitId?: true
+  conversionFactor?: true
   productName?: true
   quantity?: true
   unitPrice?: true
@@ -151,6 +159,7 @@ export type SaleItemMaxAggregateInputType = {
   productId?: true
   variantId?: true
   unitId?: true
+  conversionFactor?: true
   productName?: true
   quantity?: true
   unitPrice?: true
@@ -170,6 +179,7 @@ export type SaleItemCountAggregateInputType = {
   productId?: true
   variantId?: true
   unitId?: true
+  conversionFactor?: true
   productName?: true
   quantity?: true
   unitPrice?: true
@@ -276,6 +286,7 @@ export type SaleItemGroupByOutputType = {
   productId: string
   variantId: string | null
   unitId: string | null
+  conversionFactor: runtime.Decimal | null
   productName: string
   quantity: runtime.Decimal
   unitPrice: runtime.Decimal
@@ -318,6 +329,7 @@ export type SaleItemWhereInput = {
   productId?: Prisma.StringFilter<"SaleItem"> | string
   variantId?: Prisma.StringNullableFilter<"SaleItem"> | string | null
   unitId?: Prisma.StringNullableFilter<"SaleItem"> | string | null
+  conversionFactor?: Prisma.DecimalNullableFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFilter<"SaleItem"> | string
   quantity?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -341,6 +353,7 @@ export type SaleItemOrderByWithRelationInput = {
   productId?: Prisma.SortOrder
   variantId?: Prisma.SortOrderInput | Prisma.SortOrder
   unitId?: Prisma.SortOrderInput | Prisma.SortOrder
+  conversionFactor?: Prisma.SortOrderInput | Prisma.SortOrder
   productName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -368,6 +381,7 @@ export type SaleItemWhereUniqueInput = Prisma.AtLeast<{
   productId?: Prisma.StringFilter<"SaleItem"> | string
   variantId?: Prisma.StringNullableFilter<"SaleItem"> | string | null
   unitId?: Prisma.StringNullableFilter<"SaleItem"> | string | null
+  conversionFactor?: Prisma.DecimalNullableFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFilter<"SaleItem"> | string
   quantity?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -391,6 +405,7 @@ export type SaleItemOrderByWithAggregationInput = {
   productId?: Prisma.SortOrder
   variantId?: Prisma.SortOrderInput | Prisma.SortOrder
   unitId?: Prisma.SortOrderInput | Prisma.SortOrder
+  conversionFactor?: Prisma.SortOrderInput | Prisma.SortOrder
   productName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -418,6 +433,7 @@ export type SaleItemScalarWhereWithAggregatesInput = {
   productId?: Prisma.StringWithAggregatesFilter<"SaleItem"> | string
   variantId?: Prisma.StringNullableWithAggregatesFilter<"SaleItem"> | string | null
   unitId?: Prisma.StringNullableWithAggregatesFilter<"SaleItem"> | string | null
+  conversionFactor?: Prisma.DecimalNullableWithAggregatesFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringWithAggregatesFilter<"SaleItem"> | string
   quantity?: Prisma.DecimalWithAggregatesFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalWithAggregatesFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -433,6 +449,7 @@ export type SaleItemScalarWhereWithAggregatesInput = {
 export type SaleItemCreateInput = {
   id?: string
   position?: number
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -456,6 +473,7 @@ export type SaleItemUncheckedCreateInput = {
   productId: string
   variantId?: string | null
   unitId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -471,6 +489,7 @@ export type SaleItemUncheckedCreateInput = {
 export type SaleItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -494,6 +513,7 @@ export type SaleItemUncheckedUpdateInput = {
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -513,6 +533,7 @@ export type SaleItemCreateManyInput = {
   productId: string
   variantId?: string | null
   unitId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -528,6 +549,7 @@ export type SaleItemCreateManyInput = {
 export type SaleItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -547,6 +569,7 @@ export type SaleItemUncheckedUpdateManyInput = {
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -582,6 +605,7 @@ export type SaleItemCountOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
   unitId?: Prisma.SortOrder
+  conversionFactor?: Prisma.SortOrder
   productName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -596,6 +620,7 @@ export type SaleItemCountOrderByAggregateInput = {
 
 export type SaleItemAvgOrderByAggregateInput = {
   position?: Prisma.SortOrder
+  conversionFactor?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
@@ -611,6 +636,7 @@ export type SaleItemMaxOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
   unitId?: Prisma.SortOrder
+  conversionFactor?: Prisma.SortOrder
   productName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -630,6 +656,7 @@ export type SaleItemMinOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
   unitId?: Prisma.SortOrder
+  conversionFactor?: Prisma.SortOrder
   productName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -644,6 +671,7 @@ export type SaleItemMinOrderByAggregateInput = {
 
 export type SaleItemSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
+  conversionFactor?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
@@ -823,6 +851,7 @@ export type SaleItemUncheckedUpdateManyWithoutSaleNestedInput = {
 export type SaleItemCreateWithoutUnitInput = {
   id?: string
   position?: number
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -844,6 +873,7 @@ export type SaleItemUncheckedCreateWithoutUnitInput = {
   saleId: string
   productId: string
   variantId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -892,6 +922,7 @@ export type SaleItemScalarWhereInput = {
   productId?: Prisma.StringFilter<"SaleItem"> | string
   variantId?: Prisma.StringNullableFilter<"SaleItem"> | string | null
   unitId?: Prisma.StringNullableFilter<"SaleItem"> | string | null
+  conversionFactor?: Prisma.DecimalNullableFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFilter<"SaleItem"> | string
   quantity?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"SaleItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -907,6 +938,7 @@ export type SaleItemScalarWhereInput = {
 export type SaleItemCreateWithoutProductInput = {
   id?: string
   position?: number
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -928,6 +960,7 @@ export type SaleItemUncheckedCreateWithoutProductInput = {
   saleId: string
   variantId?: string | null
   unitId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -969,6 +1002,7 @@ export type SaleItemUpdateManyWithWhereWithoutProductInput = {
 export type SaleItemCreateWithoutVariantInput = {
   id?: string
   position?: number
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -990,6 +1024,7 @@ export type SaleItemUncheckedCreateWithoutVariantInput = {
   saleId: string
   productId: string
   unitId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1031,6 +1066,7 @@ export type SaleItemUpdateManyWithWhereWithoutVariantInput = {
 export type SaleItemCreateWithoutSaleInput = {
   id?: string
   position?: number
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1052,6 +1088,7 @@ export type SaleItemUncheckedCreateWithoutSaleInput = {
   productId: string
   variantId?: string | null
   unitId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1096,6 +1133,7 @@ export type SaleItemCreateManyUnitInput = {
   saleId: string
   productId: string
   variantId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1111,6 +1149,7 @@ export type SaleItemCreateManyUnitInput = {
 export type SaleItemUpdateWithoutUnitInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1132,6 +1171,7 @@ export type SaleItemUncheckedUpdateWithoutUnitInput = {
   saleId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1150,6 +1190,7 @@ export type SaleItemUncheckedUpdateManyWithoutUnitInput = {
   saleId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1168,6 +1209,7 @@ export type SaleItemCreateManyProductInput = {
   saleId: string
   variantId?: string | null
   unitId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1183,6 +1225,7 @@ export type SaleItemCreateManyProductInput = {
 export type SaleItemUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1204,6 +1247,7 @@ export type SaleItemUncheckedUpdateWithoutProductInput = {
   saleId?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1222,6 +1266,7 @@ export type SaleItemUncheckedUpdateManyWithoutProductInput = {
   saleId?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1240,6 +1285,7 @@ export type SaleItemCreateManyVariantInput = {
   saleId: string
   productId: string
   unitId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1255,6 +1301,7 @@ export type SaleItemCreateManyVariantInput = {
 export type SaleItemUpdateWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1276,6 +1323,7 @@ export type SaleItemUncheckedUpdateWithoutVariantInput = {
   saleId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1294,6 +1342,7 @@ export type SaleItemUncheckedUpdateManyWithoutVariantInput = {
   saleId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1312,6 +1361,7 @@ export type SaleItemCreateManySaleInput = {
   productId: string
   variantId?: string | null
   unitId?: string | null
+  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1327,6 +1377,7 @@ export type SaleItemCreateManySaleInput = {
 export type SaleItemUpdateWithoutSaleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1348,6 +1399,7 @@ export type SaleItemUncheckedUpdateWithoutSaleInput = {
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1366,6 +1418,7 @@ export type SaleItemUncheckedUpdateManyWithoutSaleInput = {
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1387,6 +1440,7 @@ export type SaleItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   productId?: boolean
   variantId?: boolean
   unitId?: boolean
+  conversionFactor?: boolean
   productName?: boolean
   quantity?: boolean
   unitPrice?: boolean
@@ -1412,6 +1466,7 @@ export type SaleItemSelectScalar = {
   productId?: boolean
   variantId?: boolean
   unitId?: boolean
+  conversionFactor?: boolean
   productName?: boolean
   quantity?: boolean
   unitPrice?: boolean
@@ -1424,7 +1479,7 @@ export type SaleItemSelectScalar = {
   warrantyExpiresAt?: boolean
 }
 
-export type SaleItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "position" | "saleId" | "productId" | "variantId" | "unitId" | "productName" | "quantity" | "unitPrice" | "unitCost" | "discountAmount" | "subtotal" | "serialNote" | "warrantyType" | "warrantyMonths" | "warrantyExpiresAt", ExtArgs["result"]["saleItem"]>
+export type SaleItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "position" | "saleId" | "productId" | "variantId" | "unitId" | "conversionFactor" | "productName" | "quantity" | "unitPrice" | "unitCost" | "discountAmount" | "subtotal" | "serialNote" | "warrantyType" | "warrantyMonths" | "warrantyExpiresAt", ExtArgs["result"]["saleItem"]>
 export type SaleItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -1454,6 +1509,13 @@ export type $SaleItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
      *    * The Unit this line was actually sold in (e.g. "Carton") — null means the Product's own base unit, matching every pre-existing row. `quantity`/`unitPrice`/`unitCost` are always in THIS unit; conversion to the Product's base unit happens only at the point of writing to Inventory (decreaseStock) and when reversed (void/return).
      */
     unitId: string | null
+    /**
+     * Base units per ONE of `unitId`, frozen when the line was written (1 =
+     * base unit). Receive/void/return use it, so changing a product's unit
+     * later never changes how much stock an old line moves. Null only on lines
+     * written before this column existed (then it is looked up as before).
+     */
+    conversionFactor: runtime.Decimal | null
     productName: string
     quantity: runtime.Decimal
     unitPrice: runtime.Decimal
@@ -1851,6 +1913,7 @@ export interface SaleItemFieldRefs {
   readonly productId: Prisma.FieldRef<"SaleItem", 'String'>
   readonly variantId: Prisma.FieldRef<"SaleItem", 'String'>
   readonly unitId: Prisma.FieldRef<"SaleItem", 'String'>
+  readonly conversionFactor: Prisma.FieldRef<"SaleItem", 'Decimal'>
   readonly productName: Prisma.FieldRef<"SaleItem", 'String'>
   readonly quantity: Prisma.FieldRef<"SaleItem", 'Decimal'>
   readonly unitPrice: Prisma.FieldRef<"SaleItem", 'Decimal'>

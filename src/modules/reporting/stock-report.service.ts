@@ -268,7 +268,7 @@ export class StockReportService {
       ...(query.variantId ? { variantId: query.variantId } : {}),
     };
 
-    const [items, total] = await this.prisma.$transaction([
+    const [items, total] = await Promise.all([
       this.prisma.inventory.findMany({
         where,
         select: {

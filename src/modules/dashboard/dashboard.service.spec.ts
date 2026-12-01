@@ -25,7 +25,9 @@ describe('DashboardService.getOverview', () => {
   const mockPrisma: any = {
     location: { findMany: jest.fn().mockResolvedValue([]) },
     company: {
-      findUniqueOrThrow: jest.fn().mockResolvedValue({ baseCurrencyCode: 'BDT' }),
+      findUniqueOrThrow: jest
+        .fn()
+        .mockResolvedValue({ baseCurrencyCode: 'BDT' }),
     },
     customer: {
       aggregate: jest
@@ -37,9 +39,11 @@ describe('DashboardService.getOverview', () => {
         .fn()
         .mockResolvedValue({ _sum: { payableBalance: null }, _count: 0 }),
     },
-    product: { count: jest.fn().mockResolvedValue(0) },
+    product: {
+      count: jest.fn().mockResolvedValue(0),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
     inventory: { count: jest.fn().mockResolvedValue(0) },
-    saleItem: { groupBy: jest.fn().mockResolvedValue([]) },
     purchaseOrder: {
       aggregate: jest
         .fn()
@@ -52,7 +56,11 @@ describe('DashboardService.getOverview', () => {
         .fn()
         .mockResolvedValue({ _sum: { openingBalance: null }, _count: 0 }),
     },
-    $queryRaw: jest.fn().mockResolvedValue([{ value: 0 }]),
+    // Top products is raw SQL over sale lines (no sales in these tests);
+    // every other raw query gets the aggregate-shaped default.
+    $queryRaw: jest.fn((q: { sql: string }) =>
+      Promise.resolve(q.sql.includes('JOIN sale_items') ? [] : [{ value: 0 }]),
+    ),
   };
 
   const mockLocationAccessService = {

@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 import { Prisma } from 'src/generated/phase-1-prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import { utcDayStart } from '../../prisma/mysql-sql';
+import { dailySalesSource } from './daily-sales.sql';
 import { LocationAccessService } from '../../common/services/location-access.service';
 import type { CompanyContext } from '../../common/types/company-context.type';
 import { DateRangeReportQueryDto } from './dto/report-query.dto';
@@ -31,6 +31,11 @@ interface ProfitReportCsvRow {
 }
 
 /**
+ * COGS is read from Sale.cogsAmount — SUM(SaleItem.quantity * unitCost),
+ * written once when the sale is created — so the report never joins the sale
+ * lines and is answered from the sales_report_cover_idx index alone. The
+ * history below explains why the line's unitCost (not Product.costPrice):
+ *
  * COGS is read from SaleItem.unitCost, not Product.costPrice — decision #1.
  * SaleItem.unitCost holds the exact same historical snapshot as
  * StockMovement.unitCost for the same line (both are the one
@@ -83,22 +88,37 @@ export class ProfitReportService {
     )})`;
   }
 
-  private async buildBaseWhere(
+  /**
+   * Day rows of the range, from the daily summary (see daily-sales.sql.ts):
+   * a 1-year report reads ~365 rows per branch instead of every sale.
+   */
+  private async buildSource(
     context: CompanyContext,
     query: Pick<DateRangeReportQueryDto, 'dateFrom' | 'dateTo' | 'locationId'>,
-  ) {
+  ): Promise<Prisma.Sql> {
     const { from, to } = parseReportDateRange(query.dateFrom, query.dateTo);
     const locationFilter = await this.resolveLocationSql(
       context,
       query.locationId,
     );
+    return dailySalesSource(context, from, to, locationFilter);
+  }
+
+  private dayRowsSql(
+    source: Prisma.Sql,
+    page?: { limit: number; skip: number },
+  ) {
     return Prisma.sql`
-      s."tenantId" = ${context.tenantId}
-      AND s."companyId" = ${context.companyId}
-      AND s."status" = 'COMPLETED'
-      AND s."saleDate" >= ${from}
-      AND s."saleDate" <= ${to}
-      ${locationFilter}
+      SELECT
+        CAST(x.day AS DATETIME) AS day,
+        CAST(SUM(x.sale_count) AS DOUBLE) AS sale_count,
+        CAST(COALESCE(SUM(x.total_amount - x.tax_amount), 0) AS DECIMAL(20,4)) AS revenue,
+        CAST(COALESCE(SUM(x.cogs_amount), 0) AS DECIMAL(20,4)) AS cogs
+      FROM ${source} x
+      GROUP BY x.day
+      HAVING SUM(x.sale_count) > 0
+      ORDER BY x.day ASC
+      ${page ? Prisma.sql`LIMIT ${page.limit} OFFSET ${page.skip}` : Prisma.empty}
     `;
   }
 
@@ -106,48 +126,24 @@ export class ProfitReportService {
     context: CompanyContext,
     query: DateRangeReportQueryDto,
   ) {
-    const baseWhere = await this.buildBaseWhere(context, query);
+    const source = await this.buildSource(context, query);
     const page = query.page ?? 1;
     const limit = query.limit ?? 50;
     const skip = (page - 1) * limit;
 
     const [dayRows, totalDaysRows, summaryRows] = await Promise.all([
-      this.prisma.$queryRaw<DayRow[]>(Prisma.sql`
-        WITH sale_cogs AS (
-          SELECT si."saleId" AS sale_id, SUM(si.quantity * si."unitCost") AS cogs
-          FROM sale_items si
-          GROUP BY si."saleId"
-        )
-        SELECT
-          ${utcDayStart('s."saleDate"')} AS day,
-          CAST(COUNT(*) AS DOUBLE) AS sale_count,
-          CAST(COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0) AS DECIMAL(20,4)) AS revenue,
-          CAST(COALESCE(SUM(sc.cogs), 0) AS DECIMAL(20,4)) AS cogs
-        FROM sales s
-        LEFT JOIN sale_cogs sc ON sc.sale_id = s.id
-        WHERE ${baseWhere}
-        GROUP BY ${utcDayStart('s."saleDate"')}
-        ORDER BY day ASC
-        LIMIT ${limit} OFFSET ${skip}
-      `),
+      this.prisma.$queryRaw<DayRow[]>(this.dayRowsSql(source, { limit, skip })),
       this.prisma.$queryRaw<{ count: number }[]>(Prisma.sql`
-        SELECT CAST(COUNT(DISTINCT ${utcDayStart('s."saleDate"')}) AS DOUBLE) AS count
-        FROM sales s
-        WHERE ${baseWhere}
+        SELECT CAST(COUNT(*) AS DOUBLE) AS count FROM (
+          SELECT x.day FROM ${source} x GROUP BY x.day HAVING SUM(x.sale_count) > 0
+        ) days
       `),
       this.prisma.$queryRaw<SummaryRow[]>(Prisma.sql`
-        WITH sale_cogs AS (
-          SELECT si."saleId" AS sale_id, SUM(si.quantity * si."unitCost") AS cogs
-          FROM sale_items si
-          GROUP BY si."saleId"
-        )
         SELECT
-          CAST(COUNT(*) AS DOUBLE) AS sale_count,
-          CAST(COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0) AS DECIMAL(20,4)) AS revenue,
-          CAST(COALESCE(SUM(sc.cogs), 0) AS DECIMAL(20,4)) AS cogs
-        FROM sales s
-        LEFT JOIN sale_cogs sc ON sc.sale_id = s.id
-        WHERE ${baseWhere}
+          CAST(COALESCE(SUM(x.sale_count), 0) AS DOUBLE) AS sale_count,
+          CAST(COALESCE(SUM(x.total_amount - x.tax_amount), 0) AS DECIMAL(20,4)) AS revenue,
+          CAST(COALESCE(SUM(x.cogs_amount), 0) AS DECIMAL(20,4)) AS cogs
+        FROM ${source} x
       `),
     ]);
 
@@ -184,7 +180,7 @@ export class ProfitReportService {
     context: CompanyContext,
     query: DateRangeReportQueryDto,
   ) {
-    const baseWhere = await this.buildBaseWhere(context, query);
+    const source = await this.buildSource(context, query);
     let served = false;
 
     return createCsvStream<ProfitReportCsvRow>(
@@ -198,23 +194,9 @@ export class ProfitReportService {
       async () => {
         if (served) return [];
         served = true;
-        const rows = await this.prisma.$queryRaw<DayRow[]>(Prisma.sql`
-          WITH sale_cogs AS (
-            SELECT si."saleId" AS sale_id, SUM(si.quantity * si."unitCost") AS cogs
-            FROM sale_items si
-            GROUP BY si."saleId"
-          )
-          SELECT
-            ${utcDayStart('s."saleDate"')} AS day,
-            CAST(COUNT(*) AS DOUBLE) AS sale_count,
-            CAST(COALESCE(SUM(s."totalAmount" - s."taxAmount"), 0) AS DECIMAL(20,4)) AS revenue,
-            CAST(COALESCE(SUM(sc.cogs), 0) AS DECIMAL(20,4)) AS cogs
-          FROM sales s
-          LEFT JOIN sale_cogs sc ON sc.sale_id = s.id
-          WHERE ${baseWhere}
-          GROUP BY ${utcDayStart('s."saleDate"')}
-          ORDER BY day ASC
-        `);
+        const rows = await this.prisma.$queryRaw<DayRow[]>(
+          this.dayRowsSql(source),
+        );
         return rows.map((row) => {
           const revenue = toDecimal(row.revenue);
           const cogs = toDecimal(row.cogs);

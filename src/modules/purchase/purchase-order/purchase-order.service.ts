@@ -1,3 +1,4 @@
+import { runTransaction } from '../../../prisma/transaction-retry';
 import {
   BadRequestException,
   ConflictException,
@@ -47,6 +48,7 @@ const PO_SELECT = {
       productId: true,
       variantId: true,
       unitId: true,
+      conversionFactor: true,
       orderedQty: true,
       receivedQty: true,
       unitCost: true,
@@ -106,7 +108,7 @@ export class PurchaseOrderService {
       context,
       dto.locationId,
     );
-    await this.requireVariantConsistency(context, dto.items);
+    const factors = await this.requireVariantConsistency(context, dto.items);
 
     const totalAmount = dto.items.reduce(
       (sum, item) =>
@@ -114,7 +116,9 @@ export class PurchaseOrderService {
       new Prisma.Decimal(0),
     );
 
-    const order = await this.prisma.$transaction(async (tx) => {
+    await this.ensureOrderSequence(context);
+
+    const order = await runTransaction(this.prisma, async (tx) => {
       const orderNumber = await this.reserveOrderNumber(tx, context);
 
       const created = await tx.purchaseOrder.create({
@@ -133,6 +137,7 @@ export class PurchaseOrderService {
               productId: item.productId,
               variantId: item.variantId,
               unitId: item.unitId,
+              conversionFactor: factors[position],
               orderedQty: item.orderedQty,
               unitCost: item.unitCost,
             })),
@@ -169,9 +174,9 @@ export class PurchaseOrderService {
       );
     }
 
-    if (dto.items) {
-      await this.requireVariantConsistency(context, dto.items);
-    }
+    const factors = dto.items
+      ? await this.requireVariantConsistency(context, dto.items)
+      : [];
 
     const totalAmount = dto.items
       ? dto.items.reduce(
@@ -181,7 +186,7 @@ export class PurchaseOrderService {
         )
       : undefined;
 
-    const order = await this.prisma.$transaction(async (tx) => {
+    const order = await runTransaction(this.prisma, async (tx) => {
       if (dto.items) {
         await tx.purchaseOrderItem.deleteMany({
           where: { purchaseOrderId: id },
@@ -207,6 +212,7 @@ export class PurchaseOrderService {
                     productId: item.productId,
                     variantId: item.variantId,
                     unitId: item.unitId,
+                    conversionFactor: factors[position],
                     orderedQty: item.orderedQty,
                     unitCost: item.unitCost,
                   })),
@@ -240,7 +246,7 @@ export class PurchaseOrderService {
       );
     }
 
-    const order = await this.prisma.$transaction(async (tx) => {
+    const order = await runTransaction(this.prisma, async (tx) => {
       const updated = await tx.purchaseOrder.update({
         where: { id },
         data: { status: PurchaseOrderStatus.CANCELLED },
@@ -334,7 +340,16 @@ export class PurchaseOrderService {
     });
     const productsById = new Map(products.map((p) => [p.id, p]));
 
-    const result = await this.prisma.$transaction(async (tx) => {
+    const result = await runTransaction(this.prisma, async (tx) => {
+      // Lock order: take the supplier row FIRST. Creating a purchase order
+      // locks supplier -> products (MySQL foreign-key checks); receiving
+      // used to lock products (average cost) -> supplier (payable), and the
+      // opposite order deadlocked under concurrent branches.
+      await tx.supplier.update({
+        where: { id: order.supplierId },
+        data: { updatedAt: new Date() },
+      });
+
       const receipt = await tx.goodsReceipt.create({
         data: {
           tenantId: context.tenantId,
@@ -358,11 +373,15 @@ export class PurchaseOrderService {
         // in. `factor` is Decimal(1) for every pre-existing, non-
         // conversion line (unitId omitted), so this is a no-op change
         // for every order that doesn't use it.
-        const factor = await this.unitConversionService.resolveFactor(
-          context,
-          product.baseUnitId,
-          orderItem.unitId,
-        );
+        // The rate frozen when the line was ordered (never today's rate).
+        const factor =
+          orderItem.conversionFactor ??
+          (await this.unitConversionService.resolveFactor(
+            context,
+            product.baseUnitId,
+            orderItem.unitId,
+            orderItem.productId,
+          ));
         const baseQty = this.unitConversionService.toBaseQuantity(
           line.receivedQty,
           factor,
@@ -512,7 +531,7 @@ export class PurchaseOrderService {
 
     const refundAmount = new Prisma.Decimal(dto.refundAmount ?? 0);
 
-    const result = await this.prisma.$transaction(async (tx) => {
+    const result = await runTransaction(this.prisma, async (tx) => {
       const purchaseReturn = await tx.purchaseReturn.create({
         data: {
           tenantId: context.tenantId,
@@ -607,7 +626,8 @@ export class PurchaseOrderService {
   private async requireVariantConsistency(
     context: CompanyContext,
     items: { productId: string; variantId?: string; unitId?: string }[],
-  ) {
+  ): Promise<Prisma.Decimal[]> {
+    const factors: Prisma.Decimal[] = [];
     const productIds = [...new Set(items.map((i) => i.productId))];
     const products = await this.prisma.product.findMany({
       where: {
@@ -636,20 +656,23 @@ export class PurchaseOrderService {
           `product ${item.productId} has no variants — omit variantId`,
         );
       }
-      // Validated here purely for fast, up-front feedback — the actual
-      // conversion (and its resolved factor) is recomputed at receive()
-      // time from this same product/unitId pair, never persisted.
-      await this.unitConversionService.resolveFactor(
-        context,
-        product.baseUnitId,
-        item.unitId,
+      // Resolved up front (a bad unit fails the whole request) and frozen
+      // on the line, so receive() moves stock at the rate the order was
+      // placed with — the product's own unit first, then a company unit.
+      factors.push(
+        await this.unitConversionService.resolveFactor(
+          context,
+          product.baseUnitId,
+          item.unitId,
+          product.id,
+        ),
       );
     }
 
     const variantIds = items
       .map((i) => i.variantId)
       .filter((v): v is string => !!v);
-    if (variantIds.length === 0) return;
+    if (variantIds.length === 0) return factors;
 
     const variants = await this.prisma.productVariant.findMany({
       where: {
@@ -670,6 +693,7 @@ export class PurchaseOrderService {
         );
       }
     }
+    return factors;
   }
 
   private async requireOrder(context: CompanyContext, id: string) {
@@ -685,20 +709,49 @@ export class PurchaseOrderService {
    * Company-scoped sequence — see PurchaseOrderSequence's own schema
    * comment for why this isn't the global InvoiceSequence pattern.
    */
+  /**
+   * Creates this year's sequence row (lastNumber 0) if it is missing, on its
+   * own autocommitted statement BEFORE the order transaction starts. Doing it
+   * inside the transaction either deadlocks (concurrent upserts on a new key)
+   * or starves the pool (a second connection while one is held).
+   */
+  private async ensureOrderSequence(context: CompanyContext): Promise<void> {
+    // Runs for every order (one cheap statement). It holds no other lock, so
+    // it can wait behind an in-flight order but can never be part of a deadlock.
+    const yearKey = String(new Date().getFullYear());
+    await this.prisma.$executeRaw`
+      INSERT IGNORE INTO purchase_order_sequences ("tenantId", "companyId", "yearKey", "lastNumber")
+      VALUES (${context.tenantId}, ${context.companyId}, ${yearKey}, 0)
+    `;
+  }
+
   private async reserveOrderNumber(
     tx: Prisma.TransactionClient,
     context: CompanyContext,
   ): Promise<string> {
     const yearKey = String(new Date().getFullYear());
 
-    // MySQL has no RETURNING: bump the counter (the upsert row-locks it
+    // MySQL has no RETURNING: bump the counter (the UPDATE row-locks it
     // until this transaction ends), then read the value back in the same
-    // transaction.
-    await tx.$executeRaw`
-      INSERT INTO purchase_order_sequences ("tenantId", "companyId", "yearKey", "lastNumber")
-      VALUES (${context.tenantId}, ${context.companyId}, ${yearKey}, 1)
-      ON DUPLICATE KEY UPDATE "lastNumber" = "lastNumber" + 1
+    // transaction. An upsert is NOT used here: concurrent
+    // INSERT ... ON DUPLICATE KEY UPDATE on a key that does not exist yet
+    // deadlocks in InnoDB (gap locks), which failed every concurrent first
+    // purchase order of a year. The row is created up front by
+    // ensureOrderSequence(), outside the transaction.
+    const bump = () => tx.$executeRaw`
+      UPDATE purchase_order_sequences SET "lastNumber" = "lastNumber" + 1
+      WHERE "tenantId" = ${context.tenantId}
+        AND "companyId" = ${context.companyId}
+        AND "yearKey" = ${yearKey}
     `;
+    if ((await bump()) === 0) {
+      // Only reached if the row vanished after ensureOrderSequence() ran.
+      await tx.$executeRaw`
+        INSERT IGNORE INTO purchase_order_sequences ("tenantId", "companyId", "yearKey", "lastNumber")
+        VALUES (${context.tenantId}, ${context.companyId}, ${yearKey}, 0)
+      `;
+      await bump();
+    }
     const rows = await tx.$queryRaw<{ lastNumber: number }[]>`
       SELECT "lastNumber" FROM purchase_order_sequences
       WHERE "tenantId" = ${context.tenantId}

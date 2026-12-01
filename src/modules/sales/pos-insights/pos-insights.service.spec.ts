@@ -8,7 +8,10 @@ import { PosInsightsService } from './pos-insights.service';
 describe('PosInsightsService', () => {
   let service: PosInsightsService;
 
-  const mockPrisma = { $queryRaw: jest.fn() };
+  const mockPrisma = {
+    $queryRaw: jest.fn(),
+    product: { findMany: jest.fn() },
+  };
   const mockLocationAccess = { assertHasLocationAccess: jest.fn() };
 
   const context = { tenantId: 'tenant-1', companyId: 'company-1' } as any;
@@ -40,24 +43,29 @@ describe('PosInsightsService', () => {
             dateTo: '2026-11-19',
           }),
       ],
-    ])('%s is refused — and runs NO query — when the location is not accessible', async (_name, call) => {
-      mockLocationAccess.assertHasLocationAccess.mockRejectedValue(
-        new ForbiddenException('no access'),
-      );
+    ])(
+      '%s is refused — and runs NO query — when the location is not accessible',
+      async (_name, call) => {
+        mockLocationAccess.assertHasLocationAccess.mockRejectedValue(
+          new ForbiddenException('no access'),
+        );
 
-      await expect(call()).rejects.toThrow(ForbiddenException);
-      expect(mockPrisma.$queryRaw).not.toHaveBeenCalled();
-    });
+        await expect(call()).rejects.toThrow(ForbiddenException);
+        expect(mockPrisma.$queryRaw).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe('getStockSummary', () => {
     it('maps the aggregate row to the three badge counts', async () => {
       mockPrisma.$queryRaw.mockResolvedValue([{ total: 13, low: 5, out: 2 }]);
 
-      await expect(service.getStockSummary(context, LOCATION)).resolves.toEqual({
-        success: true,
-        data: { totalItems: 13, lowStockCount: 5, outOfStockCount: 2 },
-      });
+      await expect(service.getStockSummary(context, LOCATION)).resolves.toEqual(
+        {
+          success: true,
+          data: { totalItems: 13, lowStockCount: 5, outOfStockCount: 2 },
+        },
+      );
     });
 
     it('returns zeros (not a crash) when the company has no products', async () => {
@@ -116,7 +124,9 @@ describe('PosInsightsService', () => {
 
     it('labels a variant row as "Name — Red / S"', async () => {
       mockPrisma.$queryRaw
-        .mockResolvedValueOnce([row({ name: 'T-Shirt', variantLabel: 'Red / S' })])
+        .mockResolvedValueOnce([
+          row({ name: 'T-Shirt', variantLabel: 'Red / S' }),
+        ])
         .mockResolvedValueOnce([{ count: 1 }]);
 
       const result = await service.listStock(context, { locationId: LOCATION });
@@ -131,6 +141,7 @@ describe('PosInsightsService', () => {
       const result = await service.listStock(context, { locationId: LOCATION });
       expect(Object.keys(result.data[0]).sort()).toEqual(
         [
+          'binCode',
           'isLow',
           'isOutOfStock',
           'name',
@@ -145,14 +156,35 @@ describe('PosInsightsService', () => {
       );
     });
 
+    it('a search that is a shelf code lists that bin (exact, canonical code), not a text match', async () => {
+      mockPrisma.$queryRaw
+        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([{ count: 0 }]);
+
+      await service.listStock(context, {
+        locationId: LOCATION,
+        search: 'a-01-3',
+      });
+
+      const [pageSql] = mockPrisma.$queryRaw.mock.calls[0];
+      expect(pageSql.sql).toContain('b."binCode" = ?');
+      expect(pageSql.sql).not.toContain('LIKE');
+      expect(pageSql.values).toContain('A-1-3');
+    });
+
     it('escapes LIKE wildcards so a typed "50%" or "a_b" matches literally', async () => {
       mockPrisma.$queryRaw
         .mockResolvedValueOnce([])
         .mockResolvedValueOnce([{ count: 0 }]);
 
-      await service.listStock(context, { locationId: LOCATION, search: '50%_x' });
+      await service.listStock(context, {
+        locationId: LOCATION,
+        search: '50%_x',
+      });
 
-      const sqlValues = (mockPrisma.$queryRaw.mock.calls[0][0] as { values: unknown[] }).values;
+      const sqlValues = (
+        mockPrisma.$queryRaw.mock.calls[0][0] as { values: unknown[] }
+      ).values;
       expect(sqlValues).toContain('%50\\%\\_x%');
     });
 
@@ -169,8 +201,28 @@ describe('PosInsightsService', () => {
   describe('getTopSelling', () => {
     it('ranks rows from 1 and keeps the quantity in the base unit', async () => {
       mockPrisma.$queryRaw.mockResolvedValue([
-        { productId: 'p1', variantId: null, name: 'LED Bulb', sku: 'BLB-001', variantLabel: null, soldQuantity: '24', saleCount: 1, unitCode: 'PCS', unitName: 'Piece' },
-        { productId: 'p2', variantId: null, name: 'Charger', sku: 'CHG-001', variantLabel: null, soldQuantity: '8', saleCount: 5, unitCode: 'PCS', unitName: 'Piece' },
+        {
+          productId: 'p1',
+          variantId: null,
+          name: 'LED Bulb',
+          sku: 'BLB-001',
+          variantLabel: null,
+          soldQuantity: '24',
+          saleCount: 1,
+          unitCode: 'PCS',
+          unitName: 'Piece',
+        },
+        {
+          productId: 'p2',
+          variantId: null,
+          name: 'Charger',
+          sku: 'CHG-001',
+          variantLabel: null,
+          soldQuantity: '8',
+          saleCount: 5,
+          unitCode: 'PCS',
+          unitName: 'Piece',
+        },
       ]);
 
       const result = await service.getTopSelling(context, {
@@ -179,7 +231,9 @@ describe('PosInsightsService', () => {
         dateTo: '2026-11-19',
       });
 
-      expect(result.data.map((r) => [r.rank, r.name, r.soldQuantity.toString()])).toEqual([
+      expect(
+        result.data.map((r) => [r.rank, r.name, r.soldQuantity.toString()]),
+      ).toEqual([
         [1, 'LED Bulb', '24'],
         [2, 'Charger', '8'],
       ]);
@@ -187,7 +241,17 @@ describe('PosInsightsService', () => {
 
     it('exposes no money field', async () => {
       mockPrisma.$queryRaw.mockResolvedValue([
-        { productId: 'p1', variantId: null, name: 'X', sku: 'X', variantLabel: null, soldQuantity: '1', saleCount: 1, unitCode: 'PCS', unitName: 'Piece' },
+        {
+          productId: 'p1',
+          variantId: null,
+          name: 'X',
+          sku: 'X',
+          variantLabel: null,
+          soldQuantity: '1',
+          saleCount: 1,
+          unitCode: 'PCS',
+          unitName: 'Piece',
+        },
       ]);
 
       const result = await service.getTopSelling(context, {
@@ -195,7 +259,9 @@ describe('PosInsightsService', () => {
         dateFrom: '2026-11-19',
         dateTo: '2026-11-19',
       });
-      expect(JSON.stringify(result)).not.toMatch(/revenue|cost|profit|amount|price/i);
+      expect(JSON.stringify(result)).not.toMatch(
+        /revenue|cost|profit|amount|price/i,
+      );
     });
 
     it('rejects a range longer than 366 days before querying', async () => {
@@ -228,6 +294,80 @@ describe('PosInsightsService', () => {
         dateTo: '2026-11-19',
       });
       expect(result.data).toEqual([]);
+    });
+  });
+
+  describe('getQuickPicks (best sellers under the POS search box)', () => {
+    // Each test uses its own branch id: results are cached per branch.
+    const BRANCH = (n: number) => `22222222-2222-2222-2222-00000000000${n}`;
+
+    it('returns full product rows in rank order, dropping products that are not active', async () => {
+      mockPrisma.$queryRaw.mockResolvedValue([
+        { productId: 'p-3' },
+        { productId: 'p-1' },
+        { productId: 'p-2' },
+      ]);
+      // findMany returns them in arbitrary order and without the inactive p-1.
+      mockPrisma.product.findMany.mockResolvedValue([
+        { id: 'p-2', name: 'Two' },
+        { id: 'p-3', name: 'Three' },
+      ]);
+
+      const result = await service.getQuickPicks(context, {
+        locationId: BRANCH(1),
+        limit: 12,
+      });
+
+      expect(result.data.map((p: any) => p.id)).toEqual(['p-3', 'p-2']);
+      expect(mockPrisma.product.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            tenantId: 'tenant-1',
+            companyId: 'company-1',
+            status: 'ACTIVE',
+          }),
+        }),
+      );
+      // Branch-scoped and COMPLETED-only.
+      const sql = mockPrisma.$queryRaw.mock.calls[0];
+      expect(sql[0].join('?')).toContain("s.status = 'COMPLETED'");
+      expect(sql).toEqual(expect.arrayContaining([BRANCH(1)]));
+    });
+
+    it('serves a repeat request for the same branch from cache (no second query)', async () => {
+      mockPrisma.$queryRaw.mockResolvedValue([{ productId: 'p-1' }]);
+      mockPrisma.product.findMany.mockResolvedValue([{ id: 'p-1' }]);
+
+      await service.getQuickPicks(context, {
+        locationId: BRANCH(2),
+        limit: 12,
+      });
+      await service.getQuickPicks(context, {
+        locationId: BRANCH(2),
+        limit: 12,
+      });
+
+      expect(mockPrisma.$queryRaw).toHaveBeenCalledTimes(1);
+    });
+
+    it('returns an empty list (no product lookup) for a branch with no recent sales', async () => {
+      mockPrisma.$queryRaw.mockResolvedValue([]);
+      const result = await service.getQuickPicks(context, {
+        locationId: BRANCH(3),
+        limit: 12,
+      });
+      expect(result.data).toEqual([]);
+      expect(mockPrisma.product.findMany).not.toHaveBeenCalled();
+    });
+
+    it('refuses a branch the cashier is not assigned to, before any query', async () => {
+      mockLocationAccess.assertHasLocationAccess.mockRejectedValueOnce(
+        new ForbiddenException('no access'),
+      );
+      await expect(
+        service.getQuickPicks(context, { locationId: BRANCH(4), limit: 12 }),
+      ).rejects.toThrow(ForbiddenException);
+      expect(mockPrisma.$queryRaw).not.toHaveBeenCalled();
     });
   });
 });

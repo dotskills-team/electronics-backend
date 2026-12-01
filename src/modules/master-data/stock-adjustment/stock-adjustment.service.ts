@@ -1,3 +1,4 @@
+import { runTransaction } from '../../../prisma/transaction-retry';
 import {
   ConflictException,
   ForbiddenException,
@@ -172,7 +173,7 @@ export class StockAdjustmentService {
     }
 
     try {
-      return await this.prisma.$transaction(async (tx) => {
+      return await runTransaction(this.prisma, async (tx) => {
         const product = await tx.product.findFirst({
           where: {
             id: line.productId,

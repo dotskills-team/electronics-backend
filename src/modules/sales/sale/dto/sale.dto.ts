@@ -144,6 +144,15 @@ export class SaleReturnItemInputDto {
   @IsUUID()
   productId!: string;
 
+  /**
+   * The original sale line being returned. Required when the sale has this
+   * product on more than one line (other unit / variant); `quantity` is in
+   * that line's unit (1 = one Packet on a Packet line).
+   */
+  @IsOptional()
+  @IsUUID()
+  saleItemId?: string;
+
   @IsOptional()
   @IsUUID()
   variantId?: string;

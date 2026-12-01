@@ -32,6 +32,7 @@ export type SaleAvgAggregateOutputType = {
   saleDiscountAmount: runtime.Decimal | null
   taxAmount: runtime.Decimal | null
   totalAmount: runtime.Decimal | null
+  cogsAmount: runtime.Decimal | null
 }
 
 export type SaleSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type SaleSumAggregateOutputType = {
   saleDiscountAmount: runtime.Decimal | null
   taxAmount: runtime.Decimal | null
   totalAmount: runtime.Decimal | null
+  cogsAmount: runtime.Decimal | null
 }
 
 export type SaleMinAggregateOutputType = {
@@ -59,6 +61,7 @@ export type SaleMinAggregateOutputType = {
   saleDiscountAmount: runtime.Decimal | null
   taxAmount: runtime.Decimal | null
   totalAmount: runtime.Decimal | null
+  cogsAmount: runtime.Decimal | null
   voidedAt: Date | null
   voidReason: string | null
   voidedByUserId: string | null
@@ -84,6 +87,7 @@ export type SaleMaxAggregateOutputType = {
   saleDiscountAmount: runtime.Decimal | null
   taxAmount: runtime.Decimal | null
   totalAmount: runtime.Decimal | null
+  cogsAmount: runtime.Decimal | null
   voidedAt: Date | null
   voidReason: string | null
   voidedByUserId: string | null
@@ -109,6 +113,7 @@ export type SaleCountAggregateOutputType = {
   saleDiscountAmount: number
   taxAmount: number
   totalAmount: number
+  cogsAmount: number
   voidedAt: number
   voidReason: number
   voidedByUserId: number
@@ -125,6 +130,7 @@ export type SaleAvgAggregateInputType = {
   saleDiscountAmount?: true
   taxAmount?: true
   totalAmount?: true
+  cogsAmount?: true
 }
 
 export type SaleSumAggregateInputType = {
@@ -133,6 +139,7 @@ export type SaleSumAggregateInputType = {
   saleDiscountAmount?: true
   taxAmount?: true
   totalAmount?: true
+  cogsAmount?: true
 }
 
 export type SaleMinAggregateInputType = {
@@ -152,6 +159,7 @@ export type SaleMinAggregateInputType = {
   saleDiscountAmount?: true
   taxAmount?: true
   totalAmount?: true
+  cogsAmount?: true
   voidedAt?: true
   voidReason?: true
   voidedByUserId?: true
@@ -177,6 +185,7 @@ export type SaleMaxAggregateInputType = {
   saleDiscountAmount?: true
   taxAmount?: true
   totalAmount?: true
+  cogsAmount?: true
   voidedAt?: true
   voidReason?: true
   voidedByUserId?: true
@@ -202,6 +211,7 @@ export type SaleCountAggregateInputType = {
   saleDiscountAmount?: true
   taxAmount?: true
   totalAmount?: true
+  cogsAmount?: true
   voidedAt?: true
   voidReason?: true
   voidedByUserId?: true
@@ -314,6 +324,7 @@ export type SaleGroupByOutputType = {
   saleDiscountAmount: runtime.Decimal
   taxAmount: runtime.Decimal
   totalAmount: runtime.Decimal
+  cogsAmount: runtime.Decimal
   voidedAt: Date | null
   voidReason: string | null
   voidedByUserId: string | null
@@ -362,6 +373,7 @@ export type SaleWhereInput = {
   saleDiscountAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
   voidReason?: Prisma.StringNullableFilter<"Sale"> | string | null
   voidedByUserId?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -395,6 +407,7 @@ export type SaleOrderByWithRelationInput = {
   saleDiscountAmount?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  cogsAmount?: Prisma.SortOrder
   voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
   voidedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -433,6 +446,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   saleDiscountAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
   voidReason?: Prisma.StringNullableFilter<"Sale"> | string | null
   voidedByUserId?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -466,6 +480,7 @@ export type SaleOrderByWithAggregationInput = {
   saleDiscountAmount?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  cogsAmount?: Prisma.SortOrder
   voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
   voidedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -499,6 +514,7 @@ export type SaleScalarWhereWithAggregatesInput = {
   saleDiscountAmount?: Prisma.DecimalWithAggregatesFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalWithAggregatesFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalWithAggregatesFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalWithAggregatesFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Sale"> | Date | string | null
   voidReason?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
   voidedByUserId?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
@@ -519,6 +535,7 @@ export type SaleCreateInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -552,6 +569,7 @@ export type SaleUncheckedCreateInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -575,6 +593,7 @@ export type SaleUpdateInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -608,6 +627,7 @@ export type SaleUncheckedUpdateInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -636,6 +656,7 @@ export type SaleCreateManyInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -656,6 +677,7 @@ export type SaleUpdateManyMutationInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -681,6 +703,7 @@ export type SaleUncheckedUpdateManyInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -728,6 +751,7 @@ export type SaleCountOrderByAggregateInput = {
   saleDiscountAmount?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  cogsAmount?: Prisma.SortOrder
   voidedAt?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
   voidedByUserId?: Prisma.SortOrder
@@ -742,6 +766,7 @@ export type SaleAvgOrderByAggregateInput = {
   saleDiscountAmount?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  cogsAmount?: Prisma.SortOrder
 }
 
 export type SaleMaxOrderByAggregateInput = {
@@ -761,6 +786,7 @@ export type SaleMaxOrderByAggregateInput = {
   saleDiscountAmount?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  cogsAmount?: Prisma.SortOrder
   voidedAt?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
   voidedByUserId?: Prisma.SortOrder
@@ -786,6 +812,7 @@ export type SaleMinOrderByAggregateInput = {
   saleDiscountAmount?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  cogsAmount?: Prisma.SortOrder
   voidedAt?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
   voidedByUserId?: Prisma.SortOrder
@@ -800,6 +827,7 @@ export type SaleSumOrderByAggregateInput = {
   saleDiscountAmount?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  cogsAmount?: Prisma.SortOrder
 }
 
 export type SaleScalarRelationFilter = {
@@ -1075,6 +1103,7 @@ export type SaleCreateWithoutTenantInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1106,6 +1135,7 @@ export type SaleUncheckedCreateWithoutTenantInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1163,6 +1193,7 @@ export type SaleScalarWhereInput = {
   saleDiscountAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
   voidReason?: Prisma.StringNullableFilter<"Sale"> | string | null
   voidedByUserId?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -1183,6 +1214,7 @@ export type SaleCreateWithoutCompanyInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1214,6 +1246,7 @@ export type SaleUncheckedCreateWithoutCompanyInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1263,6 +1296,7 @@ export type SaleCreateWithoutLocationInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1294,6 +1328,7 @@ export type SaleUncheckedCreateWithoutLocationInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1343,6 +1378,7 @@ export type SaleCreateWithoutCustomerInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1374,6 +1410,7 @@ export type SaleUncheckedCreateWithoutCustomerInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1423,6 +1460,7 @@ export type SaleCreateWithoutItemsInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1455,6 +1493,7 @@ export type SaleUncheckedCreateWithoutItemsInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1493,6 +1532,7 @@ export type SaleUpdateWithoutItemsInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1525,6 +1565,7 @@ export type SaleUncheckedUpdateWithoutItemsInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1547,6 +1588,7 @@ export type SaleCreateWithoutPaymentsInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1579,6 +1621,7 @@ export type SaleUncheckedCreateWithoutPaymentsInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1617,6 +1660,7 @@ export type SaleUpdateWithoutPaymentsInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1649,6 +1693,7 @@ export type SaleUncheckedUpdateWithoutPaymentsInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1671,6 +1716,7 @@ export type SaleCreateWithoutReturnsInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1703,6 +1749,7 @@ export type SaleUncheckedCreateWithoutReturnsInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1741,6 +1788,7 @@ export type SaleUpdateWithoutReturnsInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1773,6 +1821,7 @@ export type SaleUncheckedUpdateWithoutReturnsInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1795,6 +1844,7 @@ export type SaleCreateWithoutCashDrawerSessionInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1826,6 +1876,7 @@ export type SaleUncheckedCreateWithoutCashDrawerSessionInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1879,6 +1930,7 @@ export type SaleCreateManyTenantInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -1899,6 +1951,7 @@ export type SaleUpdateWithoutTenantInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1930,6 +1983,7 @@ export type SaleUncheckedUpdateWithoutTenantInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1957,6 +2011,7 @@ export type SaleUncheckedUpdateManyWithoutTenantInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1981,6 +2036,7 @@ export type SaleCreateManyCompanyInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -2001,6 +2057,7 @@ export type SaleUpdateWithoutCompanyInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2032,6 +2089,7 @@ export type SaleUncheckedUpdateWithoutCompanyInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2059,6 +2117,7 @@ export type SaleUncheckedUpdateManyWithoutCompanyInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2083,6 +2142,7 @@ export type SaleCreateManyLocationInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -2103,6 +2163,7 @@ export type SaleUpdateWithoutLocationInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2134,6 +2195,7 @@ export type SaleUncheckedUpdateWithoutLocationInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2161,6 +2223,7 @@ export type SaleUncheckedUpdateManyWithoutLocationInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2185,6 +2248,7 @@ export type SaleCreateManyCustomerInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -2205,6 +2269,7 @@ export type SaleUpdateWithoutCustomerInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2236,6 +2301,7 @@ export type SaleUncheckedUpdateWithoutCustomerInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2263,6 +2329,7 @@ export type SaleUncheckedUpdateManyWithoutCustomerInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2287,6 +2354,7 @@ export type SaleCreateManyCashDrawerSessionInput = {
   saleDiscountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Date | string | null
   voidReason?: string | null
   voidedByUserId?: string | null
@@ -2307,6 +2375,7 @@ export type SaleUpdateWithoutCashDrawerSessionInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2338,6 +2407,7 @@ export type SaleUncheckedUpdateWithoutCashDrawerSessionInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2365,6 +2435,7 @@ export type SaleUncheckedUpdateManyWithoutCashDrawerSessionInput = {
   saleDiscountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cogsAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2439,6 +2510,7 @@ export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   saleDiscountAmount?: boolean
   taxAmount?: boolean
   totalAmount?: boolean
+  cogsAmount?: boolean
   voidedAt?: boolean
   voidReason?: boolean
   voidedByUserId?: boolean
@@ -2475,6 +2547,7 @@ export type SaleSelectScalar = {
   saleDiscountAmount?: boolean
   taxAmount?: boolean
   totalAmount?: boolean
+  cogsAmount?: boolean
   voidedAt?: boolean
   voidReason?: boolean
   voidedByUserId?: boolean
@@ -2483,7 +2556,7 @@ export type SaleSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "locationId" | "customerId" | "processedByUserId" | "cashDrawerSessionId" | "saleNumber" | "status" | "idempotencyKey" | "saleDate" | "subtotal" | "itemDiscountTotal" | "saleDiscountAmount" | "taxAmount" | "totalAmount" | "voidedAt" | "voidReason" | "voidedByUserId" | "note" | "createdAt" | "updatedAt", ExtArgs["result"]["sale"]>
+export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "companyId" | "locationId" | "customerId" | "processedByUserId" | "cashDrawerSessionId" | "saleNumber" | "status" | "idempotencyKey" | "saleDate" | "subtotal" | "itemDiscountTotal" | "saleDiscountAmount" | "taxAmount" | "totalAmount" | "cogsAmount" | "voidedAt" | "voidReason" | "voidedByUserId" | "note" | "createdAt" | "updatedAt", ExtArgs["result"]["sale"]>
 export type SaleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -2529,6 +2602,12 @@ export type $SalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     saleDiscountAmount: runtime.Decimal
     taxAmount: runtime.Decimal
     totalAmount: runtime.Decimal
+    /**
+     * SUM(item.quantity * item.unitCost) of this sale's lines, written once when
+     * the sale is created (lines never change afterwards). Lets profit/dashboard
+     * reports read cost from the sale row instead of joining every sale line.
+     */
+    cogsAmount: runtime.Decimal
     voidedAt: Date | null
     voidReason: string | null
     voidedByUserId: string | null
@@ -2928,6 +3007,7 @@ export interface SaleFieldRefs {
   readonly saleDiscountAmount: Prisma.FieldRef<"Sale", 'Decimal'>
   readonly taxAmount: Prisma.FieldRef<"Sale", 'Decimal'>
   readonly totalAmount: Prisma.FieldRef<"Sale", 'Decimal'>
+  readonly cogsAmount: Prisma.FieldRef<"Sale", 'Decimal'>
   readonly voidedAt: Prisma.FieldRef<"Sale", 'DateTime'>
   readonly voidReason: Prisma.FieldRef<"Sale", 'String'>
   readonly voidedByUserId: Prisma.FieldRef<"Sale", 'String'>

@@ -45,11 +45,87 @@ export class UnitConversionService {
     context: { tenantId: string; companyId: string },
     productBaseUnitId: string,
     unitId: string | null | undefined,
+    productId?: string,
   ): Promise<Prisma.Decimal> {
+    return (
+      await this.resolveProductUnit(
+        context,
+        productBaseUnitId,
+        unitId,
+        productId,
+      )
+    ).factor;
+  }
+
+  /**
+   * The unit a line is entered in, for a given product: its conversion
+   * factor to the base unit and, when the product defines that unit itself
+   * (ProductUnit), its own prices.
+   *
+   * Lookup order: the base unit (factor 1) -> the product's own unit
+   * (ProductUnit: e.g. screws "Packet" = 100) -> the company-wide derived
+   * unit (e.g. "Dozen" = 12 Piece), the original rule. A product-specific
+   * rate wins, so "Box" can mean 4 tiles for one product and 24 batteries
+   * for another.
+   */
+  async resolveProductUnit(
+    context: { tenantId: string; companyId: string },
+    productBaseUnitId: string,
+    unitId: string | null | undefined,
+    productId?: string,
+  ): Promise<{
+    factor: Prisma.Decimal;
+    isBaseUnit: boolean;
+    salePrice: Prisma.Decimal | null;
+    wholesalePrice: Prisma.Decimal | null;
+  }> {
     if (!unitId || unitId === productBaseUnitId) {
-      return new Prisma.Decimal(1);
+      return {
+        factor: new Prisma.Decimal(1),
+        isBaseUnit: true,
+        salePrice: null,
+        wholesalePrice: null,
+      };
     }
 
+    if (productId) {
+      const own = await this.prisma.productUnit.findFirst({
+        where: {
+          productId,
+          unitId,
+          tenantId: context.tenantId,
+          companyId: context.companyId,
+        },
+        select: {
+          conversionFactor: true,
+          salePrice: true,
+          wholesalePrice: true,
+        },
+      });
+      if (own) {
+        return {
+          factor: own.conversionFactor,
+          isBaseUnit: false,
+          salePrice: own.salePrice,
+          wholesalePrice: own.wholesalePrice,
+        };
+      }
+    }
+
+    return {
+      factor: await this.companyUnitFactor(context, productBaseUnitId, unitId),
+      isBaseUnit: false,
+      salePrice: null,
+      wholesalePrice: null,
+    };
+  }
+
+  /** The original rule: a company unit whose own base unit is the product's base unit. */
+  private async companyUnitFactor(
+    context: { tenantId: string; companyId: string },
+    productBaseUnitId: string,
+    unitId: string,
+  ): Promise<Prisma.Decimal> {
     const unit = await this.prisma.unit.findFirst({
       where: {
         id: unitId,
@@ -65,7 +141,7 @@ export class UnitConversionService {
     }
     if (unit.baseUnitId !== productBaseUnitId) {
       throw new BadRequestException(
-        `unitId ${unitId} does not convert directly to this product's base unit — only one level of unit nesting is supported`,
+        `unitId ${unitId} is not a unit of this product — add it to the product's units (with how many base units it holds), or use a company unit that converts directly to the product's base unit`,
       );
     }
     return unit.conversionFactor;

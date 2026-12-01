@@ -8,7 +8,11 @@ import { Prisma } from 'src/generated/phase-1-prisma/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 import type { CompanyContext } from '../../../common/types/company-context.type';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
-import { CreateCustomerDto, UpdateCustomerDto } from './dto/customer.dto';
+import {
+  CreateCustomerDto,
+  ListCustomersQueryDto,
+  UpdateCustomerDto,
+} from './dto/customer.dto';
 
 const CUSTOMER_SELECT = {
   id: true,
@@ -27,13 +31,38 @@ const CUSTOMER_SELECT = {
 export class CustomerService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async list(context: CompanyContext) {
-    const customers = await this.prisma.customer.findMany({
-      where: { tenantId: context.tenantId, companyId: context.companyId },
-      select: CUSTOMER_SELECT,
-      orderBy: { createdAt: 'asc' },
-    });
-    return { success: true, count: customers.length, data: customers };
+  async list(context: CompanyContext, query: ListCustomersQueryDto = {}) {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 50;
+    const search = query.search?.trim();
+    const where: Prisma.CustomerWhereInput = {
+      tenantId: context.tenantId,
+      companyId: context.companyId,
+      ...(search
+        ? {
+            OR: [
+              { name: { contains: search } },
+              { phone: { contains: search } },
+              { email: { contains: search } },
+            ],
+          }
+        : {}),
+    };
+    const [customers, total] = await Promise.all([
+      this.prisma.customer.findMany({
+        where,
+        select: CUSTOMER_SELECT,
+        orderBy: [{ name: 'asc' }, { id: 'asc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      this.prisma.customer.count({ where }),
+    ]);
+    return {
+      success: true,
+      data: customers,
+      pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    };
   }
 
   async findOne(context: CompanyContext, id: string) {

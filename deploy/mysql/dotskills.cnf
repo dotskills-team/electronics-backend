@@ -1,0 +1,33 @@
+# MySQL 8 settings for a DotSkills production server.
+# Linux:   copy to /etc/mysql/mysql.conf.d/dotskills.cnf and restart MySQL.
+# Windows: put the [mysqld] lines in C:\ProgramData\MySQL\MySQL Server 8.0\my.ini.
+#
+# The MySQL installer's defaults (128 MB buffer pool, 100 MB redo log) are
+# for a laptop. Measured on 1 lakh sales: reports were 3-5x slower with the
+# 128 MB default than with 1 GB, because every report re-read the tables from disk.
+
+[mysqld]
+# --- Memory: the single most important setting -----------------------------
+# Server that runs ONLY MySQL:          50-70% of RAM.
+# Server that also runs the Node app:   ~40% of RAM (leave room for Node + OS).
+#   4 GB server  -> 1536M     8 GB -> 3G      16 GB -> 8G      32 GB -> 20G
+innodb_buffer_pool_size = 3G
+
+# --- Writes (every sale writes ~8 rows and several index entries) ----------
+innodb_redo_log_capacity = 1G
+# 1 = safest: a committed sale survives a power cut. Keep it at 1 for a POS.
+innodb_flush_log_at_trx_commit = 1
+
+# --- Connections ------------------------------------------------------------
+# Each backend instance opens up to 20 (main pool) + 5 (report pool).
+max_connections = 200
+
+# --- Same behaviour the app sets per connection (safety net) --------------
+character-set-server = utf8mb4
+collation-server = utf8mb4_0900_as_ci
+default-time-zone = '+00:00'
+transaction_isolation = READ-COMMITTED
+
+# --- Find slow queries in production --------------------------------------
+slow_query_log = 1
+long_query_time = 1

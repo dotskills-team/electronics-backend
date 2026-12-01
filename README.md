@@ -130,6 +130,34 @@ Things to know:
 - Sale lines, sale payments and purchase-order lines have a `position` column, so they are always listed
   in the order they were entered.
 
+## Performance at scale (tested with 10 lakh sales)
+
+Production MySQL needs real settings — see `deploy/mysql/dotskills.cnf` (above all
+`innodb_buffer_pool_size`; the installer default of 128 MB made reports 3-5x slower).
+
+How the app stays fast as history grows:
+
+- **Daily summary tables.** `sales_daily_summary` / `sales_daily_payment_summary` hold one row per
+  branch per day, updated inside every sale and void transaction. Profit report, dashboard KPIs, branch
+  performance and the sale-register totals read whole days from there (1 year = ~365 rows per branch),
+  never the sales themselves. A partial first day is read from `sales`. Verified to equal the raw sales
+  to the paisa on 10 lakh sales, including concurrent sales and voids.
+- **`sales.cogsAmount`** stores each sale's cost when it is created, so no report joins the sale lines
+  for cost.
+- **Two connection pools.** Reports/dashboard/POS-insights use `ReportingPrismaService` (own pool,
+  `REPORT_DB_CONNECTION_LIMIT`, each SELECT capped by `REPORT_QUERY_TIMEOUT_MS`). Selling, login and
+  everything else use the main pool — a heavy report can't make a cashier wait.
+- **Text protocol** (`DB_TEXT_PROTOCOL`): with prepared statements MySQL planned date-range queries
+  without seeing the values and scanned the whole company (3.9 s vs 3 ms).
+- **Lists never load everything.** Customers, customer/supplier payment histories are paginated;
+  the POS uses a server-side customer search. Sale history counts stop at 10,000 ("10,000+").
+- **CSV exports** page with a cursor (keyset), not OFFSET.
+- **Deadlocks** (MySQL takes shared locks for foreign-key checks) are retried by `runTransaction()`
+  in `src/prisma/transaction-retry.ts`; business transactions get a 30 s timeout.
+- Top products (dashboard) must group every sale line of the range; it has a 5 s budget and a 10-minute
+  cache. Over a very long range on a very large history the dashboard shows everything else and says
+  the range is too large for that one panel.
+
 ## Electronics demo company (database seed)
 
 `npx prisma db seed` also creates a complete **Electronics company** — owner login, roles, a complimentary

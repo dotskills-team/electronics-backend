@@ -1,3 +1,4 @@
+import { runTransaction } from '../../../prisma/transaction-retry';
 import {
   BadRequestException,
   Injectable,
@@ -9,22 +10,43 @@ import { SupplierLedgerEntryType } from 'src/generated/phase-1-prisma/enums';
 import { PrismaService } from '../../../prisma/prisma.service';
 import type { CompanyContext } from '../../../common/types/company-context.type';
 import type { AuthenticatedUser } from '../../../common/types/authenticated-user.type';
-import { RecordSupplierPaymentDto } from './dto/supplier-payment.dto';
+import {
+  RecordSupplierPaymentDto,
+  ListSupplierPaymentsQueryDto,
+} from './dto/supplier-payment.dto';
 
 @Injectable()
 export class SupplierPaymentService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async list(context: CompanyContext, supplierId?: string) {
-    const entries = await this.prisma.supplierPayableLedger.findMany({
-      where: {
-        tenantId: context.tenantId,
-        companyId: context.companyId,
-        ...(supplierId ? { supplierId } : {}),
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-    return { success: true, count: entries.length, data: entries };
+  async list(
+    context: CompanyContext,
+    query: ListSupplierPaymentsQueryDto = {},
+  ) {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 50;
+    const where = {
+      tenantId: context.tenantId,
+      companyId: context.companyId,
+      ...(query.supplierId ? { supplierId: query.supplierId } : {}),
+    };
+    const [entries, total] = await Promise.all([
+      this.prisma.supplierPayableLedger.findMany({
+        where,
+        // The supplier's name comes with each entry, so the page doesn't need
+        // to download the whole supplier list just to show names.
+        include: { supplier: { select: { id: true, name: true } } },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      this.prisma.supplierPayableLedger.count({ where }),
+    ]);
+    return {
+      success: true,
+      data: entries,
+      pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    };
   }
 
   async recordPayment(
@@ -42,7 +64,7 @@ export class SupplierPaymentService {
     });
     if (!supplier) throw new NotFoundException('Supplier was not found');
 
-    const entry = await this.prisma.$transaction(async (tx) => {
+    const entry = await runTransaction(this.prisma, async (tx) => {
       // A payment can only settle what is actually owed. The
       // `payableBalance >= amount` condition is part of the UPDATE itself, so
       // two simultaneous payments can't both pass and drive it negative.

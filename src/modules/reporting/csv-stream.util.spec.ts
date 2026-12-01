@@ -58,9 +58,31 @@ describe('createCsvStream', () => {
 
     const lines = output.replace(/^﻿/, '').split('\r\n').filter(Boolean);
     expect(lines).toEqual(['Id', '0', '1', '2', '3', '4']);
-    expect(fetchPage).toHaveBeenCalledWith(0, 2);
-    expect(fetchPage).toHaveBeenCalledWith(2, 2);
-    expect(fetchPage).toHaveBeenCalledWith(4, 2);
+    // Third argument: the last row of the previous batch (for keyset paging).
+    expect(fetchPage).toHaveBeenCalledWith(0, 2, undefined);
+    expect(fetchPage).toHaveBeenCalledWith(2, 2, { id: 1 });
+    expect(fetchPage).toHaveBeenCalledWith(4, 2, { id: 3 });
+  });
+
+  it('lets a keyset source page from the last row instead of skip', async () => {
+    const allRows = Array.from({ length: 5 }, (_, i) => ({ id: i }));
+    const fetchPage = jest.fn(
+      async (_skip: number, take: number, last?: { id: number }) => {
+        const from = last ? last.id + 1 : 0;
+        return allRows.slice(from, from + take);
+      },
+    );
+
+    const stream = createCsvStream<{ id: number }>(
+      [{ header: 'Id', value: (r) => r.id }],
+      fetchPage,
+      2,
+    );
+    const lines = (await drain(stream))
+      .replace(/^﻿/, '')
+      .split('\r\n')
+      .filter(Boolean);
+    expect(lines).toEqual(['Id', '0', '1', '2', '3', '4']);
   });
 
   it('produces just the header row (plus BOM) for an empty result set', async () => {

@@ -9,11 +9,26 @@ import { SaleRegisterService } from './sale-register.service';
 describe('SaleRegisterService', () => {
   let service: SaleRegisterService;
 
-  const mockPrisma: any = {
-    sale: { findMany: jest.fn(), count: jest.fn(), aggregate: jest.fn() },
-    salePayment: { groupBy: jest.fn() },
-    $transaction: jest.fn((arg: any[]) => Promise.all(arg)),
+  // Raw queries are told apart by the table they read (see getSaleRegister).
+  const raw = {
+    completed: { n: 0, total: '0' },
+    others: { n: 0 },
+    payments: [] as { method: string; amount: string }[],
   };
+  const sqlOf = (q: Prisma.Sql) => q.sql;
+  const mockPrisma: any = {
+    sale: { findMany: jest.fn() },
+    $queryRaw: jest.fn((q: Prisma.Sql) => {
+      const text = sqlOf(q);
+      if (text.includes('sales_daily_payment_summary'))
+        return Promise.resolve(raw.payments);
+      if (text.includes("IN ('VOIDED', 'NEEDS_REVIEW')"))
+        return Promise.resolve([raw.others]);
+      return Promise.resolve([raw.completed]);
+    }),
+  };
+  const rawCalls = () =>
+    mockPrisma.$queryRaw.mock.calls.map((c: [Prisma.Sql]) => c[0]);
 
   const mockLocationAccessService = {
     assertHasLocationAccess: jest.fn().mockResolvedValue(undefined),
@@ -43,12 +58,9 @@ describe('SaleRegisterService', () => {
     service = module.get(SaleRegisterService);
 
     mockPrisma.sale.findMany.mockResolvedValue([]);
-    mockPrisma.sale.count.mockResolvedValue(0);
-    mockPrisma.sale.aggregate.mockResolvedValue({
-      _sum: { totalAmount: null },
-      _count: 0,
-    });
-    mockPrisma.salePayment.groupBy.mockResolvedValue([]);
+    raw.completed = { n: 0, total: '0' };
+    raw.others = { n: 0 };
+    raw.payments = [];
   });
 
   it('rejects a missing/invalid date range with BadRequestException', async () => {
@@ -86,11 +98,18 @@ describe('SaleRegisterService', () => {
       }),
     );
 
-    const aggregateCall = mockPrisma.sale.aggregate.mock.calls[0][0];
-    expect(aggregateCall.where.status).toBe('COMPLETED');
-
-    const groupByCall = mockPrisma.salePayment.groupBy.mock.calls[0][0];
-    expect(groupByCall.where.sale.status).toBe('COMPLETED');
+    // Totals come from the daily summary (COMPLETED sales only) and are
+    // scoped to this tenant/company.
+    const summaryQueries = rawCalls().filter((q: Prisma.Sql) =>
+      sqlOf(q).includes('sales_daily_summary'),
+    );
+    expect(summaryQueries).toHaveLength(1);
+    expect(sqlOf(summaryQueries[0])).toContain("s.status = 'COMPLETED'");
+    for (const q of rawCalls()) {
+      expect(q.values).toEqual(
+        expect.arrayContaining(['tenant-1', 'company-1']),
+      );
+    }
   });
 
   it('applies the optional locationId filter to both listing and summary', async () => {
@@ -103,9 +122,9 @@ describe('SaleRegisterService', () => {
     expect(mockPrisma.sale.findMany.mock.calls[0][0].where.locationId).toBe(
       'loc-1',
     );
-    expect(mockPrisma.sale.aggregate.mock.calls[0][0].where.locationId).toBe(
-      'loc-1',
-    );
+    for (const q of rawCalls()) {
+      expect(q.values).toContain('loc-1');
+    }
   });
 
   describe('Location-Based Access Control', () => {
@@ -164,8 +183,9 @@ describe('SaleRegisterService', () => {
     });
   });
 
-  it('returns pagination metadata computed from total/limit', async () => {
-    mockPrisma.sale.count.mockResolvedValue(125);
+  it('returns pagination metadata from completed (summary) + non-completed counts', async () => {
+    raw.completed = { n: 100, total: '5000' };
+    raw.others = { n: 25 };
 
     const result = await service.getSaleRegister(context, {
       dateFrom: '2026-01-01',
@@ -182,17 +202,20 @@ describe('SaleRegisterService', () => {
     });
   });
 
-  it('surfaces the payment-method breakdown from salePayment.groupBy', async () => {
-    mockPrisma.salePayment.groupBy.mockResolvedValue([
-      { method: 'CASH', _sum: { amount: new Prisma.Decimal(500) } },
-      { method: 'DUE', _sum: { amount: new Prisma.Decimal(80) } },
-    ]);
+  it('surfaces the completed totals and the payment-method breakdown', async () => {
+    raw.completed = { n: 3, total: '580' };
+    raw.payments = [
+      { method: 'CASH', amount: '500' },
+      { method: 'DUE', amount: '80' },
+    ];
 
     const result = await service.getSaleRegister(context, {
       dateFrom: '2026-01-01',
       dateTo: '2026-01-31',
     });
 
+    expect(result.summary.completedSalesCount).toBe(3);
+    expect(result.summary.totalRevenue).toEqual(new Prisma.Decimal(580));
     expect(result.summary.paymentBreakdown).toEqual([
       { method: 'CASH', amount: new Prisma.Decimal(500) },
       { method: 'DUE', amount: new Prisma.Decimal(80) },

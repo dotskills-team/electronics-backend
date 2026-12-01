@@ -1,6 +1,6 @@
 // Add to dto/report-query.dto.ts (imports: IsEnum, IsIn from class-validator)
 
-import { DateRangeReportQueryDto } from "./report-query.dto";
+import { DateRangeReportQueryDto } from './report-query.dto';
 import {
   IsBoolean,
   IsDateString,
